@@ -65,6 +65,7 @@
 					item,
 					product,
 					effective,
+					basicPrice,
 					lineTotal: effective.unitPrice * item.quantity,
 					savings: Math.max((basicPrice - effective.unitPrice) * item.quantity, 0)
 				};
@@ -117,7 +118,18 @@
 							</div>
 						</div>
 					</TableBodyCell>
-					<TableBodyCell>€{line.effective.unitPrice.toFixed(2)}</TableBodyCell>
+					<TableBodyCell>
+						{#if line.effective.source !== 'basic'}
+							<span class="mr-2 text-gray-400 line-through dark:text-gray-500"
+								>€{line.basicPrice.toFixed(2)}</span
+							>
+							<span class="font-semibold text-orange-500 dark:text-orange-500"
+								>€{line.effective.unitPrice.toFixed(2)}</span
+							>
+						{:else}
+							<span>€{line.effective.unitPrice.toFixed(2)}</span>
+						{/if}
+					</TableBodyCell>
 					<TableBodyCell>
 						<div class="flex items-center gap-2">
 							<Button

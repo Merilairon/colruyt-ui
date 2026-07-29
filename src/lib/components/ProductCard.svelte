@@ -35,7 +35,7 @@
 
 <Card
 	data-index={product.productId}
-	class="p-8 transition-transform duration-200 ease-in-out hover:scale-105"
+	class="flex h-full flex-col p-8 transition-transform duration-200 ease-in-out hover:scale-105"
 >
 	<div class="card">
 		<a href="/products/{slugify(product.name)}-{product.productId}" aria-label={`View details for ${product.LongName}`}>
@@ -109,7 +109,7 @@
 			<Badge color="orange" class="promo-badge">{$_('shoppingList.promotion')}</Badge>
 		{/if}
 	</div>
-	<div class="mt-3 flex justify-center">
+	<div class="mt-auto flex justify-center pt-3">
 		<ShoppingListControls {product} />
 	</div>
 </Card>

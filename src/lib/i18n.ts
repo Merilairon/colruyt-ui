@@ -9,5 +9,5 @@ register('nl', () => import('../locales/nl.json'));
 
 init({
 	fallbackLocale: defaultLocale,
-	initialLocale: getLocaleFromNavigator()?.slice(0, 2)[0]
+	initialLocale: getLocaleFromNavigator()?.slice(0, 2)
 });
