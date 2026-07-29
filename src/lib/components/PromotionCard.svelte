@@ -26,7 +26,7 @@
 		</div>
 
 		<div class="promo-info-left">
-			<Badge class="ms-3">
+			<Badge color="red" class="ms-3" rounded>
 				-{promotion.benefits[0]?.benefitPercentage
 					? `${promotion.benefits[0]?.benefitPercentage}%`
 					: `€${promotion.benefits[0]?.benefitAmount / 100}`}
