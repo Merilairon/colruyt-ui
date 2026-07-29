@@ -29,13 +29,9 @@
 	}
 
 	let { children }: Props = $props();
-	let activeUrl: any = $derived(page.url.pathname);
+	let activeUrl: string = $derived(page.url.pathname);
 	let hideSpeedDial = $state(true);
-	let toastVisible = $state(false);
-
-	$effect(() => {
-		toastVisible = $notification.visible;
-	});
+	let toastVisible = $derived($notification.visible);
 
 	onMount(() => {
 		if (browser) {
@@ -64,7 +60,7 @@
 
 <div class="relative px-8">
 	<Navbar
-		class="fixed start-0 top-0 z-20 w-full bg-white px-2 py-2.5 shadow-lg sm:px-4 dark:bg-slate-600"
+		class="fixed inset-s-0 top-0 z-20 w-full bg-white px-2 py-2.5 shadow-lg sm:px-4 dark:bg-slate-600"
 		color="form"
 	>
 		<NavBrand href="/">
@@ -85,7 +81,7 @@
 			<DarkMode class="cursor-pointer" />
 			<br />
 			<Select bind:value={$locale}>
-				{#each $locales as locale}
+				{#each $locales as locale (locale)}
 					<option value={locale}>{locale.toUpperCase()}</option>
 				{/each}
 			</Select>
@@ -122,7 +118,7 @@
 		color="red"
 		onclick={scrollToTop}
 		pill={true}
-		class="fixed end-6 bottom-6 cursor-pointer !p-3"
+		class="fixed inset-e-6 bottom-6 cursor-pointer p-3!"
 	>
 		<CaretUpSolid class="h-8 w-8" />
 	</Button>

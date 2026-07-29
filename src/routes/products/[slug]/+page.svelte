@@ -5,7 +5,6 @@
 	import { ArrowLeftOutline } from 'flowbite-svelte-icons';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { _, locale, locales } from 'svelte-i18n';
 	import { hasActivePromotion } from '$lib/pricing';
 	import ShoppingListControls from '$lib/components/ShoppingListControls.svelte';
 
@@ -16,8 +15,8 @@
 			from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
 	});
 
-	let product: any = $state(undefined);
-	let options: any = $state({
+	let product = $state(undefined);
+	let options = $state({
 		theme: {
 			mode: 'dark'
 		},

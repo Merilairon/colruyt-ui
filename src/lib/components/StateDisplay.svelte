@@ -1,7 +1,7 @@
 <script lang="ts">
     import { Spinner } from 'flowbite-svelte';
 
-    let { empty, emptyText, loading, loadingText } = $props();
+    let { empty, emptyText, loading, loadingText = '' } = $props();
 </script>
 
 {#if loading}
