@@ -4,6 +4,8 @@
 	import favourites from '../../stores/favourite';
 	import { _, locale, locales } from 'svelte-i18n';
     import { slugify } from '../slugify';
+	import { hasActivePromotion } from '../pricing';
+	import ShoppingListControls from './ShoppingListControls.svelte';
 
 	let { includeFavouriteButton = false, product } = $props();
 
@@ -103,6 +105,12 @@
 				<AppleFullOutline class="h-6 w-6 text-green-500" />
 			</div>
 		{/if}
+		{#if hasActivePromotion(product)}
+			<Badge color="orange" class="promo-badge">{$_('shoppingList.promotion')}</Badge>
+		{/if}
+	</div>
+	<div class="mt-3 flex justify-center">
+		<ShoppingListControls {product} />
 	</div>
 </Card>
 
@@ -157,5 +165,11 @@
 		position: absolute;
 		top: 0;
 		right: 0;
+	}
+
+	.promo-badge {
+		position: absolute;
+		bottom: 0;
+		left: 0;
 	}
 </style>

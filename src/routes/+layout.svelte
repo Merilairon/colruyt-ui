@@ -14,13 +14,15 @@
 		Footer,
 		FooterCopyright,
 		FooterIcon,
-		Select
+		Select,
+		Toast
 	} from 'flowbite-svelte';
 
 	import { page } from '$app/state';
 	import { CaretUpSolid, GithubSolid } from 'flowbite-svelte-icons';
 	import { browser } from '$app/environment';
 	import { onMount } from 'svelte';
+	import notification from '../stores/notification';
 
 	interface Props {
 		children?: import('svelte').Snippet;
@@ -29,6 +31,11 @@
 	let { children }: Props = $props();
 	let activeUrl: any = $derived(page.url.pathname);
 	let hideSpeedDial = $state(true);
+	let toastVisible = $state(false);
+
+	$effect(() => {
+		toastVisible = $notification.visible;
+	});
 
 	onMount(() => {
 		if (browser) {
@@ -72,6 +79,7 @@
 			<NavLi href="/changes">{$_('page.changes.nav')}</NavLi>
 			<NavLi href="/promotions">{$_('page.promotions.nav')}</NavLi>
 			<NavLi href="/favourites">{$_('page.favourites.nav')}</NavLi>
+			<NavLi href="/shopping-list">{$_('page.shoppingList.nav')}</NavLi>
 		</NavUl>
 		<div class="flex items-center justify-center gap-4">
 			<DarkMode class="cursor-pointer" />
@@ -118,4 +126,10 @@
 	>
 		<CaretUpSolid class="h-8 w-8" />
 	</Button>
+{/if}
+
+{#if toastVisible}
+	<Toast color="orange" position="top-right" bind:toastStatus={toastVisible}>
+		{$notification.message}
+	</Toast>
 {/if}

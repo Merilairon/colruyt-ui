@@ -15,6 +15,10 @@
 		},
 		"favourites": {
 			"nav": "Favorieten"
+		},
+		"shoppingList": {
+			"nav": "Boodschappenlijst",
+			"empty": "Je boodschappenlijst is leeg"
 		}
 	},
 	"pagination": {
@@ -26,6 +30,23 @@
 	"sort": {
 		"ascending": "Oplopend",
 		"descending": "Aflopend"
+	},
+	"shoppingList": {
+		"add": "Toevoegen",
+		"addP2": "Voeg {quantity} toe (beste prijs)",
+		"remove": "Verwijderen",
+		"increase": "Aantal verhogen",
+		"decrease": "Aantal verlagen",
+		"promotion": "Promotie",
+		"p2Applied": "Hoeveelheidsprijs toegepast",
+		"promotionAlert": "{name} heeft een actieve promotie!",
+		"product": "Product",
+		"unitPrice": "Eenheidsprijs",
+		"quantity": "Aantal",
+		"lineTotal": "Totaal",
+		"subtotal": "Subtotaal",
+		"savings": "Besparing",
+		"total": "Totaal"
 	},
 	"footer": "Het Colruyt-logo en alle bijbehorende logo's en ontwerpen zijn handelsmerken of geregistreerde handelsmerken van Colruyt Group. Alle andere handelsmerken zijn het eigendom van hun respectievelijke eigenaren."
 }

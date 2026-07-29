@@ -15,6 +15,10 @@
 		},
 		"favourites": {
 			"nav": "Favourites"
+		},
+		"shoppingList": {
+			"nav": "Shopping List",
+			"empty": "Your shopping list is empty"
 		}
 	},
 	"pagination": {
@@ -26,6 +30,23 @@
 	"sort": {
 		"ascending": "Ascending",
 		"descending": "Descending"
+	},
+	"shoppingList": {
+		"add": "Add",
+		"addP2": "Add {quantity} (best price)",
+		"remove": "Remove",
+		"increase": "Increase quantity",
+		"decrease": "Decrease quantity",
+		"promotion": "Promotion",
+		"p2Applied": "Bulk price applied",
+		"promotionAlert": "{name} has an active promotion!",
+		"product": "Product",
+		"unitPrice": "Unit price",
+		"quantity": "Quantity",
+		"lineTotal": "Total",
+		"subtotal": "Subtotal",
+		"savings": "Savings",
+		"total": "Total"
 	},
 	"footer": "The Colruyt logo and all associated logos and designs are trademarks or registered trademarks of Colruyt Group. All other trademarks are the property of their respective owners."
 }

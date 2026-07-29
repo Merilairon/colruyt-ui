@@ -15,6 +15,10 @@
 		},
 		"favourites": {
 			"nav": "Favoris"
+		},
+		"shoppingList": {
+			"nav": "Liste de courses",
+			"empty": "Votre liste de courses est vide"
 		}
 	},
 	"pagination": {
@@ -26,6 +30,23 @@
 	"sort": {
 		"ascending": "Ascendant",
 		"descending": "Descendant"
+	},
+	"shoppingList": {
+		"add": "Ajouter",
+		"addP2": "Ajouter {quantity} (meilleur prix)",
+		"remove": "Retirer",
+		"increase": "Augmenter la quantité",
+		"decrease": "Diminuer la quantité",
+		"promotion": "Promotion",
+		"p2Applied": "Prix par quantité appliqué",
+		"promotionAlert": "{name} bénéficie d'une promotion active !",
+		"product": "Produit",
+		"unitPrice": "Prix unitaire",
+		"quantity": "Quantité",
+		"lineTotal": "Total",
+		"subtotal": "Sous-total",
+		"savings": "Économies",
+		"total": "Total"
 	},
 	"footer": "Les logos Colruyt et tous les logos et designs associés sont des marques de commerce ou des marques déposées de Colruyt Group. Toutes les autres marques de commerce sont la propriété de leurs propriétaires respectifs."
 }

@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/stores';
-	import { A, Button, Spinner } from 'flowbite-svelte';
+	import { A, Badge, Button, Spinner } from 'flowbite-svelte';
 	import { Chart } from '@flowbite-svelte-plugins/chart';
 	import { ArrowLeftOutline } from 'flowbite-svelte-icons';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { _, locale, locales } from 'svelte-i18n';
+	import { hasActivePromotion } from '$lib/pricing';
+	import ShoppingListControls from '$lib/components/ShoppingListControls.svelte';
 
 	let previousPage: string = '/products';
 
@@ -155,6 +157,12 @@
 						>
 					</div>
 				{/if}
+				{#if hasActivePromotion(product)}
+					<Badge color="orange" class="mb-4">{$_('shoppingList.promotion')}</Badge>
+				{/if}
+				<div class="mb-4">
+					<ShoppingListControls {product} />
+				</div>
 				<Chart {options} />
 			</div>
 		</div>
