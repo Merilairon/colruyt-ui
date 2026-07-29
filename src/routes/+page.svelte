@@ -26,10 +26,10 @@
 
 <div class="mb-4 flex flex-col items-end justify-center gap-2">
     <ButtonGroup>
-        <Button on:click={openFormModal}>
+        <Button onclick={openFormModal}>
             <PlusOutline class="me-2 h-3 w-3" />
             Add new filter</Button>
-        <Button on:click={openManagerModal}>
+        <Button onclick={openManagerModal}>
             <CogOutline class="me-2 h-3 w-3" />
             Manage filters</Button>
     </ButtonGroup>
@@ -37,10 +37,10 @@
 
 <div class="mb-4 flex flex-col items-center justify-center gap-2">
     <ButtonGroup>
-        {#each $filters as filter, index}
+        {#each $filters as filter, index (filter.filterName)}
             <Button
                 color={activeFilter === index ? 'blue' : 'light'}
-                on:click={() => (activeFilter = index)}>{filter.filterName}</Button
+                onclick={() => (activeFilter = index)}>{filter.filterName}</Button
             >
         {/each}
     </ButtonGroup>

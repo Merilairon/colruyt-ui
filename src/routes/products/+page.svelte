@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { PaginationNav, Search, Spinner, Select, Label } from 'flowbite-svelte';
+	import { PaginationNav, Search, Spinner, Select } from 'flowbite-svelte';
 	import { debounce } from '$lib/debounce';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import products from '../../stores/products';
 	import { onMount } from 'svelte';
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import { replaceState } from '$app/navigation';
-	import { _, locale, locales } from 'svelte-i18n';
+	import { _ } from 'svelte-i18n';
 
-	// svelte-ignore non_reactive_update
-	let pageSize = 60;
+	let pageSize = $state(60);
+	// svelte-ignore state_referenced_locally
 	let helper = $state({ start: 1, end: pageSize, page: 1, total: 100 });
 	let includeUnavailable = false;
 	let savedSearchValue = $state('');
@@ -57,6 +57,7 @@
 		page.url.searchParams.set('page', helper.page.toString());
 		page.url.searchParams.set('pageSize', pageSize.toString());
 
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		replaceState(page.url, page.state);
 
 		fetchProducts(
@@ -105,6 +106,7 @@
 		page.url.searchParams.set('page', helper.page.toString());
 		page.url.searchParams.set('pageSize', pageSize.toString());
 
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		replaceState(page.url, page.state);
 		fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
 	};
@@ -150,7 +152,7 @@
 	<div
 		class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
-		{#each $products as product, index}
+		{#each $products as product (product.productId)}
 			<ProductCard {product} includeFavouriteButton={true} />
 		{/each}
 	</div>

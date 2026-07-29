@@ -1,23 +1,13 @@
 <script lang="ts">
-	import {
-		Badge,
-		Button,
-		Card,
-		Label,
-		Pagination,
-		PaginationItem,
-		PaginationNav,
-		Select,
-		Spinner
-	} from 'flowbite-svelte';
-	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
-	import { onMount } from 'svelte';
+	import { Badge, Card } from 'flowbite-svelte';
+
+	import { resolve } from '$app/paths';
 
 	const { promotion = $bindable() } = $props();
 </script>
 
 <Card class={promotion.topPromo ? 'relative p-8 shadow-orange-500' : 'relative p-8'}>
-	<a href="/promotions/{promotion.promotionId}" class="mb-4">
+	<a href={resolve(`/promotions/${promotion.promotionId}`)} class="mb-4">
 		<div class="card-image">
 			<img class="rounded-xl" src={promotion.products[0]?.thumbNail} alt={promotion.promotionId} />
 		</div>
@@ -27,7 +17,7 @@
 					{#if promotion.promotionTexts && promotion.promotionTexts.length > 0}
 						{promotion.promotionTexts[0]?.text}
 					{:else if promotion.seoBrandList}
-						{#each promotion.seoBrandList.slice(0, 5) as brandName}
+						{#each promotion.seoBrandList.slice(0, 5) as brandName (brandName)}
 							{brandName}<br />
 						{/each}
 					{/if}
@@ -36,13 +26,11 @@
 		</div>
 
 		<div class="promo-info-left">
-			{#snippet text()}
-				<Badge class="ms-3">
-					-{promotion.benefits[0]?.benefitPercentage
-						? `${promotion.benefits[0]?.benefitPercentage}%`
-						: `€${promotion.benefits[0]?.benefitAmount / 100}`}
-				</Badge>
-			{/snippet}
+			<Badge class="ms-3">
+				-{promotion.benefits[0]?.benefitPercentage
+					? `${promotion.benefits[0]?.benefitPercentage}%`
+					: `€${promotion.benefits[0]?.benefitAmount / 100}`}
+			</Badge>
 		</div>
 		<div class="promo-info-right">
 			<span class="text font-bold text-red-700 dark:text-white"

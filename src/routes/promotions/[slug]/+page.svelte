@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { afterNavigate, goto } from '$app/navigation';
+	import { afterNavigate } from '$app/navigation';
 	import { Badge, Button, Spinner } from 'flowbite-svelte';
 	import { ArrowLeftOutline } from 'flowbite-svelte-icons';
 	import { onMount } from 'svelte';
+	import { type Promotion } from '$lib/pricing';
 	import ProductCard from '$lib/components/ProductCard.svelte';
 
 	let previousPage: string = '/promotions';
@@ -13,7 +14,7 @@
 			from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
 	});
 
-	let promotion: any = $state(undefined);
+	let promotion: (Promotion & { message?: string }) | undefined = $state(undefined);
 
 	onMount(async () => {
 		try {
@@ -27,7 +28,7 @@
 	});
 
 	const goBack = () => {
-		goto(previousPage);
+		window.history.back();
 	};
 </script>
 
@@ -55,7 +56,7 @@
 					- {promotion?.activeEndDate.toLocaleString().replaceAll('-', '/')}</span
 				>
 			</p>
-			{#each promotion?.benefits as benefit (benefit.id)}
+			{#each promotion?.benefits as benefit, index (benefit.id ?? index)}
 				<Badge color="red" class="mt-4 mr-4 min-h-20 min-w-48">
 					<span class="float-left m-2 p-2 text-left">
 						- {benefit.benefitAmount

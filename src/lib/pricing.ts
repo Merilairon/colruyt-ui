@@ -1,4 +1,5 @@
 export interface PriceBenefit {
+	id?: string | number;
 	benefitId?: number;
 	benefitAmount?: number;
 	benefitPercentage?: number;
@@ -15,18 +16,37 @@ export interface Promotion {
 	topPromo?: boolean;
 	benefits?: PriceBenefit[];
 	texts?: { text: string }[];
-	products?: string[];
+	promotionTexts?: { text: string }[];
+	products?: Product[];
 }
 
 export interface ProductPrice {
 	basicPrice: number;
 	quantityPrice?: number;
 	quantityPriceQuantity?: string;
+	date?: string;
 }
 
 export interface PricedProduct {
 	promotions?: Promotion[];
 	prices?: ProductPrice[];
+}
+
+export interface PriceChange {
+	priceChangeType: string;
+	priceChange: number;
+	priceChangePercentage: number;
+}
+
+export interface Product extends PricedProduct {
+	productId: string;
+	name: string;
+	LongName: string;
+	squareImage: string;
+	thumbNail?: string;
+	technicalArticleNumber: string;
+	priceChanges?: PriceChange[];
+	message?: string;
 }
 
 export type PriceSource = 'promotion' | 'p2' | 'basic';

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Modal, Label, Checkbox, Button, Input, Select } from 'flowbite-svelte';
+	import { Modal, Label, Button, Input, Select } from 'flowbite-svelte';
 	import filters from '../../stores/filters';
 	let { formModal = $bindable() } = $props();
 	let error = $state('');

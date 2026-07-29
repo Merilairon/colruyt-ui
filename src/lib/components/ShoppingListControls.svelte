@@ -32,7 +32,7 @@
 				size="xs"
 				pill
 				color="light"
-				class="!p-2 cursor-pointer"
+				class="p-2! cursor-pointer"
 				aria-label={$_('shoppingList.decrease')}
 				onclick={() => setShoppingListQuantity(product.productId, quantityInList - 1)}
 			>
@@ -45,7 +45,7 @@
 				size="xs"
 				pill
 				color="light"
-				class="!p-2 cursor-pointer"
+				class="p-2! cursor-pointer"
 				aria-label={$_('shoppingList.increase')}
 				onclick={() => setShoppingListQuantity(product.productId, quantityInList + 1)}
 			>
@@ -55,7 +55,7 @@
 				size="xs"
 				pill
 				color="red"
-				class="!p-2 cursor-pointer"
+				class="p-2! cursor-pointer"
 				aria-label={$_('shoppingList.remove')}
 				onclick={() => removeFromShoppingList(product.productId)}
 			>

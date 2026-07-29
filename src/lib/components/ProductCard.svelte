@@ -2,9 +2,10 @@
 	import { Badge, Button, Card } from 'flowbite-svelte';
 	import { AppleFullOutline, HeartOutline, HeartSolid } from 'flowbite-svelte-icons';
 	import favourites from '../../stores/favourite';
-	import { _, locale, locales } from 'svelte-i18n';
+	import { _ } from 'svelte-i18n';
     import { slugify } from '../slugify';
-	import { hasActivePromotion } from '../pricing';
+	import { resolve } from '$app/paths';
+	import { hasActivePromotion, type PriceChange } from '../pricing';
 	import ShoppingListControls from './ShoppingListControls.svelte';
 
 	let { includeFavouriteButton = false, product } = $props();
@@ -28,8 +29,8 @@
 	}
 
 	$effect(() => {
-		priceChangeP1 = product.priceChanges?.find((pc: any) => pc.priceChangeType === 'P1');
-		priceChangeP2 = product.priceChanges?.find((pc: any) => pc.priceChangeType === 'P2');
+		priceChangeP1 = product.priceChanges?.find((pc: PriceChange) => pc.priceChangeType === 'P1');
+		priceChangeP2 = product.priceChanges?.find((pc: PriceChange) => pc.priceChangeType === 'P2');
 	});
 </script>
 
@@ -38,7 +39,7 @@
 	class="flex h-full flex-col p-8 transition-transform duration-200 ease-in-out hover:scale-105"
 >
 	<div class="card">
-		<a href="/products/{slugify(product.name)}-{product.productId}" aria-label={`View details for ${product.LongName}`}>
+		<a href={resolve(`/products/${slugify(product.name)}-${product.productId}`)} aria-label={`View details for ${product.LongName}`}>
 			<div class="card-image">
 				<img alt={product.name} class="rounded-xl" src={product.squareImage} loading="lazy"/>
 			</div>
@@ -80,7 +81,7 @@
 		{#if includeFavouriteButton}
 			<div class="favouriteBtn">
 				<Button
-					class="h-8 w-8 cursor-pointer !p-2"
+					class="h-8 w-8 cursor-pointer p-2!"
 					onclick={() => handleFavourite(product.productId)}
 					pill
 					color="red"
@@ -167,7 +168,7 @@
 		right: 0;
 	}
 
-	.promo-badge {
+	:global(.promo-badge) {
 		position: absolute;
 		bottom: 0;
 		left: 0;

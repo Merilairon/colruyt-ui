@@ -4,7 +4,7 @@
 	import promotions from '../../stores/promotions';
 	import { onMount } from 'svelte';
 	import PromotionCard from '$lib/components/PromotionCard.svelte';
-	import { _, locale, locales } from 'svelte-i18n';
+	import { _ } from 'svelte-i18n';
 	import StateDisplay from '$lib/components/StateDisplay.svelte';
 
 	let pageSize = 60;
@@ -95,7 +95,7 @@
 	<div
 		class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
-		{#each filteredPromotions as promotion, index}
+		{#each filteredPromotions as promotion (promotion.promotionId)}
 			<PromotionCard {promotion} />
 		{/each}
 	</div>

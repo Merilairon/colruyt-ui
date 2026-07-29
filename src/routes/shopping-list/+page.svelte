@@ -13,10 +13,10 @@
 	} from 'flowbite-svelte';
 	import { MinusOutline, PlusOutline, TrashBinOutline } from 'flowbite-svelte-icons';
 	import shoppingList, { removeFromShoppingList, setShoppingListQuantity } from '../../stores/shoppingList';
-	import { getEffectivePrice, hasActivePromotion } from '$lib/pricing';
+	import { getEffectivePrice, hasActivePromotion, type Product } from '$lib/pricing';
 	import StateDisplay from '$lib/components/StateDisplay.svelte';
 
-	let productsById: Record<string, any> = $state({});
+	let productsById: Record<string, Product> = $state({});
 	let doneFetching = $state(false);
 
 	let idsKey = $derived(
@@ -29,7 +29,7 @@
 	onMount(fetchProducts);
 
 	$effect(() => {
-		idsKey;
+		void idsKey;
 		fetchProducts();
 	});
 
@@ -46,7 +46,9 @@
 				`https://colruyt.merilairon.com/api/products?page=1&size=${ids.length}&favourites=${ids}`
 			);
 			const data = await response.json();
-			productsById = Object.fromEntries((data.products ?? []).map((p: any) => [p.productId, p]));
+			productsById = Object.fromEntries(
+				(data.products ?? []).map((p: Product) => [p.productId, p])
+			);
 		} catch (error) {
 			console.log(error);
 		} finally {
@@ -136,7 +138,7 @@
 								size="xs"
 								pill
 								color="light"
-								class="!p-2 cursor-pointer"
+								class="p-2! cursor-pointer"
 								aria-label={$_('shoppingList.decrease')}
 								onclick={() => setShoppingListQuantity(line.item.productId, line.item.quantity - 1)}
 							>
@@ -147,7 +149,7 @@
 								size="xs"
 								pill
 								color="light"
-								class="!p-2 cursor-pointer"
+								class="p-2! cursor-pointer"
 								aria-label={$_('shoppingList.increase')}
 								onclick={() => setShoppingListQuantity(line.item.productId, line.item.quantity + 1)}
 							>
@@ -161,7 +163,7 @@
 							size="xs"
 							pill
 							color="red"
-							class="!p-2 cursor-pointer"
+							class="p-2! cursor-pointer"
 							aria-label={$_('shoppingList.remove')}
 							onclick={() => removeFromShoppingList(line.item.productId)}
 						>
