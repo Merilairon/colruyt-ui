@@ -58,42 +58,41 @@
     <link rel="manifest" href="/manifest.json">
 </svelte:head>
 
-<div class="relative px-8">
-	<Navbar
-		class="fixed inset-s-0 top-0 z-20 w-full bg-white px-2 py-2.5 shadow-lg sm:px-4 dark:bg-slate-600"
-		color="form"
-	>
-		<NavBrand href="/">
-			<img alt="Colruit Logo" class="me-3 h-6 sm:h-9" src="/images/colruit-logo.svg" />
-			<span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white"
-				>Colruit</span
-			>
-		</NavBrand>
-		<NavHamburger />
-		<NavUl {activeUrl}>
-			<NavLi href="/products">{$_('page.products.nav')}</NavLi>
-			<NavLi href="/changes">{$_('page.changes.nav')}</NavLi>
-			<NavLi href="/promotions">{$_('page.promotions.nav')}</NavLi>
-			<NavLi href="/favourites">{$_('page.favourites.nav')}</NavLi>
-			<NavLi href="/shopping-list">{$_('page.shoppingList.nav')}</NavLi>
-		</NavUl>
-		<div class="flex items-center justify-center gap-4">
-			<DarkMode class="cursor-pointer" />
-			<br />
-			<Select bind:value={$locale}>
-				{#each $locales as locale (locale)}
-					<option value={locale}>{locale.toUpperCase()}</option>
-				{/each}
-			</Select>
-		</div>
-	</Navbar>
-</div>
-<div style="margin-top: 5em">
-	<div class="p-8">
-		{@render children?.()}
+<div class="flex min-h-screen flex-col">
+	<div class="relative px-8">
+		<Navbar
+			class="fixed inset-s-0 top-0 z-20 w-full bg-white px-2 py-2.5 shadow-lg sm:px-4 dark:bg-slate-600"
+			color="form"
+		>
+			<NavBrand href="/">
+				<img alt="Colruit Logo" class="me-3 h-6 sm:h-9" src="/images/colruit-logo.svg" />
+				<span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white"
+					>Colruit</span
+				>
+			</NavBrand>
+			<NavHamburger />
+			<NavUl {activeUrl}>
+				<NavLi href="/products">{$_('page.products.nav')}</NavLi>
+				<NavLi href="/changes">{$_('page.changes.nav')}</NavLi>
+				<NavLi href="/promotions">{$_('page.promotions.nav')}</NavLi>
+				<NavLi href="/favourites">{$_('page.favourites.nav')}</NavLi>
+				<NavLi href="/shopping-list">{$_('page.shoppingList.nav')}</NavLi>
+			</NavUl>
+			<div class="flex items-center justify-center gap-4">
+				<DarkMode class="cursor-pointer" />
+				<br />
+				<Select bind:value={$locale}>
+					{#each $locales as locale (locale)}
+						<option value={locale}>{locale.toUpperCase()}</option>
+					{/each}
+				</Select>
+			</div>
+		</Navbar>
 	</div>
-</div>
-<Footer footerType="sitemap">
+	<main class="flex-1 p-8" style="margin-top: 5em">
+		{@render children?.()}
+	</main>
+	<Footer footerType="sitemap">
 	<div
 		class="bg-gray-100 px-4 py-6 text-gray-700 md:flex md:items-center md:justify-between dark:bg-gray-700 dark:text-white"
 	>
@@ -112,6 +111,7 @@
 		</div>
 	</div>
 </Footer>
+</div>
 
 {#if !hideSpeedDial}
 	<Button
