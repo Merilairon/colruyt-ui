@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
 	import {
 		Badge,
@@ -15,6 +14,7 @@
 	import shoppingList, { removeFromShoppingList, setShoppingListQuantity } from '../../stores/shoppingList';
 	import {
 		getEffectivePrice,
+		getP2Gap,
 		getPromotionGap,
 		getPromotionQuantities,
 		type CartLine,
@@ -46,8 +46,6 @@
 			.sort()
 			.join(',')
 	);
-
-	onMount(fetchProducts);
 
 	$effect(() => {
 		void idsKey;
@@ -135,12 +133,14 @@
 					.find((total): total is number => total !== undefined);
 				const effective = getEffectivePrice(product, item.quantity, { promotionQuantity });
 				const gap = getPromotionGap(product, (id) => promotionQuantities.get(id));
+				const p2Gap = getP2Gap(product, item.quantity);
 				const basicPrice = product.prices?.[0]?.basicPrice ?? 0;
 				return {
 					item,
 					product,
 					effective,
 					gap,
+					p2Gap,
 					basicPrice,
 					lineTotalBasic: basicPrice * item.quantity,
 					lineTotal: effective.unitPrice * item.quantity,
@@ -210,8 +210,23 @@
 										+{gap.needed}
 									</Button>
 								</div>
-							{/if}
-							</div>
+								{:else if line.p2Gap}
+								{@const p2Gap = line.p2Gap}
+								<div class="mt-1 flex items-center gap-2">
+									<Badge color="yellow">{$_('shoppingList.missingP2')}</Badge>
+									<Button
+										size="xs"
+										pill
+										color="yellow"
+										class="cursor-pointer"
+										aria-label={$_('shoppingList.addMissing', { values: { needed: p2Gap.needed } })}
+										onclick={() => setShoppingListQuantity(line.item.productId, line.item.quantity + p2Gap.needed)}
+									>
+										+{p2Gap.needed}
+									</Button>
+								</div>
+								{/if}
+								</div>
 						</div>
 					</TableBodyCell>
 					<TableBodyCell>

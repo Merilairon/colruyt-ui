@@ -125,6 +125,18 @@ export function getP2Quantity(price: ProductPrice | undefined): number | undefin
 	return Number.isNaN(quantity) ? undefined : quantity;
 }
 
+export interface P2Gap {
+	needed: number;
+}
+
+export function getP2Gap(product: PricedProduct, quantity: number): P2Gap | undefined {
+	const price = product.prices?.[0];
+	const threshold = getP2Quantity(price);
+	if (threshold === undefined || price?.quantityPrice === undefined) return undefined;
+	if (quantity >= threshold) return undefined;
+	return { needed: threshold - quantity };
+}
+
 export interface EffectivePriceOptions {
 	now?: Date;
 	/** Combined quantity across all products sharing the same mix-and-match promotion. Defaults to `quantity`. */

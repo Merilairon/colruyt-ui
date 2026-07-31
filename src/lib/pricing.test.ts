@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
 	getActivePromotions,
 	getEffectivePrice,
+	getP2Gap,
 	getP2Quantity,
 	getPromotionGap,
 	getPromotionQuantities,
@@ -314,5 +315,28 @@ describe('getPromotionGap', () => {
 		const gap = getPromotionGap(product, getQty, now);
 		expect(gap?.promotion.promotionId).toBe('promo-near');
 		expect(gap?.needed).toBe(1);
+	});
+});
+
+describe('getP2Gap', () => {
+	it('returns how many more items are needed to reach the P2 threshold', () => {
+		const product = { prices: [{ basicPrice: 2, quantityPrice: 1.5, quantityPriceQuantity: '3' }] };
+		expect(getP2Gap(product, 1)).toEqual({ needed: 2 });
+	});
+
+	it('returns undefined when the threshold is already reached', () => {
+		const product = { prices: [{ basicPrice: 2, quantityPrice: 1.5, quantityPriceQuantity: '3' }] };
+		expect(getP2Gap(product, 3)).toBeUndefined();
+		expect(getP2Gap(product, 5)).toBeUndefined();
+	});
+
+	it('returns undefined when there is no P2 price', () => {
+		const product = { prices: [{ basicPrice: 2, quantityPriceQuantity: '3' }] };
+		expect(getP2Gap(product, 1)).toBeUndefined();
+	});
+
+	it('returns undefined when there is no P2 threshold', () => {
+		const product = { prices: [{ basicPrice: 2 }] };
+		expect(getP2Gap(product, 1)).toBeUndefined();
 	});
 });

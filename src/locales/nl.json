@@ -40,6 +40,7 @@
 		"promotion": "Promotie",
 		"missingPromotion": "Promotie niet bereikt",
 		"addMissing": "Voeg {needed} toe",
+		"missingP2": "Hoeveelheidsprijs niet bereikt",
 		"p2Applied": "Hoeveelheidsprijs toegepast",
 		"added": "{name} toegevoegd aan boodschappenlijst",
 		"product": "Product",

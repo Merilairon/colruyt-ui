@@ -40,6 +40,7 @@
 		"promotion": "Promotion",
 		"missingPromotion": "Missing promotion",
 		"addMissing": "Add {needed}",
+		"missingP2": "Missing bulk price",
 		"p2Applied": "Bulk price applied",
 		"added": "{name} added to shopping list",
 		"product": "Product",

@@ -40,6 +40,7 @@
 		"promotion": "Promotion",
 		"missingPromotion": "Promotion non atteinte",
 		"addMissing": "Ajouter {needed}",
+		"missingP2": "Prix par quantité non atteint",
 		"p2Applied": "Prix par quantité appliqué",
 		"added": "{name} ajouté à la liste de courses",
 		"product": "Produit",
