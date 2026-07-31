@@ -22,7 +22,9 @@
 	import { CaretUpSolid, GithubSolid } from 'flowbite-svelte-icons';
 	import { browser } from '$app/environment';
 	import { onMount } from 'svelte';
-	import notification from '../stores/notification';
+	import { flip } from 'svelte/animate';
+	import { fly } from 'svelte/transition';
+	import toasts, { dismiss } from '../stores/notification';
 
 	interface Props {
 		children?: import('svelte').Snippet;
@@ -31,11 +33,6 @@
 	let { children }: Props = $props();
 	let activeUrl: string = $derived(page.url.pathname);
 	let hideSpeedDial = $state(true);
-	let toastVisible = $state(false);
-
-	$effect(() => {
-		toastVisible = $notification.visible;
-	});
 
 	onMount(() => {
 		if (browser) {
@@ -128,8 +125,12 @@
 	</Button>
 {/if}
 
-{#if toastVisible}
-	<Toast color="orange" position="top-right" bind:toastStatus={toastVisible}>
-		{$notification.message}
-	</Toast>
-{/if}
+<div class="fixed inset-e-5 top-20 z-50 flex flex-col gap-2">
+	{#each $toasts as toast (toast.id)}
+		<div animate:flip={{ duration: 200 }} transition:fly={{ y: 20, duration: 200 }}>
+			<Toast color="orange" onclose={() => dismiss(toast.id)}>
+				{toast.message}
+			</Toast>
+		</div>
+	{/each}
+</div>

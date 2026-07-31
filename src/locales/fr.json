@@ -41,7 +41,7 @@
 		"missingPromotion": "Promotion non atteinte",
 		"addMissing": "Ajouter {needed}",
 		"p2Applied": "Prix par quantité appliqué",
-		"promotionAlert": "{name} bénéficie d'une promotion active !",
+		"added": "{name} ajouté à la liste de courses",
 		"product": "Produit",
 		"unitPrice": "Prix unitaire",
 		"quantity": "Quantité",

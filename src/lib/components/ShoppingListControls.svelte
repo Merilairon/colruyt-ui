@@ -7,7 +7,7 @@
 		removeFromShoppingList,
 		setShoppingListQuantity
 	} from '../../stores/shoppingList';
-	import { getP2Quantity, hasActivePromotion } from '../pricing';
+	import { getP2Quantity } from '../pricing';
 	import { notify } from '../../stores/notification';
 
 	let { product } = $props();
@@ -19,9 +19,7 @@
 
 	function handleAdd(quantity: number) {
 		addToShoppingList(product.productId, quantity);
-		if (hasActivePromotion(product)) {
-			notify($_('shoppingList.promotionAlert', { values: { name: product.LongName ?? product.name } }));
-		}
+		notify($_('shoppingList.added', { values: { name: product.LongName ?? product.name } }));
 	}
 </script>
 
