@@ -22,8 +22,10 @@ src/routes/
 │       └── +page.svelte    # Promotion detail (/promotions/[slug])
 ├── favourites/
 │   └── +page.svelte        # Favourites (/favourites)
-└── changes/
-    └── +page.svelte        # Price changes (/changes)
+├── changes/
+│   └── +page.svelte        # Price changes (/changes)
+└── shopping-list/
+    └── +page.svelte        # Shopping list / cart (/shopping-list)
 ```
 
 ---
@@ -35,11 +37,13 @@ src/routes/
 **Components:** `FilterPopup`, `FilterManagerPopup`, `ProductsOverview`
 
 **State:**
+
 - `activeFilter` - Index of selected filter
 - `formModal` - Add filter modal
 - `managerModal` - Manage filters modal
 
 **Behavior:**
+
 - Filter buttons from `$filters` store
 - Click filter → updates `activeFilter` → `ProductsOverview` re-fetches
 - "Add new filter" / "Manage filters" buttons open modals
@@ -49,12 +53,14 @@ src/routes/
 ### /products - `products/+page.svelte`
 
 **Features:**
+
 - Full product listing with search, sort, pagination
 - URL-synced pagination (uses `replaceState`)
 - Category filter from URL params
 - Availability toggle
 
 **State (Runes):**
+
 ```typescript
 let pageSize = 60;
 let helper = $state({ start: 1, end: pageSize, page: 1, total: 100 });
@@ -66,16 +72,19 @@ let activeCategory = $state('');
 ```
 
 **Derived:**
+
 ```typescript
 let paginationData = $derived(() => { ... });
 let paginationStatus = $derived(() => { ... });
 ```
 
 **Effects:**
+
 - `$effect` - Fetch on page/sort/search/category change
 - Debounced search (500ms)
 
 **API:**
+
 ```
 GET /api/products
   ?page={page}&size={pageSize}
@@ -90,12 +99,14 @@ GET /api/products
 ### /products/[slug] - `products/[slug]/+page.svelte`
 
 **Features:**
+
 - Product detail view
 - Price history chart
 - Share button
 - Favourite toggle
 
 **Params:**
+
 ```typescript
 // params.slug from route
 const slug = $derived($page.params.slug);
@@ -106,6 +117,7 @@ const slug = $derived($page.params.slug);
 ### /promotions - `promotions/+page.svelte`
 
 **Features:**
+
 - Paginated promotions list
 - Search, sort, pagination
 - Skeleton loaders
@@ -113,6 +125,7 @@ const slug = $derived($page.params.slug);
 **State:** Similar to products page
 
 **API:**
+
 ```
 GET /api/promotions
   ?page={page}&size={pageSize}
@@ -125,6 +138,7 @@ GET /api/promotions
 ### /promotions/[slug] - `promotions/[slug]/+page.svelte`
 
 **Features:**
+
 - Promotion detail
 - Valid dates
 - Products in promotion
@@ -135,11 +149,13 @@ GET /api/promotions
 ### /favourites - `favourites/+page.svelte`
 
 **Features:**
+
 - Paginated favourite products
 - Fetches via API with favourite IDs
 - Empty state when no favourites
 
 **State:**
+
 ```typescript
 let pageSize = 60;
 let helper = $state({ page: 1, total: 100 });
@@ -147,26 +163,64 @@ let filteredProducts = $state([]);
 ```
 
 **API:**
+
 ```
 GET /api/products
   ?page={page}&size={pageSize}
   &favourites={comma,separated,ids}
 ```
 
-**Pagination:** Custom `Pagination` component
+**Pagination:** Flowbite `PaginationNav` (same pattern as `/products` and `/promotions`)
 
 ---
 
 ### /changes - `changes/+page.svelte`
 
 **Features:**
+
 - Accordion of saved filters (from `$filters` store)
 - Each accordion shows `ProductsOverview` with filter criteria
 - "Add new change filter" / "Manage filters" buttons
 
 **State:**
+
 - `formModal` - Add filter modal
 - `managerModal` - Manage filters modal
+
+---
+
+### /shopping-list - `shopping-list/+page.svelte`
+
+**Features:**
+
+- Cart-style table of items added via `ShoppingListControls`
+- Per-line effective pricing (promotion / P2 / basic) via `$lib/pricing`
+- "Add N more" upsell prompts when a promotion or P2 tier is almost reached
+- Subtotal, total savings, and total summary
+
+**State:**
+
+```typescript
+let productsById: Record<string, Product> = $state({});
+let promotionsById: Record<string, Promotion> = $state({});
+let initialLoadDone = $state(false);
+```
+
+**Derived:**
+
+- `cartLines` - `CartLine[]` built from the `shoppingList` store + fetched product data
+- `promotionQuantities` - combined quantities per promotion (`getPromotionQuantities`)
+- `lineItems` - per-line effective price, gap prompts, and totals
+- `subtotal`, `totalSavings`, `total`
+
+**API:**
+
+```
+GET /api/products?page=1&size={n}&favourites={comma,separated,ids}
+GET /api/promotions/{id}   # fetched per-promotion to obtain full `benefits`
+```
+
+See `docs/PRICING.md` for the pricing engine used to compute line prices.
 
 ---
 
@@ -175,6 +229,7 @@ GET /api/products
 ### +layout.svelte
 
 **Provides:**
+
 - Navbar (navigation, dark mode toggle, locale selector)
 - Footer (copyright, GitHub link)
 - Scroll-to-top button (appears after 200px scroll)
@@ -182,6 +237,7 @@ GET /api/products
 - Global styles import
 
 **Global State:**
+
 ```typescript
 let activeUrl = $derived($page.url.pathname);
 let hideSpeedDial = $state(true);
@@ -193,12 +249,13 @@ let hideSpeedDial = $state(true);
 
 ### Navbar Links
 
-| Route | Label (i18n) |
-|-------|-------------|
-| `/products` | `page.products.nav` |
-| `/changes` | `page.changes.nav` |
-| `/promotions` | `page.promotions.nav` |
-| `/favourites` | `page.favourites.nav` |
+| Route            | Label (i18n)            |
+| ---------------- | ----------------------- |
+| `/products`      | `page.products.nav`     |
+| `/changes`       | `page.changes.nav`      |
+| `/promotions`    | `page.promotions.nav`   |
+| `/favourites`    | `page.favourites.nav`   |
+| `/shopping-list` | `page.shoppingList.nav` |
 
 ### Programmatic Navigation
 
@@ -224,7 +281,7 @@ Validates route params as integers.
 
 ```typescript
 export function match(param: string) {
-  return /^\d+$/.test(param);
+	return /^\d+$/.test(param);
 }
 ```
 
@@ -236,15 +293,16 @@ export function match(param: string) {
 
 ### Server vs Client
 
-| Route | Loading |
-|-------|---------|
-| `/` (home) | Client-side (CSR) |
-| `/products` | Client-side (CSR) |
-| `/products/[slug]` | Client-side (CSR) |
-| `/promotions` | Client-side (CSR) |
+| Route                | Loading           |
+| -------------------- | ----------------- |
+| `/` (home)           | Client-side (CSR) |
+| `/products`          | Client-side (CSR) |
+| `/products/[slug]`   | Client-side (CSR) |
+| `/promotions`        | Client-side (CSR) |
 | `/promotions/[slug]` | Client-side (CSR) |
-| `/favourites` | Client-side (CSR) |
-| `/changes` | Client-side (CSR) |
+| `/favourites`        | Client-side (CSR) |
+| `/changes`           | Client-side (CSR) |
+| `/shopping-list`     | Client-side (CSR) |
 
 **Note:** All routes use client-side fetching via `$effect` in `+page.svelte`. No `+page.server.ts` files currently.
 
@@ -257,6 +315,7 @@ export function match(param: string) {
 **Current:** No explicit prerender config. All routes dynamic (CSR).
 
 **To enable prerendering** for static routes:
+
 ```typescript
 // In +page.ts or +layout.ts
 export const prerender = true;
@@ -270,11 +329,12 @@ export const prerender = true;
 
 ```typescript
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/service-worker.js');
+	navigator.serviceWorker.register('/service-worker.js');
 }
 ```
 
 **Files:**
+
 - `static/service-worker.js` - SW logic
 - `static/manifest.json` - PWA manifest
 - `static/.well-known/gpc.json` - Global Privacy Control

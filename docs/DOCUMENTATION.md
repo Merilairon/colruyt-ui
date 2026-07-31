@@ -1,18 +1,21 @@
-# Documentation
-## Overview
-The project is a web application built using SvelteKit, with a focus on providing a user-friendly interface for managing products and promotions.
+# Documentation Index
 
-## Architecture
-The project's architecture consists of a client-side application built using SvelteKit, with a routing system based on file-based routing. The application uses Svelte Stores with svelte-persisted-store for localStorage persistence.
+Technical documentation for **Colruyt UI**, a SvelteKit application for browsing Colruyt products, promotions, and price changes, with favourites and a promotion-aware shopping list.
 
-## Components
-The project uses various components, including FilterPopup, FilterManagerPopup, ProductsOverview, and PromotionCard. These components are used to provide a user-friendly interface for managing products and promotions.
+For setup, scripts, and deployment, see the top-level [README.md](../README.md).
 
-## Routing
-The project's routing system is based on file-based routing using SvelteKit. The routing system includes routes for the home page, product list, product detail, promotions list, and promotions detail.
+## Sections
 
-## State Management
-The project uses Svelte Stores with svelte-persisted-store for localStorage persistence. The stores are used to manage the application's state, including the current filter, products, and promotions.
+| Doc                                  | Covers                                                                                       |
+| ------------------------------------ | -------------------------------------------------------------------------------------------- |
+| [ARCHITECTURE.md](./ARCHITECTURE.md) | Svelte stores (state management), persistence strategy, local component state (runes)        |
+| [COMPONENTS.md](./COMPONENTS.md)     | File-based routing, route-by-route behavior, layout, navigation, PWA/service worker          |
+| [PRICING.md](./PRICING.md)           | Promotion and P2 (multi-buy) pricing engine (`src/lib/pricing.ts`) used by the shopping list |
+| [UI_DESIGN.md](./UI_DESIGN.md)       | Design system, Tailwind/Flowbite conventions, component visual patterns, accessibility       |
+| [I18N.md](./I18N.md)                 | `svelte-i18n` setup, usage, and adding new languages                                         |
 
 ## Best Practices
-The project follows best practices for documentation, including writing clear and concise documentation, organizing content, and maintaining consistency. The documentation is organized into sections for overview, architecture, components, routing, state management, and best practices.
+
+- Keep each doc scoped to its concern — cross-reference instead of duplicating content.
+- Update the relevant doc in the same change that adds a route, store, or component.
+- Prefer accurate, minimal updates over rewriting whole sections.
