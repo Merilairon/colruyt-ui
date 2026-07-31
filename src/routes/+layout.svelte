@@ -31,7 +31,11 @@
 	let { children }: Props = $props();
 	let activeUrl: string = $derived(page.url.pathname);
 	let hideSpeedDial = $state(true);
-	let toastVisible = $derived($notification.visible);
+	let toastVisible = $state(false);
+
+	$effect(() => {
+		toastVisible = $notification.visible;
+	});
 
 	onMount(() => {
 		if (browser) {

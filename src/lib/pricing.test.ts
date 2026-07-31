@@ -3,10 +3,11 @@ import {
 	getActivePromotions,
 	getEffectivePrice,
 	getP2Quantity,
+	getPromotionQuantities,
 	hasActivePromotion,
 	isPromotionActive
 } from './pricing';
-import type { Promotion } from './pricing';
+import type { CartLine, Promotion } from './pricing';
 
 const now = new Date('2026-07-29T00:00:00Z');
 
@@ -64,36 +65,40 @@ describe('getP2Quantity', () => {
 describe('getEffectivePrice', () => {
 	it('uses the basic price when nothing else applies', () => {
 		const product = { prices: [{ basicPrice: 2 }] };
-		expect(getEffectivePrice(product, 1, now)).toEqual({ unitPrice: 2, source: 'basic' });
+		expect(getEffectivePrice(product, 1, { now })).toEqual({ unitPrice: 2, source: 'basic' });
 	});
 
 	it('uses the P2 price for all units once the threshold is reached', () => {
 		const product = { prices: [{ basicPrice: 2, quantityPrice: 1.5, quantityPriceQuantity: '3' }] };
-		expect(getEffectivePrice(product, 3, now)).toEqual({ unitPrice: 1.5, source: 'p2' });
-		expect(getEffectivePrice(product, 2, now)).toEqual({ unitPrice: 2, source: 'basic' });
+		expect(getEffectivePrice(product, 3, { now })).toEqual({ unitPrice: 1.5, source: 'p2' });
+		expect(getEffectivePrice(product, 2, { now })).toEqual({ unitPrice: 2, source: 'basic' });
 	});
 
 	it('applies a percentage promotion benefit to the basic price', () => {
+		const benefit = { minLimit: 2, benefitPercentage: 20 };
 		const product = {
 			prices: [{ basicPrice: 10 }],
-			promotions: [activePromotion({ benefits: [{ minLimit: 2, benefitPercentage: 20 }] })]
+			promotions: [activePromotion({ benefits: [benefit] })]
 		};
-		expect(getEffectivePrice(product, 2, now)).toEqual({
+		expect(getEffectivePrice(product, 2, { now })).toEqual({
 			unitPrice: 8,
 			source: 'promotion',
-			promotion: product.promotions[0]
+			promotion: product.promotions[0],
+			benefit
 		});
 	});
 
 	it('applies a fixed amount promotion benefit (in cents) to the basic price', () => {
+		const benefit = { minLimit: 1, benefitAmount: 150 };
 		const product = {
 			prices: [{ basicPrice: 5 }],
-			promotions: [activePromotion({ benefits: [{ minLimit: 1, benefitAmount: 150 }] })]
+			promotions: [activePromotion({ benefits: [benefit] })]
 		};
-		expect(getEffectivePrice(product, 1, now)).toEqual({
+		expect(getEffectivePrice(product, 1, { now })).toEqual({
 			unitPrice: 3.5,
 			source: 'promotion',
-			promotion: product.promotions[0]
+			promotion: product.promotions[0],
+			benefit
 		});
 	});
 
@@ -102,18 +107,157 @@ describe('getEffectivePrice', () => {
 			prices: [{ basicPrice: 10 }],
 			promotions: [activePromotion({ benefits: [{ minLimit: 2, benefitPercentage: 20 }] })]
 		};
-		expect(getEffectivePrice(product, 1, now)).toEqual({ unitPrice: 10, source: 'basic' });
+		expect(getEffectivePrice(product, 1, { now })).toEqual({ unitPrice: 10, source: 'basic' });
 	});
 
 	it('never lets the promotion price go below zero', () => {
+		const benefit = { minLimit: 1, benefitAmount: 500 };
 		const product = {
 			prices: [{ basicPrice: 1 }],
-			promotions: [activePromotion({ benefits: [{ minLimit: 1, benefitAmount: 500 }] })]
+			promotions: [activePromotion({ benefits: [benefit] })]
 		};
-		expect(getEffectivePrice(product, 1, now)).toEqual({
+		expect(getEffectivePrice(product, 1, { now })).toEqual({
 			unitPrice: 0,
 			source: 'promotion',
-			promotion: product.promotions[0]
+			promotion: product.promotions[0],
+			benefit
+		});
+	});
+
+	it('picks the highest qualifying tier instead of the first matching one', () => {
+		const bestBenefit = { minLimit: 3, benefitPercentage: 30 };
+		const product = {
+			prices: [{ basicPrice: 10 }],
+			promotions: [
+				activePromotion({
+					benefits: [{ minLimit: 2, benefitPercentage: 20 }, bestBenefit]
+				})
+			]
+		};
+		expect(getEffectivePrice(product, 3, { now })).toEqual({
+			unitPrice: 7,
+			source: 'promotion',
+			promotion: product.promotions[0],
+			benefit: bestBenefit
+		});
+	});
+
+	it('evaluates the minLimit against the mix-and-match promotionQuantity, not the line quantity', () => {
+		const benefit = { minLimit: 2, benefitPercentage: 20 };
+		const product = {
+			prices: [{ basicPrice: 10 }],
+			promotions: [activePromotion({ benefits: [benefit] })]
+		};
+		expect(getEffectivePrice(product, 1, { now })).toEqual({ unitPrice: 10, source: 'basic' });
+		expect(getEffectivePrice(product, 1, { now, promotionQuantity: 2 })).toEqual({
+			unitPrice: 8,
+			source: 'promotion',
+			promotion: product.promotions[0],
+			benefit
+		});
+	});
+
+	it('applies a percentage promotion when the API returns null for optional benefit fields', () => {
+		const benefit = {
+			minLimit: 2,
+			benefitAmount: null,
+			benefitPercentage: 50,
+			maxLimit: null
+		};
+		const product = {
+			prices: [{ basicPrice: 27.81 }],
+			promotions: [activePromotion({ promotionId: '102113COLR', benefits: [benefit] })]
+		};
+		expect(getEffectivePrice(product, 1, { now, promotionQuantity: 2 })).toEqual({
+			unitPrice: 13.905,
+			source: 'promotion',
+			promotion: product.promotions[0],
+			benefit
+		});
+	});
+});
+
+describe('getPromotionQuantities', () => {
+	it('sums quantities across different products sharing the same mix-and-match promotion', () => {
+		const promotion = activePromotion({ promotionId: 'mix-1' });
+		const lines: CartLine[] = [
+			{ productId: 'a', product: { promotions: [promotion] }, quantity: 1 },
+			{ productId: 'b', product: { promotions: [promotion] }, quantity: 2 }
+		];
+		expect(getPromotionQuantities(lines, now).get('mix-1')).toBe(3);
+	});
+
+	it('keeps separate promotions independent', () => {
+		const lines: CartLine[] = [
+			{
+				productId: 'a',
+				product: { promotions: [activePromotion({ promotionId: 'promo-a' })] },
+				quantity: 1
+			},
+			{
+				productId: 'b',
+				product: { promotions: [activePromotion({ promotionId: 'promo-b' })] },
+				quantity: 4
+			}
+		];
+		const totals = getPromotionQuantities(lines, now);
+		expect(totals.get('promo-a')).toBe(1);
+		expect(totals.get('promo-b')).toBe(4);
+	});
+
+	it('ignores inactive promotions', () => {
+		const lines: CartLine[] = [
+			{
+				productId: 'a',
+				product: { promotions: [activePromotion({ activeEndDate: '2026-07-01' })] },
+				quantity: 5
+			}
+		];
+		expect(getPromotionQuantities(lines, now).size).toBe(0);
+	});
+
+	it('reproduces the shopping-list flow: two different products, quantity 1 each, reach the mix-and-match minLimit once enriched with benefits', () => {
+		// The bulk products endpoint returns a promotion stub without `benefits`; the shopping list
+		// enriches it with the full promotion (fetched separately) before pricing is calculated.
+		const promotionStub = activePromotion({ promotionId: '102113COLR', benefits: undefined });
+		const fullPromotion = activePromotion({
+			promotionId: '102113COLR',
+			benefits: [{ minLimit: 2, benefitPercentage: 50 }]
+		});
+
+		const productA = { prices: [{ basicPrice: 27.81 }], promotions: [promotionStub] };
+		const productB = { prices: [{ basicPrice: 13.99 }], promotions: [promotionStub] };
+
+		function withEnrichedPromotions<T extends { promotions?: Promotion[] }>(product: T): T {
+			return {
+				...product,
+				promotions: product.promotions?.map((p) =>
+					p.promotionId === fullPromotion.promotionId ? fullPromotion : p
+				)
+			};
+		}
+
+		const enrichedA = withEnrichedPromotions(productA);
+		const enrichedB = withEnrichedPromotions(productB);
+
+		const promotionQuantities = getPromotionQuantities(
+			[
+				{ productId: 'a', product: enrichedA, quantity: 1 },
+				{ productId: 'b', product: enrichedB, quantity: 1 }
+			],
+			now
+		);
+		expect(promotionQuantities.get('102113COLR')).toBe(2);
+
+		const effectiveA = getEffectivePrice(enrichedA, 1, {
+			now,
+			promotionQuantity: promotionQuantities.get('102113COLR')
+		});
+		expect(effectiveA).toEqual({
+			unitPrice: 13.905,
+			source: 'promotion',
+			promotion: fullPromotion,
+			benefit: fullPromotion.benefits![0]
 		});
 	});
 });
