@@ -107,7 +107,7 @@
 			</div>
 		{/if}
 		{#if hasActivePromotion(product)}
-			<Badge color="orange" class="promo-badge">{$_('shoppingList.promotion')}</Badge>
+			<Badge color="orange" class="promo-badge mt-2">{$_('shoppingList.promotion')}</Badge>
 		{/if}
 	</div>
 	<div class="mt-auto flex justify-center pt-3">
@@ -168,9 +168,4 @@
 		right: 0;
 	}
 
-	:global(.promo-badge) {
-		position: absolute;
-		bottom: 0;
-		left: 0;
-	}
 </style>
