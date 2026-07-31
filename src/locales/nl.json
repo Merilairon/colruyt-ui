@@ -38,6 +38,8 @@
 		"increase": "Aantal verhogen",
 		"decrease": "Aantal verlagen",
 		"promotion": "Promotie",
+		"missingPromotion": "Promotie niet bereikt",
+		"addMissing": "Voeg {needed} toe",
 		"p2Applied": "Hoeveelheidsprijs toegepast",
 		"promotionAlert": "{name} heeft een actieve promotie!",
 		"product": "Product",

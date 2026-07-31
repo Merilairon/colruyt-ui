@@ -3,6 +3,7 @@ import {
 	getActivePromotions,
 	getEffectivePrice,
 	getP2Quantity,
+	getPromotionGap,
 	getPromotionQuantities,
 	hasActivePromotion,
 	isPromotionActive
@@ -259,5 +260,59 @@ describe('getPromotionQuantities', () => {
 			promotion: fullPromotion,
 			benefit: fullPromotion.benefits![0]
 		});
+	});
+});
+
+describe('getPromotionGap', () => {
+	it('returns how many more items are needed to reach the promotion', () => {
+		const promotion = activePromotion({
+			promotionId: 'promo-1',
+			benefits: [{ minLimit: 3, benefitPercentage: 20 }]
+		});
+		const product = { prices: [{ basicPrice: 10 }], promotions: [promotion] };
+		const getQty = (id: string) => (id === 'promo-1' ? 1 : undefined);
+
+		const gap = getPromotionGap(product, getQty, now);
+		expect(gap).toEqual({ promotion, benefit: promotion.benefits![0], needed: 2 });
+	});
+
+	it('returns undefined once the minimum is reached', () => {
+		const promotion = activePromotion({
+			promotionId: 'promo-1',
+			benefits: [{ minLimit: 2, benefitPercentage: 20 }]
+		});
+		const product = { prices: [{ basicPrice: 10 }], promotions: [promotion] };
+		const getQty = (id: string) => (id === 'promo-1' ? 2 : undefined);
+
+		expect(getPromotionGap(product, getQty, now)).toBeUndefined();
+	});
+
+	it('uses the combined mix-and-match quantity to compute the gap', () => {
+		const promotion = activePromotion({
+			promotionId: 'mix-1',
+			benefits: [{ minLimit: 4, benefitPercentage: 25 }]
+		});
+		const product = { prices: [{ basicPrice: 10 }], promotions: [promotion] };
+		const getQty = (id: string) => (id === 'mix-1' ? 2 : undefined);
+
+		const gap = getPromotionGap(product, getQty, now);
+		expect(gap).toEqual({ promotion, benefit: promotion.benefits![0], needed: 2 });
+	});
+
+	it('picks the promotion with the smallest gap when several are active', () => {
+		const nearPromotion = activePromotion({
+			promotionId: 'promo-near',
+			benefits: [{ minLimit: 2, benefitPercentage: 10 }]
+		});
+		const farPromotion = activePromotion({
+			promotionId: 'promo-far',
+			benefits: [{ minLimit: 5, benefitPercentage: 50 }]
+		});
+		const product = { prices: [{ basicPrice: 10 }], promotions: [farPromotion, nearPromotion] };
+		const getQty = (id: string) => (id.startsWith('promo-') ? 1 : undefined);
+
+		const gap = getPromotionGap(product, getQty, now);
+		expect(gap?.promotion.promotionId).toBe('promo-near');
+		expect(gap?.needed).toBe(1);
 	});
 });

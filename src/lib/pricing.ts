@@ -159,3 +159,35 @@ export function getEffectivePrice(
 
 	return { unitPrice: basicPrice, source: 'basic' };
 }
+
+export interface PromotionGap {
+	promotion: Promotion;
+	benefit: PriceBenefit;
+	needed: number;
+}
+
+export function getPromotionGap(
+	product: PricedProduct,
+	getPromotionQuantity: (promotionId: string) => number | undefined,
+	now: Date = new Date()
+): PromotionGap | undefined {
+	let best: PromotionGap | undefined;
+	for (const promotion of getActivePromotions(product, now)) {
+		const total = getPromotionQuantity(promotion.promotionId) ?? 0;
+		const benefits = promotion.benefits ?? [];
+		if (selectBenefit(benefits, total)) continue;
+		const nextBenefit = benefits
+			.filter(
+				(b) =>
+					b.minLimit != null && b.minLimit > total && (b.maxLimit == null || total <= b.maxLimit)
+			)
+			.sort((a, b) => (a.minLimit ?? 0) - (b.minLimit ?? 0))[0];
+		if (nextBenefit) {
+			const needed = (nextBenefit.minLimit ?? 0) - total;
+			if (!best || needed < best.needed) {
+				best = { promotion, benefit: nextBenefit, needed };
+			}
+		}
+	}
+	return best;
+}

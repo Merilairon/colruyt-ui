@@ -38,6 +38,8 @@
 		"increase": "Augmenter la quantité",
 		"decrease": "Diminuer la quantité",
 		"promotion": "Promotion",
+		"missingPromotion": "Promotion non atteinte",
+		"addMissing": "Ajouter {needed}",
 		"p2Applied": "Prix par quantité appliqué",
 		"promotionAlert": "{name} bénéficie d'une promotion active !",
 		"product": "Produit",

@@ -15,6 +15,7 @@
 	import shoppingList, { removeFromShoppingList, setShoppingListQuantity } from '../../stores/shoppingList';
 	import {
 		getEffectivePrice,
+		getPromotionGap,
 		getPromotionQuantities,
 		type CartLine,
 		type PriceBenefit,
@@ -134,11 +135,13 @@
 					?.map((promotion) => promotionQuantities.get(promotion.promotionId))
 					.find((total): total is number => total !== undefined);
 				const effective = getEffectivePrice(product, item.quantity, { promotionQuantity });
+				const gap = getPromotionGap(product, (id) => promotionQuantities.get(id));
 				const basicPrice = product.prices?.[0]?.basicPrice ?? 0;
 				return {
 					item,
 					product,
 					effective,
+					gap,
 					basicPrice,
 					lineTotalBasic: basicPrice * item.quantity,
 					lineTotal: effective.unitPrice * item.quantity,
@@ -193,6 +196,22 @@
 								{:else if line.effective.source === 'p2'}
 									<Badge color="red" class="ml-2">{$_('shoppingList.p2Applied')}</Badge>
 								{/if}
+								{#if line.gap}
+								{@const gap = line.gap}
+								<div class="mt-1 flex items-center gap-2">
+									<Badge color="yellow">{$_('shoppingList.missingPromotion')}</Badge>
+									<Button
+										size="xs"
+										pill
+										color="yellow"
+										class="cursor-pointer"
+										aria-label={$_('shoppingList.addMissing', { values: { needed: gap.needed } })}
+										onclick={() => setShoppingListQuantity(line.item.productId, line.item.quantity + gap.needed)}
+									>
+										+{gap.needed}
+									</Button>
+								</div>
+							{/if}
 							</div>
 						</div>
 					</TableBodyCell>

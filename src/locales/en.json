@@ -38,6 +38,8 @@
 		"increase": "Increase quantity",
 		"decrease": "Decrease quantity",
 		"promotion": "Promotion",
+		"missingPromotion": "Missing promotion",
+		"addMissing": "Add {needed}",
 		"p2Applied": "Bulk price applied",
 		"promotionAlert": "{name} has an active promotion!",
 		"product": "Product",
