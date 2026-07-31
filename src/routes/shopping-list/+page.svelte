@@ -38,7 +38,7 @@
 	let productsById: Record<string, Product> = $state({});
 	/** Products embed lightweight promotion stubs without `benefits`; full promotion details are fetched separately. */
 	let promotionsById: Record<string, Promotion> = $state({});
-	let doneFetching = $state(false);
+	let initialLoadDone = $state(false);
 
 	let idsKey = $derived(
 		$shoppingList
@@ -58,11 +58,10 @@
 		const ids = $shoppingList.map((item) => item.productId);
 		if (ids.length === 0) {
 			productsById = {};
-			doneFetching = true;
+			initialLoadDone = true;
 			return;
 		}
 		try {
-			doneFetching = false;
 			const response = await fetch(
 				`https://colruyt.merilairon.com/api/products?page=1&size=${ids.length}&favourites=${ids}`
 			);
@@ -74,7 +73,7 @@
 		} catch (error) {
 			console.log(error);
 		} finally {
-			doneFetching = true;
+			initialLoadDone = true;
 		}
 	}
 
@@ -159,7 +158,7 @@
 <h1 class="mb-4 text-3xl font-bold dark:text-white">{$_('page.shoppingList.nav')}</h1>
 
 <StateDisplay
-	loading={!doneFetching && $shoppingList.length > 0}
+	loading={!initialLoadDone && $shoppingList.length > 0}
 	loadingText={undefined}
 	empty={$shoppingList.length === 0}
 	emptyText={$_('page.shoppingList.empty')}
