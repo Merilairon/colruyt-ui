@@ -66,7 +66,7 @@
 			{$_('shoppingList.add')}
 		</Button>
 	{/if}
-	{#if p2Quantity && p2Quantity > 1}
+	{#if quantityInList === 0 && p2Quantity && p2Quantity > 1}
 		<Button size="xs" color="orange" class="cursor-pointer" onclick={() => handleAdd(p2Quantity)}>
 			{$_('shoppingList.addP2', { values: { quantity: p2Quantity } })}
 		</Button>
