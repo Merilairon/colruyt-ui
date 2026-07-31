@@ -20,10 +20,10 @@
 
 	import { page } from '$app/state';
 	import { CaretUpSolid, GithubSolid } from 'flowbite-svelte-icons';
-	import { browser } from '$app/environment';
+	import { browser, dev } from '$app/environment';
 	import { onMount } from 'svelte';
 	import { flip } from 'svelte/animate';
-	import { fly } from 'svelte/transition';
+	import { fade, fly } from 'svelte/transition';
 	import toasts, { dismiss } from '../stores/notification';
 
 	interface Props {
@@ -33,6 +33,15 @@
 	let { children }: Props = $props();
 	let activeUrl: string = $derived(page.url.pathname);
 	let hideSpeedDial = $state(true);
+	// flowbite-svelte's NavHamburger/NavUl mobile toggle relies on a shared context object
+	// whose reactivity doesn't propagate across components (upstream bug), so the mobile
+	// menu is managed manually here instead.
+	let mobileMenuOpen = $state(false);
+
+	$effect(() => {
+		void activeUrl;
+		mobileMenuOpen = false;
+	});
 
 	onMount(() => {
 		if (browser) {
@@ -40,7 +49,7 @@
 				hideSpeedDial = window.scrollY <= 200;
 			});
 
-            if ('serviceWorker' in navigator) {
+            if (!dev && 'serviceWorker' in navigator) {
                 navigator.serviceWorker.register('/service-worker.js')
                     .then((reg) => {
                         console.log('Service worker registered.', reg);
@@ -60,7 +69,7 @@
 </svelte:head>
 
 <div class="flex min-h-screen flex-col">
-	<div class="relative px-8">
+	<div class="relative px-2 sm:px-4 md:px-8">
 		<Navbar
 			class="fixed inset-s-0 top-0 z-20 w-full bg-white px-2 py-2.5 shadow-lg sm:px-4 dark:bg-slate-600"
 			color="form"
@@ -71,14 +80,38 @@
 					>Colruit</span
 				>
 			</NavBrand>
-			<NavHamburger />
-			<NavUl {activeUrl}>
+			<NavHamburger onclick={() => (mobileMenuOpen = !mobileMenuOpen)} aria-expanded={mobileMenuOpen} />
+			<NavUl {activeUrl} transition={fade}>
 				<NavLi href="/products">{$_('page.products.nav')}</NavLi>
 				<NavLi href="/changes">{$_('page.changes.nav')}</NavLi>
 				<NavLi href="/promotions">{$_('page.promotions.nav')}</NavLi>
 				<NavLi href="/favourites">{$_('page.favourites.nav')}</NavLi>
 				<NavLi href="/shopping-list">{$_('page.shoppingList.nav')}</NavLi>
 			</NavUl>
+			{#if mobileMenuOpen}
+				<div
+					class="absolute inset-x-0 top-full z-50 w-full border-t border-gray-100 bg-white p-4 shadow-lg md:hidden dark:border-gray-700 dark:bg-gray-800"
+					transition:fade={{ duration: 150 }}
+				>
+					<ul class="flex flex-col gap-1">
+						<NavLi href="/products" onclick={() => (mobileMenuOpen = false)}
+							>{$_('page.products.nav')}</NavLi
+						>
+						<NavLi href="/changes" onclick={() => (mobileMenuOpen = false)}
+							>{$_('page.changes.nav')}</NavLi
+						>
+						<NavLi href="/promotions" onclick={() => (mobileMenuOpen = false)}
+							>{$_('page.promotions.nav')}</NavLi
+						>
+						<NavLi href="/favourites" onclick={() => (mobileMenuOpen = false)}
+							>{$_('page.favourites.nav')}</NavLi
+						>
+						<NavLi href="/shopping-list" onclick={() => (mobileMenuOpen = false)}
+							>{$_('page.shoppingList.nav')}</NavLi
+						>
+					</ul>
+				</div>
+			{/if}
 			<div class="flex items-center justify-center gap-4">
 				<DarkMode class="cursor-pointer" />
 				<br />
@@ -90,20 +123,20 @@
 			</div>
 		</Navbar>
 	</div>
-	<main class="flex-1 p-8" style="margin-top: 5em">
+	<main class="flex-1 p-4 sm:p-6 md:p-8" style="margin-top: 5em">
 		{@render children?.()}
 	</main>
 	<Footer footerType="sitemap">
 	<div
-		class="bg-gray-100 px-4 py-6 text-gray-700 md:flex md:items-center md:justify-between dark:bg-gray-700 dark:text-white"
+		class="flex flex-col items-center gap-2 bg-gray-100 px-4 py-6 text-center text-gray-700 md:flex-row md:justify-between md:gap-4 md:text-left dark:bg-gray-700 dark:text-white"
 	>
 		<FooterCopyright
-			class="text-sm text-gray-900 sm:text-center dark:text-gray-200"
+			class="text-sm text-gray-900 dark:text-gray-200"
 			href="/"
 			by="Merilairon™"
 		/>
-		{$_('footer')}
-		<div class="mt-4 flex space-x-6 sm:justify-center md:mt-0 rtl:space-x-reverse">
+		<span class="text-sm">{$_('footer')}</span>
+		<div class="flex space-x-6 rtl:space-x-reverse">
 			<FooterIcon href="https://github.com/Merilairon/colruyt-ui">
 				<GithubSolid
 					class="h-5 w-5 text-gray-500 hover:text-gray-900 dark:text-gray-500 dark:hover:text-white"

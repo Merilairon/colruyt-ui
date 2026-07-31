@@ -74,6 +74,7 @@
 		{#if $filters.length === 0}
 			<h4 class="flex flex-col items-center justify-center">No filters added yet</h4>
 		{:else}
+			<div class="overflow-x-auto">
 			<Table>
 				<TableHead>
 					<TableHeadCell align="center">Order</TableHeadCell>
@@ -110,6 +111,7 @@
 					{/each}
 				</TableBody>
 			</Table>
+			</div>
 		{/if}
 
 		<Button onclick={closeModal} value="Close">Close</Button>

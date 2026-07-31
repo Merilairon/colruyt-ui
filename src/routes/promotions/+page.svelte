@@ -59,8 +59,8 @@
 	};
 </script>
 
-<div class="mb-5 flex w-80 justify-center">
-	<Label class="mr-2 w-60 ">
+<div class="mb-5 flex w-full max-w-sm flex-col items-stretch gap-2 sm:flex-row sm:items-end">
+	<Label class="flex-1">
 		Sort: <Select
 			onchange={sortPromotions}
 			class="mt-2"
@@ -68,9 +68,7 @@
 			bind:value={selectedSortOption}
 		/>
 	</Label>
-	<div class="resetBtn">
-		<Button class="mt-7 w-20 cursor-pointer" onclick={resetSort}>Reset</Button>
-	</div>
+	<Button class="cursor-pointer" onclick={resetSort}>Reset</Button>
 </div>
 
 <StateDisplay 

@@ -112,8 +112,8 @@
 	};
 </script>
 
-<div class="grid grid-cols-4 gap-4">
-	<Search class="col-span-3 mb-4" value={savedSearchValue} oninput={searchProductsDebounced}
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
+	<Search class="mb-4 sm:col-span-3" value={savedSearchValue} oninput={searchProductsDebounced}
 	></Search>
 
 	<Select
