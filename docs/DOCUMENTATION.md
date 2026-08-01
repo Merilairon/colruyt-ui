@@ -6,13 +6,14 @@ For setup, scripts, and deployment, see the top-level [README.md](../README.md).
 
 ## Sections
 
-| Doc                                  | Covers                                                                                       |
-| ------------------------------------ | -------------------------------------------------------------------------------------------- |
-| [ARCHITECTURE.md](./ARCHITECTURE.md) | Svelte stores (state management), persistence strategy, local component state (runes)        |
-| [COMPONENTS.md](./COMPONENTS.md)     | File-based routing, route-by-route behavior, layout, navigation, PWA/service worker          |
-| [PRICING.md](./PRICING.md)           | Promotion and P2 (multi-buy) pricing engine (`src/lib/pricing.ts`) used by the shopping list |
-| [UI_DESIGN.md](./UI_DESIGN.md)       | Design system, Tailwind/Flowbite conventions, component visual patterns, accessibility       |
-| [I18N.md](./I18N.md)                 | `svelte-i18n` setup, usage, and adding new languages                                         |
+| Doc                                    | Covers                                                                                       |
+| -------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [ARCHITECTURE.md](./ARCHITECTURE.md)   | Svelte stores (state management), persistence strategy, local component state (runes)        |
+| [COMPONENTS.md](./COMPONENTS.md)       | File-based routing, route-by-route behavior, layout, navigation, PWA/service worker          |
+| [LOCAL_STORAGE.md](./LOCAL_STORAGE.md) | Raw `localStorage` data shapes (shopping list, favourites, filters) for backend ingestion    |
+| [PRICING.md](./PRICING.md)             | Promotion and P2 (multi-buy) pricing engine (`src/lib/pricing.ts`) used by the shopping list |
+| [UI_DESIGN.md](./UI_DESIGN.md)         | Design system, Tailwind/Flowbite conventions, component visual patterns, accessibility       |
+| [I18N.md](./I18N.md)                   | `svelte-i18n` setup, usage, and adding new languages                                         |
 
 ## Best Practices
 
