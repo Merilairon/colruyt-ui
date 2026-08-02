@@ -6,6 +6,7 @@
     import { slugify } from '../slugify';
 	import { resolve } from '$app/paths';
 	import { hasActivePromotion, type PriceChange } from '../pricing';
+	import { safeImageUrl } from '../image';
 	import ShoppingListControls from './ShoppingListControls.svelte';
 
 	let { includeFavouriteButton = false, product } = $props();
@@ -41,7 +42,7 @@
 	<div class="card">
 		<a href={resolve(`/products/${slugify(product.name)}-${product.productId}`)} aria-label={`View details for ${product.LongName}`}>
 			<div class="card-image">
-				<img alt={product.name} class="rounded-xl" src={product.squareImage} loading="lazy"/>
+				<img alt={product.name} class="rounded-xl" src={safeImageUrl(product.squareImage)} loading="lazy"/>
 			</div>
 			<div class="px-5 pb-5">
 				<h5

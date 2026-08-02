@@ -7,6 +7,7 @@
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
 	import { hasActivePromotion, type Product, type ProductPrice } from '$lib/pricing';
+	import { safeImageUrl } from '$lib/image';
 	import ShoppingListControls from '$lib/components/ShoppingListControls.svelte';
 	import { PUBLIC_API_BASE_URL } from '$env/static/public';
 
@@ -140,7 +141,7 @@
 	<div class="container mx-auto px-4">
 		<div class="flex flex-col md:flex-row">
 			<div class="md:w-1/2">
-				<img src={product.squareImage} alt={product.LongName} class="w-half rounded-xl" />
+				<img src={safeImageUrl(product.squareImage)} alt={product.LongName} class="w-half rounded-xl" />
 			</div>
 			<div class="md:w-1/2 md:pl-8">
 				<h1 class="mb-4 text-3xl font-bold dark:text-white">{product.LongName}</h1>

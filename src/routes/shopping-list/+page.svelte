@@ -27,6 +27,7 @@
 		type PromotionGap
 	} from '$lib/pricing';
 	import StateDisplay from '$lib/components/StateDisplay.svelte';
+	import { safeImageUrl } from '$lib/image';
 	import { PUBLIC_API_BASE_URL } from '$env/static/public';
 
 	function promotionLabel(benefit: PriceBenefit | undefined) {
@@ -195,7 +196,7 @@
 {#snippet productCell(line: LineItem)}
 	<div class="flex min-w-0 items-start gap-3">
 		<img
-			src={line.product.thumbNail ?? line.product.squareImage}
+			src={safeImageUrl(line.product.thumbNail ?? line.product.squareImage)}
 			alt={line.product.LongName}
 			class="h-12 w-12 shrink-0 rounded"
 		/>

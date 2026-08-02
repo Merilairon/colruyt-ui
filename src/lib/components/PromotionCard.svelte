@@ -2,6 +2,7 @@
 	import { Badge, Card } from 'flowbite-svelte';
 
 	import { resolve } from '$app/paths';
+	import { safeImageUrl } from '../image';
 
 	const { promotion = $bindable() } = $props();
 </script>
@@ -9,7 +10,7 @@
 <Card class={promotion.topPromo ? 'relative p-4 sm:p-8 shadow-orange-500' : 'relative p-4 sm:p-8'}>
 	<a href={resolve(`/promotions/${promotion.promotionId}`)} class="mb-4">
 		<div class="card-image">
-			<img class="rounded-xl" src={promotion.products[0]?.thumbNail} alt={promotion.promotionId} />
+			<img class="rounded-xl" src={safeImageUrl(promotion.products[0]?.thumbNail)} alt={promotion.promotionId} />
 		</div>
 		<div class="px-5 pb-5">
 			<div>
