@@ -114,13 +114,15 @@
 					</ul>
 				</div>
 			{/if}
-			<div class="flex flex-wrap items-center justify-center gap-4">
+			<div class="flex items-center justify-center gap-4">
 				<DarkMode class="cursor-pointer" />
-				<Select bind:value={$locale}>
-					{#each $locales as locale (locale)}
-						<option value={locale}>{locale.toUpperCase()}</option>
-					{/each}
-				</Select>
+				<div class="w-24 shrink-0">
+					<Select bind:value={$locale} placeholder={undefined}>
+						{#each $locales as locale (locale)}
+							<option value={locale}>{$_(`locale.${locale}`)}</option>
+						{/each}
+					</Select>
+				</div>
 				{#if !$authState.isLoading}
 					<div class="flex shrink-0 items-center gap-4">
 						{#if $authState.isAuthenticated}

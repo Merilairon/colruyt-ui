@@ -57,6 +57,11 @@
 		"logout": "Uitloggen",
 		"completingLogin": "Inloggen voltooien..."
 	},
+	"locale": {
+		"en": "English",
+		"nl": "Nederlands",
+		"fr": "Français"
+	},
 	"account": {
 		"title": "Account",
 		"notLoggedIn": "Je moet ingelogd zijn om deze pagina te bekijken.",

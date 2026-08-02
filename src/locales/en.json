@@ -57,6 +57,11 @@
 		"logout": "Log out",
 		"completingLogin": "Completing login..."
 	},
+	"locale": {
+		"en": "English",
+		"nl": "Nederlands",
+		"fr": "Français"
+	},
 	"account": {
 		"title": "Account",
 		"notLoggedIn": "You need to be logged in to view this page.",

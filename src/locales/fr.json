@@ -57,6 +57,11 @@
 		"logout": "Se déconnecter",
 		"completingLogin": "Connexion en cours..."
 	},
+	"locale": {
+		"en": "English",
+		"nl": "Nederlands",
+		"fr": "Français"
+	},
 	"account": {
 		"title": "Compte",
 		"notLoggedIn": "Vous devez être connecté pour voir cette page.",
