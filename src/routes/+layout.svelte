@@ -112,37 +112,11 @@
 							>{$_('page.shoppingList.nav')}</NavLi
 						>
 					</ul>
+					{@render navControls(true)}
 				</div>
 			{/if}
-			<div class="flex items-center justify-center gap-4">
-				<DarkMode class="cursor-pointer" />
-				<div class="w-24 shrink-0">
-					<Select bind:value={$locale} placeholder={undefined}>
-						{#each $locales as locale (locale)}
-							<option value={locale}>{$_(`locale.${locale}`)}</option>
-						{/each}
-					</Select>
-				</div>
-				{#if !$authState.isLoading}
-					<div class="flex shrink-0 items-center gap-4">
-						{#if $authState.isAuthenticated}
-							<a
-								href={resolve('/account')}
-								class="flex shrink-0 items-center gap-1 whitespace-nowrap text-sm text-gray-900 hover:underline dark:text-white"
-							>
-								<UserCircleSolid class="h-5 w-5" />
-								{$authState.user?.email ?? $authState.user?.name}
-							</a>
-							<Button color="light" class="cursor-pointer shrink-0" onclick={() => logout()}>
-								{$_('auth.logout')}
-							</Button>
-						{:else}
-							<Button color="light" class="cursor-pointer shrink-0" onclick={() => login()}>
-								{$_('auth.login')}
-							</Button>
-						{/if}
-					</div>
-				{/if}
+			<div class="hidden md:flex items-center justify-center gap-4">
+				{@render navControls(false)}
 			</div>
 		</Navbar>
 	</div>
@@ -190,3 +164,89 @@
 		</div>
 	{/each}
 </div>
+
+{#snippet navControls(mobile: boolean)}
+	{#if mobile}
+		<div class="mt-4 border-t border-gray-200 pt-4 dark:border-gray-700">
+			<div class="flex flex-col gap-4">
+				<div class="flex items-center gap-4">
+					<DarkMode class="cursor-pointer" />
+					<Select
+						bind:value={$locale}
+						onchange={() => (mobileMenuOpen = false)}
+						placeholder={undefined}
+						class="w-full"
+					>
+						{#each $locales as l (l)}
+							<option value={l}>{$_(`locale.${l}`)}</option>
+						{/each}
+					</Select>
+				</div>
+				{#if !$authState.isLoading}
+					<div class="flex flex-col gap-2">
+						{#if $authState.isAuthenticated}
+							<a
+								href={resolve('/account')}
+								onclick={() => (mobileMenuOpen = false)}
+								class="flex items-center gap-1 whitespace-nowrap text-sm text-gray-900 hover:underline dark:text-white"
+							>
+								<UserCircleSolid class="h-5 w-5" />
+								{$authState.user?.email ?? $authState.user?.name}
+							</a>
+							<Button
+								color="light"
+								class="cursor-pointer w-full"
+								onclick={() => {
+									mobileMenuOpen = false;
+									void logout();
+								}}
+							>
+								{$_('auth.logout')}
+							</Button>
+						{:else}
+							<Button
+								color="light"
+								class="cursor-pointer w-full"
+								onclick={() => {
+									mobileMenuOpen = false;
+									void login();
+								}}
+							>
+								{$_('auth.login')}
+							</Button>
+						{/if}
+					</div>
+				{/if}
+			</div>
+		</div>
+	{:else}
+		<DarkMode class="cursor-pointer" />
+		<div class="w-36 shrink-0">
+			<Select bind:value={$locale} placeholder={undefined}>
+				{#each $locales as l (l)}
+					<option value={l}>{$_(`locale.${l}`)}</option>
+				{/each}
+			</Select>
+		</div>
+		{#if !$authState.isLoading}
+			<div class="flex shrink-0 items-center gap-4">
+				{#if $authState.isAuthenticated}
+					<a
+						href={resolve('/account')}
+						class="flex shrink-0 items-center gap-1 whitespace-nowrap text-sm text-gray-900 hover:underline dark:text-white"
+					>
+						<UserCircleSolid class="h-5 w-5" />
+						{$authState.user?.email ?? $authState.user?.name}
+					</a>
+					<Button color="light" class="cursor-pointer shrink-0" onclick={() => logout()}>
+						{$_('auth.logout')}
+					</Button>
+				{:else}
+					<Button color="light" class="cursor-pointer shrink-0" onclick={() => login()}>
+						{$_('auth.login')}
+					</Button>
+				{/if}
+			</div>
+		{/if}
+	{/if}
+{/snippet}
