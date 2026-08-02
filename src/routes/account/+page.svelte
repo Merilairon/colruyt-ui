@@ -18,6 +18,7 @@
 	let emailError: string | undefined = $state(undefined);
 	let savingEmail = $state(false);
 
+	let oldPassword = $state('');
 	let newPassword = $state('');
 	let confirmPassword = $state('');
 	let passwordError: string | undefined = $state(undefined);
@@ -64,6 +65,10 @@
 
 	async function updatePassword() {
 		passwordError = undefined;
+		if (!oldPassword) {
+			passwordError = $_('account.oldPasswordRequired');
+			return;
+		}
 		if (newPassword.length < 8) {
 			passwordError = $_('account.passwordTooShort');
 			return;
@@ -74,7 +79,8 @@
 		}
 		savingPassword = true;
 		try {
-			await updateMe({ password: newPassword });
+			await updateMe({ password: newPassword, oldPassword });
+			oldPassword = '';
 			newPassword = '';
 			confirmPassword = '';
 			notify($_('account.passwordUpdated'));
@@ -146,7 +152,7 @@
 			</form>
 			{#if $authState.user?.name}
 				<dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-					<dt class="font-semibold">{$_('account.name')}</dt>
+					<dt class="font-semibold">{$_('account.email')}</dt>
 					<dd>{$authState.user?.name}</dd>
 				</dl>
 			{/if}
@@ -158,6 +164,10 @@
 				<Label color="red" class="mb-2">{passwordError}</Label>
 			{/if}
 			<form class="flex flex-col gap-4" onsubmit={(e) => { e.preventDefault(); updatePassword(); }}>
+				<Label class="space-y-2">
+					<span>{$_('account.oldPassword')}</span>
+					<Input type="password" bind:value={oldPassword} autocomplete="current-password" required />
+				</Label>
 				<Label class="space-y-2">
 					<span>{$_('account.newPassword')}</span>
 					<Input type="password" bind:value={newPassword} autocomplete="new-password" required />

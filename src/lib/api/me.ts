@@ -53,7 +53,10 @@ export async function deleteMe(): Promise<void> {
 }
 
 export async function updateMe(
-	patch: Partial<Pick<MeProfile, 'displayName' | 'locale' | 'email'>> & { password?: string }
+	patch: Partial<Pick<MeProfile, 'displayName' | 'locale' | 'email'>> & {
+		password?: string;
+		oldPassword?: string;
+	}
 ): Promise<MeProfile> {
 	return (await authorizedFetch('/me', { method: 'PATCH', body: JSON.stringify(patch) })).json();
 }

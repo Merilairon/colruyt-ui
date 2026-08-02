@@ -114,31 +114,32 @@
 					</ul>
 				</div>
 			{/if}
-			<div class="flex items-center justify-center gap-4">
+			<div class="flex flex-wrap items-center justify-center gap-4">
 				<DarkMode class="cursor-pointer" />
-				<br />
 				<Select bind:value={$locale}>
 					{#each $locales as locale (locale)}
 						<option value={locale}>{locale.toUpperCase()}</option>
 					{/each}
 				</Select>
 				{#if !$authState.isLoading}
-					{#if $authState.isAuthenticated}
-						<a
-							href={resolve('/account')}
-							class="flex items-center gap-1 text-sm text-gray-900 hover:underline dark:text-white"
-						>
-							<UserCircleSolid class="h-5 w-5" />
-							{$authState.user?.email ?? $authState.user?.name}
-						</a>
-						<Button color="light" class="cursor-pointer" onclick={() => logout()}>
-							{$_('auth.logout')}
-						</Button>
-					{:else}
-						<Button color="light" class="cursor-pointer" onclick={() => login()}>
-							{$_('auth.login')}
-						</Button>
-					{/if}
+					<div class="flex shrink-0 items-center gap-4">
+						{#if $authState.isAuthenticated}
+							<a
+								href={resolve('/account')}
+								class="flex shrink-0 items-center gap-1 whitespace-nowrap text-sm text-gray-900 hover:underline dark:text-white"
+							>
+								<UserCircleSolid class="h-5 w-5" />
+								{$authState.user?.email ?? $authState.user?.name}
+							</a>
+							<Button color="light" class="cursor-pointer shrink-0" onclick={() => logout()}>
+								{$_('auth.logout')}
+							</Button>
+						{:else}
+							<Button color="light" class="cursor-pointer shrink-0" onclick={() => login()}>
+								{$_('auth.login')}
+							</Button>
+						{/if}
+					</div>
 				{/if}
 			</div>
 		</Navbar>
