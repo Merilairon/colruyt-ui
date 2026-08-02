@@ -206,14 +206,24 @@ User Action
 
 ## Persistence Strategy
 
-| Store                 | Persisted | Storage      | Survives Refresh |
-| --------------------- | --------- | ------------ | ---------------- |
-| filters               | ✅        | localStorage | Yes              |
-| favourites            | ✅        | localStorage | Yes              |
-| shoppingList          | ✅        | localStorage | Yes              |
-| products              | ❌        | memory       | No               |
-| promotions            | ❌        | memory       | No               |
-| notification (toasts) | ❌        | memory       | No               |
+| Store                 | Persisted | Storage                               | Survives Refresh |
+| --------------------- | --------- | ------------------------------------- | ---------------- |
+| filters               | ✅        | localStorage + backend when signed in | Yes              |
+| favourites            | ✅        | localStorage + backend when signed in | Yes              |
+| shoppingList          | ✅        | localStorage + backend when signed in | Yes              |
+| products              | ❌        | memory                                | No               |
+| promotions            | ❌        | memory                                | No               |
+| notification (toasts) | ❌        | memory                                | No               |
+
+## Auth0 + Backend Sync
+
+`filters`, `favourites`, and `shoppingList` are wrapped with `createSyncedStore` (`src/stores/syncedStore.ts`), which adds backend synchronisation on top of the existing localStorage-backed stores **without changing their public API** (`$store`, `.set`, `.update`, and the helper functions still work exactly as before).
+
+- **Guest mode** (not signed in): behaves exactly as documented above - localStorage only.
+- **Signed in** (`src/lib/auth/auth.ts`, backed by `@auth0/auth0-spa-js`): on login, the store fetches the user's backend data (`/api/me/shopping-list`, `/api/me/favourites`, `/api/me/filters` - see the `colruyt-scraper` backend's `docs/auth0.md`). If the backend has no data yet but localStorage does, the local data is pushed once (migration); otherwise the backend value replaces the local one. From then on, every local mutation is also `PUT` to the backend (optimistic - the local store updates first).
+- **Sign out**: sync stops; whatever is currently in the local store/localStorage is kept as-is for guest mode.
+- Login/logout UI lives in the navbar (`src/routes/+layout.svelte`); the OAuth redirect is completed in `src/routes/auth/callback/+page.svelte`.
+- The backend base URL and Auth0 tenant config are read from `PUBLIC_API_BASE_URL`, `PUBLIC_AUTH0_DOMAIN`, `PUBLIC_AUTH0_CLIENT_ID`, `PUBLIC_AUTH0_AUDIENCE` (see `.env.example`).
 
 ## Best Practices
 

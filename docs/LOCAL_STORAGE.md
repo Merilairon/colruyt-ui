@@ -5,17 +5,19 @@ This document describes the raw shape of data the frontend persists in the brows
 this data (e.g. via a sync or migration endpoint) to reconstruct a user's shopping list,
 favourites list, and "interesting changes" (price/category) filters.
 
-The frontend never sends this data to a backend automatically today — it lives entirely
-client-side. Any ingestion endpoint should accept payloads matching the shapes below,
-typically as `JSON.parse(localStorage.getItem(<key>))` on the client.
+**Update:** the frontend now also syncs this data with the `colruyt-scraper` backend's
+`/api/me/*` endpoints for signed-in users (see `docs/ARCHITECTURE.md#auth0--backend-sync`).
+Guest (signed-out) users still use `localStorage` exactly as described below; the shapes
+below are unchanged and are also what's sent to/received from `/api/me/shopping-list`,
+`/api/me/favourites`, and `/api/me/filters`.
 
 ## Overview
 
-| localStorage key | Feature                  | Source file                       | Default when unset |
-| ----------------- | ------------------------ | ---------------------------------- | ------------------- |
-| `shoppingList`    | Shopping list             | `src/stores/shoppingList.ts`       | `[]`                 |
-| `favourites`      | Favourites list           | `src/stores/favourite.ts`          | `[]`                 |
-| `filters`         | "Interesting changes" filters | `src/stores/filters.ts`        | see [Default filters](#default-filters) |
+| localStorage key | Feature                       | Source file                  | Default when unset                      |
+| ---------------- | ----------------------------- | ---------------------------- | --------------------------------------- |
+| `shoppingList`   | Shopping list                 | `src/stores/shoppingList.ts` | `[]`                                    |
+| `favourites`     | Favourites list               | `src/stores/favourite.ts`    | `[]`                                    |
+| `filters`        | "Interesting changes" filters | `src/stores/filters.ts`      | see [Default filters](#default-filters) |
 
 All three keys store a **raw `JSON.stringify`'d value** directly (no wrapper object, no
 versioning, no timestamps). Reading them back is a plain `JSON.parse`.
@@ -29,7 +31,7 @@ Array of items a user has added to their shopping list, keyed by product ID.
 ```typescript
 interface ShoppingListItem {
 	productId: string; // matches a product's `productId` in the product catalog
-	quantity: number;  // integer >= 1; items are removed from the array when quantity would be <= 0
+	quantity: number; // integer >= 1; items are removed from the array when quantity would be <= 0
 }
 
 type ShoppingListStorage = ShoppingListItem[];
@@ -82,10 +84,10 @@ filter is **either** a percentage-range filter **or** a category filter — neve
 
 ```typescript
 interface ChangeFilter {
-	filterName: string;       // user-defined display label, unique per filter
-	fromPercentage?: number;  // present for percentage-range filters (e.g. -100 to 0)
-	toPercentage?: number;    // present for percentage-range filters (e.g. -100 to 0)
-	category?: string;        // present for category filters instead of the percentage fields
+	filterName: string; // user-defined display label, unique per filter
+	fromPercentage?: number; // present for percentage-range filters (e.g. -100 to 0)
+	toPercentage?: number; // present for percentage-range filters (e.g. -100 to 0)
+	category?: string; // present for category filters instead of the percentage fields
 }
 
 type FiltersStorage = ChangeFilter[];

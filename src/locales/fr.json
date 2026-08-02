@@ -51,5 +51,10 @@
 		"savings": "Économies",
 		"total": "Total"
 	},
-	"footer": "Les logos Colruyt et tous les logos et designs associés sont des marques de commerce ou des marques déposées de Colruyt Group. Toutes les autres marques de commerce sont la propriété de leurs propriétaires respectifs."
+	"footer": "Les logos Colruyt et tous les logos et designs associés sont des marques de commerce ou des marques déposées de Colruyt Group. Toutes les autres marques de commerce sont la propriété de leurs propriétaires respectifs.",
+	"auth": {
+		"login": "Se connecter",
+		"logout": "Se déconnecter",
+		"completingLogin": "Connexion en cours..."
+	}
 }

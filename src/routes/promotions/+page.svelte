@@ -6,6 +6,7 @@
 	import PromotionCard from '$lib/components/PromotionCard.svelte';
 	import { _ } from 'svelte-i18n';
 	import StateDisplay from '$lib/components/StateDisplay.svelte';
+	import { PUBLIC_API_BASE_URL } from '$env/static/public';
 
 	let pageSize = 60;
 	let helper = $state({ page: 1, total: 100 });
@@ -32,7 +33,7 @@
 		try {
 			doneFetching = false;
 			const response = await fetch(
-				`https://colruyt.merilairon.com/api/promotions?page=${page}&size=${pageSize}&sort=${selectedSortOption}`
+				`${PUBLIC_API_BASE_URL}/promotions?page=${page}&size=${pageSize}&sort=${selectedSortOption}`
 			);
 			const data = await response.json();
 			helper.total = data.total;

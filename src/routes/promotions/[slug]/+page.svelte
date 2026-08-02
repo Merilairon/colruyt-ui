@@ -6,6 +6,7 @@
 	import { onMount } from 'svelte';
 	import { type Promotion } from '$lib/pricing';
 	import ProductCard from '$lib/components/ProductCard.svelte';
+	import { PUBLIC_API_BASE_URL } from '$env/static/public';
 
 	let previousPage: string = '/promotions';
 
@@ -19,7 +20,7 @@
 	onMount(async () => {
 		try {
 			let response = await fetch(
-				`https://colruyt.merilairon.com/api/promotions/${page.params.slug}`
+				`${PUBLIC_API_BASE_URL}/promotions/${page.params.slug}`
 			);
 			promotion = await response.json();
 		} catch (error) {

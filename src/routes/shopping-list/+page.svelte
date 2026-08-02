@@ -27,6 +27,7 @@
 		type PromotionGap
 	} from '$lib/pricing';
 	import StateDisplay from '$lib/components/StateDisplay.svelte';
+	import { PUBLIC_API_BASE_URL } from '$env/static/public';
 
 	function promotionLabel(benefit: PriceBenefit | undefined) {
 		if (!benefit) return '';
@@ -77,7 +78,7 @@
 		}
 		try {
 			const response = await fetch(
-				`https://colruyt.merilairon.com/api/products?page=1&size=${ids.length}&favourites=${ids}`
+				`${PUBLIC_API_BASE_URL}/products?page=1&size=${ids.length}&favourites=${ids}`
 			);
 			const data = await response.json();
 			productsById = Object.fromEntries(
@@ -103,7 +104,7 @@
 		const fetched = await Promise.all(
 			missingIds.map(async (id) => {
 				try {
-					const response = await fetch(`https://colruyt.merilairon.com/api/promotions/${id}`);
+					const response = await fetch(`${PUBLIC_API_BASE_URL}/promotions/${id}`);
 					const promotion: Promotion = await response.json();
 					return [id, promotion] as const;
 				} catch (error) {

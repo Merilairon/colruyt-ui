@@ -1,5 +1,7 @@
 import { browser } from '$app/environment';
 import { writable } from 'svelte/store';
+import { createSyncedStore } from './syncedStore';
+import { getShoppingList, putShoppingList } from '$lib/api/me';
 
 export interface ShoppingListItem {
 	productId: string;
@@ -15,12 +17,20 @@ const initialValue: ShoppingListItem[] = browser
 		) as ShoppingListItem[]) ?? defaultValue)
 	: defaultValue;
 
-const shoppingList = writable<ShoppingListItem[]>(initialValue);
+const localShoppingList = writable<ShoppingListItem[]>(initialValue);
 
-shoppingList.subscribe((value) => {
+localShoppingList.subscribe((value) => {
 	if (browser) {
 		window.localStorage.setItem(storageKey, JSON.stringify(value));
 	}
+});
+
+const shoppingList = createSyncedStore<ShoppingListItem[]>({
+	localStore: localShoppingList,
+	get: getShoppingList,
+	put: putShoppingList,
+	isEmpty: (value) => value.length === 0,
+	label: 'shopping list'
 });
 
 export function addToShoppingList(productId: string, quantity: number = 1) {

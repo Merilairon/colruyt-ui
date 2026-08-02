@@ -51,5 +51,10 @@
 		"savings": "Besparing",
 		"total": "Totaal"
 	},
-	"footer": "Het Colruyt-logo en alle bijbehorende logo's en ontwerpen zijn handelsmerken of geregistreerde handelsmerken van Colruyt Group. Alle andere handelsmerken zijn het eigendom van hun respectievelijke eigenaren."
+	"footer": "Het Colruyt-logo en alle bijbehorende logo's en ontwerpen zijn handelsmerken of geregistreerde handelsmerken van Colruyt Group. Alle andere handelsmerken zijn het eigendom van hun respectievelijke eigenaren.",
+	"auth": {
+		"login": "Inloggen",
+		"logout": "Uitloggen",
+		"completingLogin": "Inloggen voltooien..."
+	}
 }

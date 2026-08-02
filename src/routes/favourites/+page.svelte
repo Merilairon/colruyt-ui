@@ -6,6 +6,7 @@
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import { _ } from 'svelte-i18n';
 	import StateDisplay from '$lib/components/StateDisplay.svelte';
+	import { PUBLIC_API_BASE_URL } from '$env/static/public';
 
 	let pageSize = 60;
 	let helper = $state({ page: 1, total: 100 });
@@ -31,7 +32,7 @@
 		try {
 			doneFetching = false;
 			const response = await fetch(
-				`https://colruyt.merilairon.com/api/products?page=${page}&size=${pageSize}&favourites=${$favourites}`
+				`${PUBLIC_API_BASE_URL}/products?page=${page}&size=${pageSize}&favourites=${$favourites}`
 			);
 			const data = await response.json();
 			helper.total = data.total;

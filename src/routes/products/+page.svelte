@@ -8,6 +8,7 @@
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import { replaceState } from '$app/navigation';
 	import { _ } from 'svelte-i18n';
+	import { PUBLIC_API_BASE_URL } from '$env/static/public';
 
 	let pageSize = $state(60);
 	// svelte-ignore state_referenced_locally
@@ -75,7 +76,7 @@
 		sortValue: string | undefined
 	) {
 		fetch(
-			`${'https://colruyt.merilairon.com/api'}/products?isAvailable=${isAvailable}&page=${page}&size=${pageSize}${searchValue ? `&search=${searchValue}` : ''}${sortValue ? `&sort=${sortValue}` : ''}`
+			`${PUBLIC_API_BASE_URL}/products?isAvailable=${isAvailable}&page=${page}&size=${pageSize}${searchValue ? `&search=${searchValue}` : ''}${sortValue ? `&sort=${sortValue}` : ''}`
 		)
 			.then((response) => response.json())
 			.then((data) => {

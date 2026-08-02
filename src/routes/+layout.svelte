@@ -19,12 +19,13 @@
 	} from 'flowbite-svelte';
 
 	import { page } from '$app/state';
-	import { CaretUpSolid, GithubSolid } from 'flowbite-svelte-icons';
+	import { CaretUpSolid, GithubSolid, UserCircleSolid } from 'flowbite-svelte-icons';
 	import { browser, dev } from '$app/environment';
 	import { onMount } from 'svelte';
 	import { flip } from 'svelte/animate';
 	import { fade, fly } from 'svelte/transition';
 	import toasts, { dismiss } from '../stores/notification';
+	import authState, { login, logout } from '$lib/auth/auth';
 
 	interface Props {
 		children?: import('svelte').Snippet;
@@ -120,6 +121,21 @@
 						<option value={locale}>{locale.toUpperCase()}</option>
 					{/each}
 				</Select>
+				{#if !$authState.isLoading}
+					{#if $authState.isAuthenticated}
+						<span class="flex items-center gap-1 text-sm text-gray-900 dark:text-white">
+							<UserCircleSolid class="h-5 w-5" />
+							{$authState.user?.email ?? $authState.user?.name}
+						</span>
+						<Button color="light" class="cursor-pointer" onclick={() => logout()}>
+							{$_('auth.logout')}
+						</Button>
+					{:else}
+						<Button color="light" class="cursor-pointer" onclick={() => login()}>
+							{$_('auth.login')}
+						</Button>
+					{/if}
+				{/if}
 			</div>
 		</Navbar>
 	</div>

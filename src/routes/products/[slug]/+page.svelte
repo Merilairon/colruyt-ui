@@ -8,6 +8,7 @@
 	import { _ } from 'svelte-i18n';
 	import { hasActivePromotion, type Product, type ProductPrice } from '$lib/pricing';
 	import ShoppingListControls from '$lib/components/ShoppingListControls.svelte';
+	import { PUBLIC_API_BASE_URL } from '$env/static/public';
 
 	let previousPage: string = '/products';
 
@@ -85,7 +86,7 @@
 				return;
 			}
 			const response = await fetch(
-				`https://colruyt.merilairon.com/api/products/${productId}`
+				`${PUBLIC_API_BASE_URL}/products/${productId}`
 			);
 			product = await response.json();
 			options = {

@@ -7,6 +7,7 @@
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import { replaceState } from '$app/navigation';
 	import { _ } from 'svelte-i18n';
+	import { PUBLIC_API_BASE_URL } from '$env/static/public';
 
 	let { fromPercentage = $bindable(), toPercentage = $bindable(), category = $bindable() } = $props();
 
@@ -20,7 +21,7 @@
 
 	function fetchProducts(page: number) {
 		doneFetching = false;
-		let url = `${'https://colruyt.merilairon.com/api'}/products/changes?&page=${page}&size=${pageSize}&fromPerc=${fromPercentage || -1000}&toPerc=${toPercentage || 0}`;
+		let url = `${PUBLIC_API_BASE_URL}/products/changes?&page=${page}&size=${pageSize}&fromPerc=${fromPercentage || -1000}&toPerc=${toPercentage || 0}`;
 		if (category) {
 			url += `&category=${category}`;
 		}
