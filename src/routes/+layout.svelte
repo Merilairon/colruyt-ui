@@ -66,8 +66,7 @@
 </script>
 
 <svelte:head>
-	<link href="/images/colruit-logo.svg" rel="icon" type="image/svg" />
-    <link rel="manifest" href="/manifest.json">
+	<link rel="manifest" href="/manifest.json" />
 </svelte:head>
 
 <div class="flex min-h-screen flex-col">
