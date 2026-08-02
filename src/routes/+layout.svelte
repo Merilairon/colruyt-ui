@@ -27,6 +27,7 @@
 	import { fade, fly } from 'svelte/transition';
 	import toasts, { dismiss } from '../stores/notification';
 	import authState, { login, logout } from '$lib/auth/auth';
+	import CookieBanner from '$lib/components/CookieBanner.svelte';
 
 	interface Props {
 		children?: import('svelte').Snippet;
@@ -132,6 +133,11 @@
 			by="Merilairon™"
 		/>
 		<span class="text-sm">{$_('footer')}</span>
+		<div class="flex flex-col items-center gap-2 text-sm md:flex-row md:gap-4">
+			<a href={resolve('/privacy-policy')} class="hover:underline">{$_('legal.privacyPolicy.title')}</a>
+			<a href={resolve('/cookie-policy')} class="hover:underline">{$_('legal.cookiePolicy.title')}</a>
+			<a href={resolve('/terms-of-service')} class="hover:underline">{$_('legal.termsOfService.title')}</a>
+		</div>
 		<div class="flex space-x-6 rtl:space-x-reverse">
 			<FooterIcon href="https://github.com/Merilairon/colruyt-ui">
 				<GithubSolid
@@ -142,6 +148,8 @@
 	</div>
 </Footer>
 </div>
+
+<CookieBanner />
 
 {#if !hideSpeedDial}
 	<Button

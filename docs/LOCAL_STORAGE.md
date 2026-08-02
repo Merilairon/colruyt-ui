@@ -13,13 +13,14 @@ below are unchanged and are also what's sent to/received from `/api/me/shopping-
 
 ## Overview
 
-| localStorage key | Feature                       | Source file                  | Default when unset                      |
-| ---------------- | ----------------------------- | ---------------------------- | --------------------------------------- |
-| `shoppingList`   | Shopping list                 | `src/stores/shoppingList.ts` | `[]`                                    |
-| `favourites`     | Favourites list               | `src/stores/favourite.ts`    | `[]`                                    |
-| `filters`        | "Interesting changes" filters | `src/stores/filters.ts`      | see [Default filters](#default-filters) |
+| localStorage key | Feature                       | Source file                   | Default when unset                      |
+| ---------------- | ----------------------------- | ----------------------------- | --------------------------------------- |
+| `shoppingList`   | Shopping list                 | `src/stores/shoppingList.ts`  | `[]`                                    |
+| `favourites`     | Favourites list               | `src/stores/favourite.ts`     | `[]`                                    |
+| `filters`        | "Interesting changes" filters | `src/stores/filters.ts`       | see [Default filters](#default-filters) |
+| `cookieConsent`  | Cookie/storage consent choice | `src/stores/cookieConsent.ts` | see [`cookieConsent`](#cookieconsent)   |
 
-All three keys store a **raw `JSON.stringify`'d value** directly (no wrapper object, no
+All four keys store a **raw `JSON.stringify`'d value** directly (no wrapper object, no
 versioning, no timestamps). Reading them back is a plain `JSON.parse`.
 
 ---
@@ -121,6 +122,35 @@ If the `filters` key is absent, the frontend initializes it with:
 	{ "filterName": "-25% to 0%", "fromPercentage": -25, "toPercentage": 0 }
 ]
 ```
+
+---
+
+## `cookieConsent`
+
+Records the user's cookie/storage consent decision from the `CookieBanner` component. This
+key is itself considered "necessary" storage (recording consent), so it is written before
+the banner is dismissed regardless of the user's choice.
+
+```typescript
+interface CookieConsent {
+	necessary: true; // always true; necessary storage cannot be declined
+	analytics: boolean; // opt-in flag for a future analytics category (currently unused)
+	decided: boolean; // false until the user has made an explicit choice
+}
+```
+
+**Example:**
+
+```json
+{ "necessary": true, "analytics": false, "decided": true }
+```
+
+**Invariants:**
+
+- `necessary` is always `true`.
+- The banner (`src/lib/components/CookieBanner.svelte`) is shown whenever `decided` is
+  `false`, including on first visit before any key exists in `localStorage`.
+- Not synced to the backend — this is a local-only, per-browser preference.
 
 ---
 

@@ -86,5 +86,96 @@
 		"deleteButton": "Supprimer le compte",
 		"deleteConfirmPrompt": "Tapez {word} pour confirmer que vous souhaitez supprimer définitivement votre compte.",
 		"cancel": "Annuler"
+	},
+	"cookieBanner": {
+		"title": "Nous utilisons des cookies",
+		"description": "Nous utilisons le stockage du navigateur pour le fonctionnement de base de l'application (votre liste de courses, favoris, filtres et préférences), et éventuellement pour des analyses afin d'améliorer l'application.",
+		"learnMore": "En savoir plus",
+		"necessary": "Nécessaires",
+		"necessaryDescription": "Requis pour le fonctionnement de l'application (liste de courses, favoris, filtres, connexion). Ne peut pas être désactivé.",
+		"analytics": "Analyses",
+		"analyticsDescription": "Nous aide à comprendre l'utilisation de l'application. Pas encore actif, mais vous pouvez l'activer ou le désactiver.",
+		"customize": "Personnaliser",
+		"savePreferences": "Enregistrer les préférences",
+		"rejectOptional": "Refuser le non-essentiel",
+		"acceptAll": "Tout accepter"
+	},
+	"legal": {
+		"lastUpdated": "Dernière mise à jour : 02/08/2026",
+		"privacyPolicy": {
+			"title": "Politique de confidentialité",
+			"dataCollectedTitle": "Ce que nous collectons",
+			"dataCollectedBody": "Nous stockons votre liste de courses, vos favoris et vos filtres de changements intéressants dans le stockage local de votre navigateur. Si vous créez un compte, nous stockons également votre adresse e-mail et vos informations de profil via Auth0.",
+			"purposeTitle": "Pourquoi nous les collectons",
+			"purposeBody": "Ces données sont utilisées uniquement pour fournir les fonctionnalités de base de l'application : mémoriser votre liste de courses, favoris, filtres, et (si connecté) synchroniser ces données entre appareils.",
+			"sharingTitle": "Partage avec des tiers",
+			"sharingBody": "Nous ne vendons ni ne partageons vos données avec des tiers, à l'exception d'Auth0, notre fournisseur d'authentification, qui traite vos identifiants de compte en notre nom.",
+			"rightsTitle": "Vos droits",
+			"rightsBody": "Vous pouvez effacer vos données stockées localement à tout moment via les paramètres de votre navigateur. Si vous avez un compte, vous pouvez mettre à jour votre e-mail/mot de passe ou supprimer définitivement votre compte et toutes les données associées depuis la page Compte.",
+			"contactTitle": "Contact",
+			"contactBody": "Pour toute question relative à la confidentialité, veuillez contacter l'exploitant du site via le dépôt GitHub lié dans le pied de page."
+		},
+		"cookiePolicy": {
+			"title": "Politique en matière de cookies",
+			"intro": "Cette application utilise le stockage local du navigateur plutôt que des cookies traditionnels. Le tableau ci-dessous répertorie ce qui est stocké, pourquoi et pour combien de temps.",
+			"columnName": "Nom",
+			"columnPurpose": "Objectif",
+			"columnDuration": "Durée",
+			"columnCategory": "Catégorie",
+			"category": {
+				"necessary": "Nécessaires",
+				"analytics": "Analyses"
+			},
+			"items": {
+				"shoppingList": {
+					"name": "shoppingList",
+					"purpose": "Mémorise les produits et quantités de votre liste de courses.",
+					"duration": "Jusqu'à suppression"
+				},
+				"favourites": {
+					"name": "favourites",
+					"purpose": "Mémorise vos produits favoris.",
+					"duration": "Jusqu'à suppression"
+				},
+				"filters": {
+					"name": "filters",
+					"purpose": "Mémorise vos filtres de changements intéressants.",
+					"duration": "Jusqu'à suppression"
+				},
+				"darkMode": {
+					"name": "préférence de thème clair/sombre",
+					"purpose": "Mémorise votre préférence de thème clair/sombre.",
+					"duration": "Jusqu'à suppression"
+				},
+				"authSession": {
+					"name": "Session/jeton Auth0",
+					"purpose": "Vous garde connecté entre les visites.",
+					"duration": "Jusqu'à déconnexion ou expiration de la session"
+				},
+				"cookieConsent": {
+					"name": "cookieConsent",
+					"purpose": "Mémorise votre choix de consentement aux cookies afin de ne pas redemander.",
+					"duration": "Jusqu'à suppression"
+				},
+				"analyticsPlaceholder": {
+					"name": "Analyses (pas encore actif)",
+					"purpose": "Réservé pour de futures analyses d'utilisation, si elles sont un jour introduites. Aucune analyse n'est actuellement collectée.",
+					"duration": "N/A"
+				}
+			}
+		},
+		"termsOfService": {
+			"title": "Conditions d'utilisation",
+			"serviceTitle": "Description du service",
+			"serviceBody": "Cette application permet de parcourir, filtrer et suivre les prix des produits et promotions, ainsi que de gérer des listes de courses personnelles et des favoris optionnels.",
+			"warrantyTitle": "Absence de garantie",
+			"warrantyBody": "Le service est fourni \"tel quel\", sans garantie d'aucune sorte. Les prix et promotions sont récupérés automatiquement et peuvent contenir des inexactitudes.",
+			"acceptableUseTitle": "Utilisation acceptable",
+			"acceptableUseBody": "Vous vous engagez à ne pas abuser du service, notamment en tentant de le perturber, de l'extraire à un rythme excessif, ou de l'utiliser à des fins illégales.",
+			"liabilityTitle": "Limitation de responsabilité",
+			"liabilityBody": "Nous ne sommes pas responsables des dommages résultant de votre utilisation, ou de votre incapacité à utiliser, ce service.",
+			"changesTitle": "Modifications de ces conditions",
+			"changesBody": "Nous pouvons mettre à jour ces conditions de temps à autre. La poursuite de l'utilisation du service après modification constitue une acceptation des conditions mises à jour."
+		}
 	}
 }

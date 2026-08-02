@@ -12,6 +12,7 @@ export default defineConfig({
 		conditions: ['browser'],
 		alias: {
 			'$app/environment': path.resolve('./src/__mocks__/app-environment.ts'),
+			'$app/paths': path.resolve('./src/__mocks__/app-paths.ts'),
 			'$env/static/public': path.resolve('./src/__mocks__/env-static-public.ts'),
 			$lib: path.resolve('./src/lib')
 		}
