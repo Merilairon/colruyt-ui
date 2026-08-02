@@ -44,12 +44,18 @@ export async function getMe(): Promise<MeProfile> {
 	return (await authorizedFetch('/me')).json();
 }
 
+/** Deletes the Auth0 user and all local backend data. Backend returns 204 No Content on success. */
+export async function deleteMe(): Promise<void> {
+	await authorizedFetch('/me', {
+		method: 'DELETE',
+		body: JSON.stringify({ confirm: 'DELETE' })
+	});
+}
+
 export async function updateMe(
 	patch: Partial<Pick<MeProfile, 'displayName' | 'locale' | 'email'>> & { password?: string }
 ): Promise<MeProfile> {
-	return (
-		await authorizedFetch('/me', { method: 'PATCH', body: JSON.stringify(patch) })
-	).json();
+	return (await authorizedFetch('/me', { method: 'PATCH', body: JSON.stringify(patch) })).json();
 }
 
 export async function getShoppingList(): Promise<ShoppingListItem[]> {

@@ -56,5 +56,28 @@
 		"login": "Se connecter",
 		"logout": "Se déconnecter",
 		"completingLogin": "Connexion en cours..."
+	},
+	"account": {
+		"title": "Compte",
+		"notLoggedIn": "Vous devez être connecté pour voir cette page.",
+		"loading": "Chargement de votre profil...",
+		"email": "E-mail",
+		"name": "Nom",
+		"updateEmail": "Mettre à jour l'e-mail",
+		"emailUpdated": "E-mail mis à jour",
+		"updateEmailError": "Impossible de mettre à jour votre e-mail. Veuillez réessayer.",
+		"loadProfileError": "Impossible de charger votre profil.",
+		"changePassword": "Changer le mot de passe",
+		"newPassword": "Nouveau mot de passe",
+		"confirmPassword": "Confirmer le nouveau mot de passe",
+		"passwordTooShort": "Le mot de passe doit contenir au moins 8 caractères.",
+		"passwordMismatch": "Les mots de passe ne correspondent pas.",
+		"passwordUpdated": "Mot de passe mis à jour",
+		"updatePasswordError": "Impossible de mettre à jour votre mot de passe. Veuillez réessayer.",
+		"dangerZone": "Zone de danger",
+		"deleteWarning": "La suppression de votre compte supprime définitivement votre compte Auth0 et toutes les données que nous conservons pour vous (liste de courses, favoris, filtres). Cette action est irréversible.",
+		"deleteButton": "Supprimer le compte",
+		"deleteConfirmPrompt": "Tapez {word} pour confirmer que vous souhaitez supprimer définitivement votre compte.",
+		"cancel": "Annuler"
 	}
 }

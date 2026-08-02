@@ -56,5 +56,28 @@
 		"login": "Inloggen",
 		"logout": "Uitloggen",
 		"completingLogin": "Inloggen voltooien..."
+	},
+	"account": {
+		"title": "Account",
+		"notLoggedIn": "Je moet ingelogd zijn om deze pagina te bekijken.",
+		"loading": "Je profiel wordt geladen...",
+		"email": "E-mail",
+		"name": "Naam",
+		"updateEmail": "E-mail bijwerken",
+		"emailUpdated": "E-mail bijgewerkt",
+		"updateEmailError": "Kon je e-mail niet bijwerken. Probeer het opnieuw.",
+		"loadProfileError": "Kon je profiel niet laden.",
+		"changePassword": "Wachtwoord wijzigen",
+		"newPassword": "Nieuw wachtwoord",
+		"confirmPassword": "Bevestig nieuw wachtwoord",
+		"passwordTooShort": "Het wachtwoord moet minstens 8 tekens lang zijn.",
+		"passwordMismatch": "Wachtwoorden komen niet overeen.",
+		"passwordUpdated": "Wachtwoord bijgewerkt",
+		"updatePasswordError": "Kon je wachtwoord niet bijwerken. Probeer het opnieuw.",
+		"dangerZone": "Gevarenzone",
+		"deleteWarning": "Het verwijderen van je account verwijdert permanent je Auth0-account en alle gegevens die we voor je opslaan (boodschappenlijst, favorieten, filters). Dit kan niet ongedaan worden gemaakt.",
+		"deleteButton": "Account verwijderen",
+		"deleteConfirmPrompt": "Typ {word} om te bevestigen dat je je account permanent wilt verwijderen.",
+		"cancel": "Annuleren"
 	}
 }

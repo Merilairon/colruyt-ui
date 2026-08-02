@@ -56,5 +56,28 @@
 		"login": "Log in",
 		"logout": "Log out",
 		"completingLogin": "Completing login..."
+	},
+	"account": {
+		"title": "Account",
+		"notLoggedIn": "You need to be logged in to view this page.",
+		"loading": "Loading your profile...",
+		"email": "Email",
+		"name": "Name",
+		"updateEmail": "Update email",
+		"emailUpdated": "Email updated",
+		"updateEmailError": "Could not update your email. Please try again.",
+		"loadProfileError": "Could not load your profile.",
+		"changePassword": "Change password",
+		"newPassword": "New password",
+		"confirmPassword": "Confirm new password",
+		"passwordTooShort": "Password must be at least 8 characters.",
+		"passwordMismatch": "Passwords do not match.",
+		"passwordUpdated": "Password updated",
+		"updatePasswordError": "Could not update your password. Please try again.",
+		"dangerZone": "Danger zone",
+		"deleteWarning": "Deleting your account permanently removes your Auth0 account and all data we store for you (shopping list, favourites, filters). This cannot be undone.",
+		"deleteButton": "Delete account",
+		"deleteConfirmPrompt": "Type {word} to confirm you want to permanently delete your account.",
+		"cancel": "Cancel"
 	}
 }

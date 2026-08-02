@@ -19,6 +19,7 @@
 	} from 'flowbite-svelte';
 
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import { CaretUpSolid, GithubSolid, UserCircleSolid } from 'flowbite-svelte-icons';
 	import { browser, dev } from '$app/environment';
 	import { onMount } from 'svelte';
@@ -123,10 +124,13 @@
 				</Select>
 				{#if !$authState.isLoading}
 					{#if $authState.isAuthenticated}
-						<span class="flex items-center gap-1 text-sm text-gray-900 dark:text-white">
+						<a
+							href={resolve('/account')}
+							class="flex items-center gap-1 text-sm text-gray-900 hover:underline dark:text-white"
+						>
 							<UserCircleSolid class="h-5 w-5" />
 							{$authState.user?.email ?? $authState.user?.name}
-						</span>
+						</a>
 						<Button color="light" class="cursor-pointer" onclick={() => logout()}>
 							{$_('auth.logout')}
 						</Button>
