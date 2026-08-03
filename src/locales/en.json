@@ -52,6 +52,10 @@
 		"total": "Total"
 	},
 	"footer": "The Colruyt logo and all associated logos and designs are trademarks or registered trademarks of Colruyt Group. All other trademarks are the property of their respective owners.",
+	"connectivity": {
+		"online": "Online",
+		"offline": "Offline"
+	},
 	"auth": {
 		"login": "Log in",
 		"logout": "Log out",

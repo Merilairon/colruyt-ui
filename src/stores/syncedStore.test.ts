@@ -19,6 +19,8 @@ const loggedIn: AuthState = { isLoading: false, isAuthenticated: true, user: und
 describe('createSyncedStore', () => {
 	beforeEach(() => {
 		vi.restoreAllMocks();
+		window.localStorage.clear();
+		Object.defineProperty(window.navigator, 'onLine', { value: true, configurable: true });
 	});
 
 	it('behaves like a plain local store while loading auth state (no remote calls)', async () => {
@@ -158,5 +160,98 @@ describe('createSyncedStore', () => {
 		local.set(['a', 'b']);
 		await Promise.resolve();
 		expect(putRemote).not.toHaveBeenCalled();
+	});
+
+	it('flags a mutation as pending and skips the network call while offline', async () => {
+		const local = writable<string[]>([]);
+		const getRemote = vi.fn().mockResolvedValue([]);
+		const putRemote = vi.fn().mockResolvedValue([]);
+		createSyncedStore({
+			localStore: local,
+			get: getRemote,
+			put: putRemote,
+			isEmpty: (v) => v.length === 0,
+			label: 'offline-test',
+			authStore: authStoreWith(loggedIn)
+		});
+
+		await vi.waitFor(() => expect(getRemote).toHaveBeenCalledTimes(1));
+		Object.defineProperty(window.navigator, 'onLine', { value: false, configurable: true });
+
+		local.set(['offline-edit']);
+		await Promise.resolve();
+		expect(putRemote).not.toHaveBeenCalled();
+		expect(window.localStorage.getItem('sync-pending:offline-test')).toBe('true');
+	});
+
+	it('flags a mutation as pending when the network call fails', async () => {
+		const local = writable<string[]>([]);
+		const getRemote = vi.fn().mockResolvedValue([]);
+		const putRemote = vi.fn().mockRejectedValue(new Error('network error'));
+		createSyncedStore({
+			localStore: local,
+			get: getRemote,
+			put: putRemote,
+			isEmpty: (v) => v.length === 0,
+			label: 'failure-test',
+			authStore: authStoreWith(loggedIn)
+		});
+
+		await vi.waitFor(() => expect(getRemote).toHaveBeenCalledTimes(1));
+		local.set(['unsynced-edit']);
+		await vi.waitFor(() => expect(putRemote).toHaveBeenCalledWith(['unsynced-edit']));
+		await vi.waitFor(() =>
+			expect(window.localStorage.getItem('sync-pending:failure-test')).toBe('true')
+		);
+	});
+
+	it('retries and clears the pending flag once the connection comes back online', async () => {
+		const local = writable<string[]>([]);
+		const getRemote = vi.fn().mockResolvedValue([]);
+		const putRemote = vi
+			.fn()
+			.mockRejectedValueOnce(new Error('network error'))
+			.mockResolvedValue([]);
+		createSyncedStore({
+			localStore: local,
+			get: getRemote,
+			put: putRemote,
+			isEmpty: (v) => v.length === 0,
+			label: 'retry-test',
+			authStore: authStoreWith(loggedIn)
+		});
+
+		await vi.waitFor(() => expect(getRemote).toHaveBeenCalledTimes(1));
+		local.set(['retry-me']);
+		await vi.waitFor(() => expect(putRemote).toHaveBeenCalledTimes(1));
+		await vi.waitFor(() =>
+			expect(window.localStorage.getItem('sync-pending:retry-test')).toBe('true')
+		);
+
+		window.dispatchEvent(new Event('online'));
+		await vi.waitFor(() => expect(putRemote).toHaveBeenCalledTimes(2));
+		await vi.waitFor(() =>
+			expect(window.localStorage.getItem('sync-pending:retry-test')).toBeNull()
+		);
+	});
+
+	it('pushes local data instead of adopting remote data on login when a sync is still pending', async () => {
+		window.localStorage.setItem('sync-pending:pending-login-test', 'true');
+		const local = writable<string[]>(['offline-edit']);
+		const getRemote = vi.fn();
+		const putRemote = vi.fn().mockResolvedValue(['offline-edit']);
+		createSyncedStore({
+			localStore: local,
+			get: getRemote,
+			put: putRemote,
+			isEmpty: (v) => v.length === 0,
+			label: 'pending-login-test',
+			authStore: authStoreWith(loggedIn)
+		});
+
+		await vi.waitFor(() => expect(putRemote).toHaveBeenCalledWith(['offline-edit']));
+		expect(getRemote).not.toHaveBeenCalled();
+		expect(get(local)).toEqual(['offline-edit']);
+		expect(window.localStorage.getItem('sync-pending:pending-login-test')).toBeNull();
 	});
 });

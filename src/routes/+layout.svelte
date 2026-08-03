@@ -26,8 +26,9 @@
 	import { flip } from 'svelte/animate';
 	import { fade, fly } from 'svelte/transition';
 	import toasts, { dismiss } from '../stores/notification';
+	import isOnline from '../stores/connectivity';
 	import authState, { login, logout } from '$lib/auth/auth';
-	import CookieBanner from '$lib/components/CookieBanner.svelte';
+	import type { Component } from 'svelte';
 
 	interface Props {
 		children?: import('svelte').Snippet;
@@ -40,6 +41,11 @@
 	// whose reactivity doesn't propagate across components (upstream bug), so the mobile
 	// menu is managed manually here instead.
 	let mobileMenuOpen = $state(false);
+	// Loaded lazily (rather than statically imported) so that a browser extension blocking
+	// this specific module (e.g. an ad blocker's cookie-notice filter list) can only ever
+	// fail this one dynamic import in isolation, instead of failing SvelteKit's own node
+	// loading/hydration for the whole layout.
+	let CookieNotice = $state<Component | null>(null);
 
 	$effect(() => {
 		void activeUrl;
@@ -58,6 +64,17 @@
                         console.log('Service worker registered.', reg);
                     });
             }
+
+			import('$lib/components/CookieNotice.svelte')
+				.then((module) => {
+					CookieNotice = module.default;
+				})
+				.catch((error) => {
+					console.error(
+						'Could not load the cookie notice (likely blocked by a browser extension such as an ad blocker); continuing without it.',
+						error
+					);
+				});
 		}
 	});
 
@@ -149,7 +166,20 @@
 </Footer>
 </div>
 
-<CookieBanner />
+{#if CookieNotice}
+	<svelte:boundary
+		onerror={(error) =>
+			console.error(
+				'CookieNotice failed to render (likely removed by a browser extension such as an ad blocker); continuing without it.',
+				error
+			)}
+	>
+		<CookieNotice />
+		{#snippet failed()}
+			<!-- Silently degrade: the cookie notice is non-essential, so hide it rather than crash the app. -->
+		{/snippet}
+	</svelte:boundary>
+{/if}
 
 {#if !hideSpeedDial}
 	<Button
@@ -176,6 +206,7 @@
 	{#if mobile}
 		<div class="mt-4 border-t border-gray-200 pt-4 dark:border-gray-700">
 			<div class="flex flex-col gap-4">
+				{@render connectivityBadge()}
 				<div class="flex items-center gap-4">
 					<DarkMode class="cursor-pointer" />
 					<Select
@@ -227,6 +258,7 @@
 			</div>
 		</div>
 	{:else}
+		{@render connectivityBadge()}
 		<DarkMode class="cursor-pointer" />
 		<div class="w-36 shrink-0">
 			<Select bind:value={$locale} placeholder={undefined}>
@@ -256,4 +288,18 @@
 			</div>
 		{/if}
 	{/if}
+{/snippet}
+
+{#snippet connectivityBadge()}
+	<div
+		class="flex shrink-0 items-center gap-1.5 text-sm text-gray-700 dark:text-gray-300"
+		aria-live="polite"
+		title={$isOnline ? $_('connectivity.online') : $_('connectivity.offline')}
+	>
+		<span
+			class="h-2.5 w-2.5 rounded-full {$isOnline ? 'bg-green-500' : 'bg-red-500'}"
+			aria-hidden="true"
+		></span>
+		{$isOnline ? $_('connectivity.online') : $_('connectivity.offline')}
+	</div>
 {/snippet}

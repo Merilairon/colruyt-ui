@@ -3,28 +3,28 @@ import '@testing-library/jest-dom';
 import { render, screen, fireEvent } from '@testing-library/svelte';
 import { locale } from 'svelte-i18n';
 import '../i18n';
-import CookieBanner from './CookieBanner.svelte';
+import CookieNotice from './CookieNotice.svelte';
 import cookieConsent from '../../stores/cookieConsent';
 
-describe('CookieBanner', () => {
+describe('CookieNotice', () => {
 	beforeEach(() => {
 		locale.set('en');
 		cookieConsent.set({ necessary: true, analytics: false, decided: false });
 	});
 
 	it('renders the banner when consent has not been decided', () => {
-		render(CookieBanner);
+		render(CookieNotice);
 		expect(screen.getByText('We use cookies')).toBeInTheDocument();
 	});
 
 	it('does not render when consent has already been decided', () => {
 		cookieConsent.set({ necessary: true, analytics: false, decided: true });
-		render(CookieBanner);
+		render(CookieNotice);
 		expect(screen.queryByText('We use cookies')).not.toBeInTheDocument();
 	});
 
 	it('hides after clicking "Accept all" and enables analytics', async () => {
-		render(CookieBanner);
+		render(CookieNotice);
 		await fireEvent.click(screen.getByRole('button', { name: 'Accept all' }));
 
 		expect(screen.queryByText('We use cookies')).not.toBeInTheDocument();
@@ -32,14 +32,14 @@ describe('CookieBanner', () => {
 	});
 
 	it('hides after clicking "Reject non-essential" and keeps analytics off', async () => {
-		render(CookieBanner);
+		render(CookieNotice);
 		await fireEvent.click(screen.getByRole('button', { name: 'Reject non-essential' }));
 
 		expect(screen.queryByText('We use cookies')).not.toBeInTheDocument();
 	});
 
 	it('shows the necessary/analytics toggles when customizing, with necessary locked on', async () => {
-		render(CookieBanner);
+		render(CookieNotice);
 		await fireEvent.click(screen.getByRole('button', { name: 'Customize' }));
 
 		const toggles = screen.getAllByRole('checkbox');
@@ -50,7 +50,7 @@ describe('CookieBanner', () => {
 	});
 
 	it('only toggles the analytics preference, not necessary, when customizing', async () => {
-		render(CookieBanner);
+		render(CookieNotice);
 		await fireEvent.click(screen.getByRole('button', { name: 'Customize' }));
 
 		const toggles = screen.getAllByRole('checkbox');

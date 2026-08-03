@@ -52,6 +52,10 @@
 		"total": "Totaal"
 	},
 	"footer": "Het Colruyt-logo en alle bijbehorende logo's en ontwerpen zijn handelsmerken of geregistreerde handelsmerken van Colruyt Group. Alle andere handelsmerken zijn het eigendom van hun respectievelijke eigenaren.",
+	"connectivity": {
+		"online": "Online",
+		"offline": "Offline"
+	},
 	"auth": {
 		"login": "Inloggen",
 		"logout": "Uitloggen",

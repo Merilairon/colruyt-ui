@@ -52,6 +52,10 @@
 		"total": "Total"
 	},
 	"footer": "Les logos Colruyt et tous les logos et designs associés sont des marques de commerce ou des marques déposées de Colruyt Group. Toutes les autres marques de commerce sont la propriété de leurs propriétaires respectifs.",
+	"connectivity": {
+		"online": "En ligne",
+		"offline": "Hors ligne"
+	},
 	"auth": {
 		"login": "Se connecter",
 		"logout": "Se déconnecter",
