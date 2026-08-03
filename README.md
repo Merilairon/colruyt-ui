@@ -253,13 +253,14 @@ For automatic deployments, connect the repository to a Cloudflare Pages project 
 
 In-depth technical docs live in [`docs/`](./docs/DOCUMENTATION.md):
 
-| Doc                                       | Covers                                               |
-| ----------------------------------------- | ---------------------------------------------------- |
-| [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | State management (Svelte stores), persistence, runes |
-| [COMPONENTS.md](./docs/COMPONENTS.md)     | Routing, route behavior, layout, navigation          |
-| [PRICING.md](./docs/PRICING.md)           | Promotion and multi-buy (P2) pricing engine          |
-| [UI_DESIGN.md](./docs/UI_DESIGN.md)       | Design system, styling conventions, accessibility    |
-| [I18N.md](./docs/I18N.md)                 | Internationalization setup and usage                 |
+| Doc                                       | Covers                                                            |
+| ----------------------------------------- | ----------------------------------------------------------------- |
+| [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | State management (Svelte stores), persistence, runes              |
+| [AUTH0.md](./docs/AUTH0.md)               | Authentication, refresh tokens, and Auth0 dashboard configuration |
+| [COMPONENTS.md](./docs/COMPONENTS.md)     | Routing, route behavior, layout, navigation                       |
+| [PRICING.md](./docs/PRICING.md)           | Promotion and multi-buy (P2) pricing engine                       |
+| [UI_DESIGN.md](./docs/UI_DESIGN.md)       | Design system, styling conventions, accessibility                 |
+| [I18N.md](./docs/I18N.md)                 | Internationalization setup and usage                              |
 
 ---
 

@@ -41,7 +41,8 @@ async function getClient(): Promise<Auth0Client> {
 				redirect_uri: redirectUri()
 			},
 			cacheLocation: 'localstorage',
-			useRefreshTokens: true
+			useRefreshTokens: true,
+			useRefreshTokensFallback: true
 		}).then((created) => {
 			client = created;
 			return created;
@@ -86,12 +87,18 @@ export async function handleRedirectCallback(): Promise<string | undefined> {
 	return result.appState?.returnTo;
 }
 
+export interface GetAccessTokenOptions {
+	/** Pass through to Auth0's getTokenSilently. Use 'off' to force a refresh-token rotation. */
+	cacheMode?: 'off' | 'on' | 'cache-only';
+}
+
 /** Returns a valid access token for the backend API, or undefined if not authenticated. */
-export async function getAccessToken(): Promise<string | undefined> {
+export async function getAccessToken(options?: GetAccessTokenOptions): Promise<string | undefined> {
 	if (!browser || !client) return undefined;
 	try {
-		return await client.getTokenSilently();
-	} catch {
+		return await client.getTokenSilently({ cacheMode: options?.cacheMode });
+	} catch (error) {
+		console.error('Failed to get Auth0 access token', error);
 		return undefined;
 	}
 }

@@ -21,12 +21,8 @@ class UnauthenticatedError extends Error {
 	}
 }
 
-async function authorizedFetch(path: string, init: RequestInit = {}): Promise<Response> {
-	const token = await getAccessToken();
-	if (!token) {
-		throw new UnauthenticatedError();
-	}
-	const response = await fetch(`${PUBLIC_API_BASE_URL}${path}`, {
+async function fetchWithToken(path: string, init: RequestInit, token: string): Promise<Response> {
+	return fetch(`${PUBLIC_API_BASE_URL}${path}`, {
 		...init,
 		headers: {
 			...(init.body ? { 'Content-Type': 'application/json' } : {}),
@@ -34,6 +30,28 @@ async function authorizedFetch(path: string, init: RequestInit = {}): Promise<Re
 			...init.headers
 		}
 	});
+}
+
+async function authorizedFetch(path: string, init: RequestInit = {}): Promise<Response> {
+	const token = await getAccessToken();
+	if (!token) {
+		throw new UnauthenticatedError();
+	}
+
+	const response = await fetchWithToken(path, init, token);
+
+	if (response.status === 401) {
+		const refreshedToken = await getAccessToken({ cacheMode: 'off' });
+		if (!refreshedToken) {
+			throw new UnauthenticatedError();
+		}
+		const retryResponse = await fetchWithToken(path, init, refreshedToken);
+		if (!retryResponse.ok) {
+			throw new Error(`Request to ${path} failed with status ${retryResponse.status}`);
+		}
+		return retryResponse;
+	}
+
 	if (!response.ok) {
 		throw new Error(`Request to ${path} failed with status ${response.status}`);
 	}
