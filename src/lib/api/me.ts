@@ -1,5 +1,4 @@
-import { PUBLIC_API_BASE_URL } from '$env/static/public';
-import { getAccessToken } from '$lib/auth/auth';
+import { authorizedFetch } from './client';
 import type { ChangeFilter } from '../../stores/filters';
 import type { ShoppingListItem } from '../../stores/shoppingList';
 
@@ -12,50 +11,6 @@ export interface MeProfile {
 	shoppingList: ShoppingListItem[];
 	favourites: string[];
 	filters: ChangeFilter[];
-}
-
-class UnauthenticatedError extends Error {
-	constructor() {
-		super('No Auth0 access token available');
-		this.name = 'UnauthenticatedError';
-	}
-}
-
-async function fetchWithToken(path: string, init: RequestInit, token: string): Promise<Response> {
-	return fetch(`${PUBLIC_API_BASE_URL}${path}`, {
-		...init,
-		headers: {
-			...(init.body ? { 'Content-Type': 'application/json' } : {}),
-			Authorization: `Bearer ${token}`,
-			...init.headers
-		}
-	});
-}
-
-async function authorizedFetch(path: string, init: RequestInit = {}): Promise<Response> {
-	const token = await getAccessToken();
-	if (!token) {
-		throw new UnauthenticatedError();
-	}
-
-	const response = await fetchWithToken(path, init, token);
-
-	if (response.status === 401) {
-		const refreshedToken = await getAccessToken({ cacheMode: 'off' });
-		if (!refreshedToken) {
-			throw new UnauthenticatedError();
-		}
-		const retryResponse = await fetchWithToken(path, init, refreshedToken);
-		if (!retryResponse.ok) {
-			throw new Error(`Request to ${path} failed with status ${retryResponse.status}`);
-		}
-		return retryResponse;
-	}
-
-	if (!response.ok) {
-		throw new Error(`Request to ${path} failed with status ${response.status}`);
-	}
-	return response;
 }
 
 export async function getMe(): Promise<MeProfile> {
