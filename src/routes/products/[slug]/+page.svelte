@@ -1,11 +1,15 @@
 <script lang="ts">
 	import { page } from '$app/stores';
-	import { A, Button, Spinner } from 'flowbite-svelte';
+	import { A, Badge, Button, Spinner } from 'flowbite-svelte';
 	import { Chart } from '@flowbite-svelte-plugins/chart';
 	import { ArrowLeftOutline } from 'flowbite-svelte-icons';
-	import { afterNavigate, goto } from '$app/navigation';
+	import { afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { _, locale, locales } from 'svelte-i18n';
+	import { _ } from 'svelte-i18n';
+	import { hasActivePromotion, type Product, type ProductPrice } from '$lib/pricing';
+	import { safeImageUrl } from '$lib/image';
+	import ShoppingListControls from '$lib/components/ShoppingListControls.svelte';
+	import { PUBLIC_API_BASE_URL } from '$env/static/public';
 
 	let previousPage: string = '/products';
 
@@ -14,10 +18,10 @@
 			from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
 	});
 
-	let product: any = $state(undefined);
-	let options: any = $state({
+	let product = $state<Product | undefined>(undefined);
+	let options = $state({
 		theme: {
-			mode: 'dark'
+			mode: 'dark' as const
 		},
 		chart: {
 			height: '400px',
@@ -36,7 +40,7 @@
 			enabled: false
 		},
 		fill: {
-			type: 'gradient',
+			type: 'gradient' as const,
 			gradient: {
 				shadeIntensity: 1,
 				opacityFrom: 0.7,
@@ -45,7 +49,7 @@
 			}
 		},
 		stroke: {
-			curve: 'stepline'
+			curve: 'stepline' as const
 		},
 		tooltip: {
 			enabled: true,
@@ -57,18 +61,18 @@
 			{
 				name: 'Price P1',
 				// return the prices sorted by date
-				data: [],
+				data: [] as { x: string; y: number }[],
 				color: '#f5782d'
 			},
 			{
 				name: 'Price P2',
 				// return the prices sorted by date
-				data: [],
+				data: [] as { x: string; y: number }[],
 				color: '#f52d5a'
 			}
 		],
 		xaxis: {
-			type: 'datetime'
+			type: 'datetime' as const
 		},
 		yaxis: {
 			min: 0
@@ -77,9 +81,13 @@
 
 	onMount(async () => {
 		try {
-            const productId = $page.params.slug.split('-').pop();
+            const productId = $page.params.slug?.split('-').pop();
+			if (!productId) {
+				console.error('Product ID not found in URL');
+				return;
+			}
 			const response = await fetch(
-				`https://colruyt.merilairon.com/api/products/${productId}`
+				`${PUBLIC_API_BASE_URL}/products/${productId}`
 			);
 			product = await response.json();
 			options = {
@@ -87,27 +95,28 @@
 				series: [
 					{
 						...options.series[0],
-						data: product?.prices
-							.map((p: any) => p)
-							.sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime())
-							.map((p: any) => {
-								return {
-									x: p.date,
-									y: p.basicPrice
-								};
-							})
+						data:
+							product?.prices
+								?.filter((p): p is ProductPrice => !!p)
+								?.sort(
+									(a, b) =>
+										new Date(a.date ?? '').getTime() - new Date(b.date ?? '').getTime()
+								)
+								?.map((p) => ({ x: p.date ?? '', y: p.basicPrice })) ?? []
 					},
 					{
 						...options.series[1],
-						data: product?.prices
-							.map((p: any) => p)
-							.sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime())
-							.map((p: any) => {
-								return {
-									x: p.date,
-									y: p.quantityPrice
-								};
-							})
+						data:
+							product?.prices
+								?.filter(
+									(p): p is ProductPrice & { quantityPrice: number } =>
+										!!p && p.quantityPrice !== undefined
+								)
+								?.sort(
+									(a, b) =>
+										new Date(a.date ?? '').getTime() - new Date(b.date ?? '').getTime()
+								)
+								?.map((p) => ({ x: p.date ?? '', y: p.quantityPrice })) ?? []
 					}
 				]
 			};
@@ -117,7 +126,7 @@
 	});
 
 	const goBack = () => {
-		goto(previousPage);
+		window.history.back();
 	};
 </script>
 
@@ -132,25 +141,31 @@
 	<div class="container mx-auto px-4">
 		<div class="flex flex-col md:flex-row">
 			<div class="md:w-1/2">
-				<img src={product.squareImage} alt={product.LongName} class="w-half rounded-xl" />
+				<img src={safeImageUrl(product.squareImage)} alt={product.LongName} class="w-half rounded-xl" />
 			</div>
 			<div class="md:w-1/2 md:pl-8">
 				<h1 class="mb-4 text-3xl font-bold dark:text-white">{product.LongName}</h1>
 				<div class="mb-4 flex items-center">
-					<span class="text-2xl font-bold dark:text-white">€{product?.prices[0]?.basicPrice}</span>
+					<span class="text-2xl font-bold dark:text-white">€{product?.prices?.[0]?.basicPrice}</span>
 					<span class="ml-2 text-gray-500 dark:text-white">incl. VAT</span>
 				</div>
 
-				{#if product.prices[0]?.quantityPrice}
+				{#if product.prices?.[0]?.quantityPrice}
 					<div class="mb-4 flex items-center">
 						<span class="text-2xl font-bold text-orange-500 dark:text-orange-500"
-							>€{product?.prices[0]?.quantityPrice}</span
+							>€{product?.prices?.[0]?.quantityPrice}</span
 						>
 						<span class="ml-2 text-orange-500 dark:text-orange-500"
-							>incl. VAT from {product?.prices[0]?.quantityPriceQuantity}</span
+							>incl. VAT from {product?.prices?.[0]?.quantityPriceQuantity}</span
 						>
 					</div>
 				{/if}
+				{#if hasActivePromotion(product)}
+					<Badge color="orange" class="mb-4">{$_('shoppingList.promotion')}</Badge>
+				{/if}
+				<div class="mb-4">
+					<ShoppingListControls {product} />
+				</div>
 				<Chart {options} />
 			</div>
 		</div>

@@ -15,6 +15,10 @@
 		},
 		"favourites": {
 			"nav": "Favorieten"
+		},
+		"shoppingList": {
+			"nav": "Boodschappenlijst",
+			"empty": "Je boodschappenlijst is leeg"
 		}
 	},
 	"pagination": {
@@ -27,5 +31,155 @@
 		"ascending": "Oplopend",
 		"descending": "Aflopend"
 	},
-	"footer": "Het Colruyt-logo en alle bijbehorende logo's en ontwerpen zijn handelsmerken of geregistreerde handelsmerken van Colruyt Group. Alle andere handelsmerken zijn het eigendom van hun respectievelijke eigenaren."
+	"shoppingList": {
+		"add": "Toevoegen",
+		"addP2": "Voeg {quantity} toe (beste prijs)",
+		"remove": "Verwijderen",
+		"increase": "Aantal verhogen",
+		"decrease": "Aantal verlagen",
+		"promotion": "Promotie",
+		"missingPromotion": "Promotie niet bereikt",
+		"addMissing": "Voeg {needed} toe",
+		"missingP2": "Hoeveelheidsprijs niet bereikt",
+		"p2Applied": "Hoeveelheidsprijs toegepast",
+		"added": "{name} toegevoegd aan boodschappenlijst",
+		"product": "Product",
+		"unitPrice": "Eenheidsprijs",
+		"quantity": "Aantal",
+		"lineTotal": "Totaal",
+		"subtotal": "Subtotaal",
+		"savings": "Besparing",
+		"total": "Totaal"
+	},
+	"footer": "Het Colruyt-logo en alle bijbehorende logo's en ontwerpen zijn handelsmerken of geregistreerde handelsmerken van Colruyt Group. Alle andere handelsmerken zijn het eigendom van hun respectievelijke eigenaren.",
+	"connectivity": {
+		"online": "Online",
+		"offline": "Offline"
+	},
+	"auth": {
+		"login": "Inloggen",
+		"logout": "Uitloggen",
+		"completingLogin": "Inloggen voltooien..."
+	},
+	"locale": {
+		"en": "English",
+		"nl": "Nederlands",
+		"fr": "Français"
+	},
+	"account": {
+		"title": "Account",
+		"notLoggedIn": "Je moet ingelogd zijn om deze pagina te bekijken.",
+		"loading": "Je profiel wordt geladen...",
+		"email": "E-mail",
+		"name": "Naam",
+		"updateEmail": "E-mail bijwerken",
+		"emailUpdated": "E-mail bijgewerkt",
+		"updateEmailError": "Kon je e-mail niet bijwerken. Probeer het opnieuw.",
+		"loadProfileError": "Kon je profiel niet laden.",
+		"changePassword": "Wachtwoord wijzigen",
+		"oldPassword": "Huidig wachtwoord",
+		"newPassword": "Nieuw wachtwoord",
+		"confirmPassword": "Bevestig nieuw wachtwoord",
+		"oldPasswordRequired": "Voer je huidige wachtwoord in.",
+		"passwordTooShort": "Het wachtwoord moet minstens 8 tekens lang zijn.",
+		"passwordMismatch": "Wachtwoorden komen niet overeen.",
+		"passwordUpdated": "Wachtwoord bijgewerkt",
+		"updatePasswordError": "Kon je wachtwoord niet bijwerken. Probeer het opnieuw.",
+		"dangerZone": "Gevarenzone",
+		"deleteWarning": "Het verwijderen van je account verwijdert permanent je Auth0-account en alle gegevens die we voor je opslaan (boodschappenlijst, favorieten, filters). Dit kan niet ongedaan worden gemaakt.",
+		"deleteButton": "Account verwijderen",
+		"deleteConfirmPrompt": "Typ {word} om te bevestigen dat je je account permanent wilt verwijderen.",
+		"cancel": "Annuleren"
+	},
+	"cookieBanner": {
+		"title": "Wij gebruiken cookies",
+		"description": "We gebruiken browseropslag voor de kernfunctionaliteit van de app (je boodschappenlijst, favorieten, filters en voorkeuren), en optioneel voor analyses om de app te verbeteren.",
+		"learnMore": "Meer info",
+		"necessary": "Noodzakelijk",
+		"necessaryDescription": "Vereist voor de werking van de app (boodschappenlijst, favorieten, filters, inloggen). Kan niet worden uitgeschakeld.",
+		"analytics": "Analyse",
+		"analyticsDescription": "Helpt ons te begrijpen hoe de app wordt gebruikt. Nog niet actief, maar je kunt dit in- of uitschakelen.",
+		"customize": "Aanpassen",
+		"savePreferences": "Voorkeuren opslaan",
+		"rejectOptional": "Niet-essentiële weigeren",
+		"acceptAll": "Alles accepteren"
+	},
+	"legal": {
+		"lastUpdated": "Laatst bijgewerkt: 02-08-2026",
+		"privacyPolicy": {
+			"title": "Privacybeleid",
+			"dataCollectedTitle": "Wat we verzamelen",
+			"dataCollectedBody": "We slaan je boodschappenlijst, favorieten en filters voor interessante wijzigingen op in de lokale opslag van je browser. Als je een account aanmaakt, slaan we ook je e-mailadres en profielinformatie op via Auth0.",
+			"purposeTitle": "Waarom we het verzamelen",
+			"purposeBody": "Deze gegevens worden uitsluitend gebruikt om de kernfunctionaliteit van de app te bieden: het onthouden van je boodschappenlijst, favorieten, filters en (indien ingelogd) het synchroniseren van die gegevens tussen apparaten.",
+			"sharingTitle": "Delen met derden",
+			"sharingBody": "We verkopen of delen je gegevens niet met derden, met uitzondering van Auth0, onze authenticatieprovider, die je accountgegevens namens ons verwerkt.",
+			"rightsTitle": "Jouw rechten",
+			"rightsBody": "Je kunt je lokaal opgeslagen gegevens op elk moment wissen via je browserinstellingen. Als je een account hebt, kun je je e-mail/wachtwoord bijwerken of je account en alle bijbehorende gegevens permanent verwijderen via de accountpagina.",
+			"contactTitle": "Contact",
+			"contactBody": "Voor privacygerelateerde vragen kun je contact opnemen met de sitebeheerder via de GitHub-repository in de voettekst."
+		},
+		"cookiePolicy": {
+			"title": "Cookiebeleid",
+			"intro": "Deze app gebruikt lokale browseropslag in plaats van traditionele cookies. Onderstaande tabel toont wat er wordt opgeslagen, waarom en hoe lang.",
+			"columnName": "Naam",
+			"columnPurpose": "Doel",
+			"columnDuration": "Duur",
+			"columnCategory": "Categorie",
+			"category": {
+				"necessary": "Noodzakelijk",
+				"analytics": "Analyse"
+			},
+			"items": {
+				"shoppingList": {
+					"name": "shoppingList",
+					"purpose": "Onthoudt de producten en hoeveelheden in je boodschappenlijst.",
+					"duration": "Tot verwijdering"
+				},
+				"favourites": {
+					"name": "favourites",
+					"purpose": "Onthoudt je favoriete producten.",
+					"duration": "Tot verwijdering"
+				},
+				"filters": {
+					"name": "filters",
+					"purpose": "Onthoudt je filters voor interessante wijzigingen.",
+					"duration": "Tot verwijdering"
+				},
+				"darkMode": {
+					"name": "voorkeur licht/donker thema",
+					"purpose": "Onthoudt je voorkeur voor licht/donker thema.",
+					"duration": "Tot verwijdering"
+				},
+				"authSession": {
+					"name": "Auth0-sessie/token-opslag",
+					"purpose": "Houdt je ingelogd tussen bezoeken.",
+					"duration": "Tot uitloggen of het verlopen van de sessie"
+				},
+				"cookieConsent": {
+					"name": "cookieConsent",
+					"purpose": "Onthoudt je cookietoestemmingskeuze zodat we niet opnieuw vragen.",
+					"duration": "Tot verwijdering"
+				},
+				"analyticsPlaceholder": {
+					"name": "Analyse (nog niet actief)",
+					"purpose": "Gereserveerd voor toekomstige gebruiksanalyse, indien ooit geïntroduceerd. Er wordt momenteel geen analyse verzameld.",
+					"duration": "N.v.t."
+				}
+			}
+		},
+		"termsOfService": {
+			"title": "Gebruiksvoorwaarden",
+			"serviceTitle": "Omschrijving van de dienst",
+			"serviceBody": "Deze app biedt het bladeren, filteren en volgen van productprijzen en promoties, samen met optionele persoonlijke boodschappenlijsten en favorieten.",
+			"warrantyTitle": "Geen garantie",
+			"warrantyBody": "De dienst wordt \"as is\" geleverd, zonder enige garantie. Prijzen en promoties worden automatisch verzameld en kunnen onnauwkeurigheden bevatten.",
+			"acceptableUseTitle": "Aanvaardbaar gebruik",
+			"acceptableUseBody": "Je stemt ermee in de dienst niet te misbruiken, waaronder pogingen om deze te verstoren, in hoog tempo te scrapen, of te gebruiken voor onwettige doeleinden.",
+			"liabilityTitle": "Beperking van aansprakelijkheid",
+			"liabilityBody": "We zijn niet aansprakelijk voor schade die voortvloeit uit je gebruik van, of onvermogen om, deze dienst te gebruiken.",
+			"changesTitle": "Wijzigingen in deze voorwaarden",
+			"changesBody": "We kunnen deze voorwaarden van tijd tot tijd bijwerken. Voortgezet gebruik van de dienst na wijzigingen houdt aanvaarding van de bijgewerkte voorwaarden in."
+		}
+	}
 }

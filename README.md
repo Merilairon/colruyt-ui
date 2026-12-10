@@ -17,6 +17,7 @@ A modern, feature-rich web application that provides an enhanced browsing experi
 - [Project Structure](#project-structure)
 - [Internationalization (i18n)](#internationalization-i18n)
 - [Deployment](#deployment)
+- [Further Documentation](#further-documentation)
 - [Contributing](#contributing)
 
 ---
@@ -26,6 +27,7 @@ A modern, feature-rich web application that provides an enhanced browsing experi
 - 🛒 Browse and search Colruyt **products** and **promotions**
 - 🔍 Advanced **filtering** and **sorting** on product lists
 - ❤️ **Favourites** — save products for quick access
+- 🛍️ **Shopping list** with automatic promotion / multi-buy (P2) pricing
 - 🌙 **Dark mode** toggle
 - 🌐 **Multilingual** — Dutch (NL), French (FR), and English (EN)
 - ⚡ **Skeleton loaders** and lazy-loaded images for fast perceived performance
@@ -37,15 +39,15 @@ A modern, feature-rich web application that provides an enhanced browsing experi
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|------------|
-| Framework | [SvelteKit 2](https://kit.svelte.dev) + [Svelte 5](https://svelte.dev) |
-| Language | TypeScript |
-| Styling | [Tailwind CSS 4](https://tailwindcss.com) |
-| UI Components | [Flowbite Svelte](https://flowbite-svelte.com) |
-| Testing | [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com/docs/svelte-testing-library/intro) |
-| Linting | [ESLint](https://eslint.org) + [Prettier](https://prettier.io) |
-| Deployment | [Cloudflare Pages](https://pages.cloudflare.com) |
+| Layer         | Technology                                                                                                      |
+| ------------- | --------------------------------------------------------------------------------------------------------------- |
+| Framework     | [SvelteKit 2](https://kit.svelte.dev) + [Svelte 5](https://svelte.dev)                                          |
+| Language      | TypeScript                                                                                                      |
+| Styling       | [Tailwind CSS 4](https://tailwindcss.com)                                                                       |
+| UI Components | [Flowbite Svelte](https://flowbite-svelte.com)                                                                  |
+| Testing       | [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com/docs/svelte-testing-library/intro) |
+| Linting       | [ESLint](https://eslint.org) + [Prettier](https://prettier.io)                                                  |
+| Deployment    | [Cloudflare Pages](https://pages.cloudflare.com)                                                                |
 
 ---
 
@@ -169,16 +171,19 @@ colruyt-ui/
 ├── src/
 │   ├── lib/
 │   │   ├── components/       # Reusable Svelte components
+│   │   │   ├── EditFilterPopup.svelte
 │   │   │   ├── FilterPopup.svelte
 │   │   │   ├── FilterManagerPopup.svelte
-│   │   │   ├── Pagination.svelte
 │   │   │   ├── ProductCard.svelte
 │   │   │   ├── ProductsOverview.svelte
 │   │   │   ├── PromotionCard.svelte
 │   │   │   ├── Share.svelte
+│   │   │   ├── ShoppingListControls.svelte
 │   │   │   ├── SkeletonCard.svelte
 │   │   │   └── StateDisplay.svelte
+│   │   ├── debounce.ts       # Debounce helper (used for search inputs)
 │   │   ├── i18n.ts           # i18n initialisation
+│   │   ├── pricing.ts        # Promotion / P2 pricing engine (see docs/PRICING.md)
 │   │   ├── slugify.ts        # URL slug helpers
 │   │   └── index.ts          # Library exports
 │   ├── locales/              # Translation files (en, fr, nl)
@@ -189,8 +194,9 @@ colruyt-ui/
 │   │   ├── products/         # Product list and detail pages
 │   │   ├── promotions/       # Promotion list and detail pages
 │   │   ├── favourites/       # Saved favourites page
-│   │   └── changes/          # Price changes page
-│   ├── stores/               # Svelte stores (filters, favourites, …)
+│   │   ├── changes/          # Price changes page
+│   │   └── shopping-list/    # Shopping list / cart page
+│   ├── stores/               # Svelte stores (filters, favourites, shoppingList, notification, …)
 │   ├── app.css               # Global styles
 │   └── app.html              # HTML shell
 ├── static/                   # Static assets (favicon, images, PWA manifest)
@@ -207,10 +213,10 @@ colruyt-ui/
 
 The application supports three languages out of the box:
 
-| Code | Language |
-|------|----------|
-| `nl` | Dutch |
-| `fr` | French |
+| Code | Language          |
+| ---- | ----------------- |
+| `nl` | Dutch             |
+| `fr` | French            |
 | `en` | English (default) |
 
 Translation files are located in `src/locales/`. The active locale can be switched from the navigation bar. Adding a new language requires:
@@ -236,10 +242,25 @@ To deploy manually:
 
 For automatic deployments, connect the repository to a Cloudflare Pages project and set the following build settings:
 
-| Setting | Value |
-|---------|-------|
-| Build command | `CF_PAGES=1 npm run build` |
-| Build output directory | `.svelte-kit/cloudflare` |
+| Setting                | Value                      |
+| ---------------------- | -------------------------- |
+| Build command          | `CF_PAGES=1 npm run build` |
+| Build output directory | `.svelte-kit/cloudflare`   |
+
+---
+
+## Further Documentation
+
+In-depth technical docs live in [`docs/`](./docs/DOCUMENTATION.md):
+
+| Doc                                       | Covers                                                            |
+| ----------------------------------------- | ----------------------------------------------------------------- |
+| [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | State management (Svelte stores), persistence, runes              |
+| [AUTH0.md](./docs/AUTH0.md)               | Authentication, refresh tokens, and Auth0 dashboard configuration |
+| [COMPONENTS.md](./docs/COMPONENTS.md)     | Routing, route behavior, layout, navigation                       |
+| [PRICING.md](./docs/PRICING.md)           | Promotion and multi-buy (P2) pricing engine                       |
+| [UI_DESIGN.md](./docs/UI_DESIGN.md)       | Design system, styling conventions, accessibility                 |
+| [I18N.md](./docs/I18N.md)                 | Internationalization setup and usage                              |
 
 ---
 

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { get } from 'svelte/store';
 
 // $app/environment is aliased to a mock in vitest.config.ts (browser = false)
@@ -101,4 +101,3 @@ describe('favourite store (browser)', () => {
 		expect(localStorage.getItem('favourites')).toBe(JSON.stringify([]));
 	});
 });
-

@@ -1,9 +1,7 @@
 <script lang="ts">
 	import {
 		Modal,
-		Label,
 		Button,
-		Input,
 		Table,
 		TableBody,
 		TableBodyCell,
@@ -22,7 +20,12 @@
 	let { managerModal = $bindable() } = $props();
 
 	let editFilterModal = $state(false);
-	let selectedFilter = $state(null);
+	let selectedFilter = $state<{
+		filterName: string;
+		fromPercentage?: number;
+		toPercentage?: number;
+		category?: string;
+	} | null>(null);
 	let selectedFilterIndex = $state(-1);
 
 	const closeModal = () => (managerModal = false);
@@ -71,6 +74,7 @@
 		{#if $filters.length === 0}
 			<h4 class="flex flex-col items-center justify-center">No filters added yet</h4>
 		{:else}
+			<div class="overflow-x-auto">
 			<Table>
 				<TableHead>
 					<TableHeadCell align="center">Order</TableHeadCell>
@@ -81,7 +85,7 @@
 					<TableHeadCell align="center">Actions</TableHeadCell>
 				</TableHead>
 				<TableBody>
-					{#each $filters as filter, index}
+					{#each $filters as filter, index (filter.filterName)}
 						<TableBodyRow>
 							<TableBodyCell align="center">
 								{#if index !== 0}
@@ -107,6 +111,7 @@
 					{/each}
 				</TableBody>
 			</Table>
+			</div>
 		{/if}
 
 		<Button onclick={closeModal} value="Close">Close</Button>

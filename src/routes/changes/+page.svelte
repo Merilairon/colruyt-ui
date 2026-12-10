@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { AccordionItem, Accordion, Spinner, Button } from 'flowbite-svelte';
+	import { AccordionItem, Accordion, Button } from 'flowbite-svelte';
 	import { PlusOutline, AdjustmentsHorizontalOutline } from 'flowbite-svelte-icons';
 	import filters from '../../stores/filters';
 	import FilterPopup from '$lib/components/FilterPopup.svelte';
@@ -22,7 +22,7 @@
 	</Button>
 </div>
 <Accordion flush class="pb-4">
-	{#each $filters as filter, index}
+	{#each $filters as filter (filter.filterName)}
 		<AccordionItem>
 			{#snippet header()}
 				{filter.filterName}

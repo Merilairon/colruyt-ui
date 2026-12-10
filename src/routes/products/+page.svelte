@@ -1,16 +1,17 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { PaginationNav, Search, Spinner, Select, Label } from 'flowbite-svelte';
+	import { PaginationNav, Search, Spinner, Select } from 'flowbite-svelte';
 	import { debounce } from '$lib/debounce';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import products from '../../stores/products';
 	import { onMount } from 'svelte';
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import { replaceState } from '$app/navigation';
-	import { _, locale, locales } from 'svelte-i18n';
+	import { _ } from 'svelte-i18n';
+	import { PUBLIC_API_BASE_URL } from '$env/static/public';
 
-	// svelte-ignore non_reactive_update
-	let pageSize = 60;
+	let pageSize = $state(60);
+	// svelte-ignore state_referenced_locally
 	let helper = $state({ start: 1, end: pageSize, page: 1, total: 100 });
 	let includeUnavailable = false;
 	let savedSearchValue = $state('');
@@ -21,15 +22,21 @@
 			includeUnavailable = page.url.searchParams.get('includeUnavailable') === 'true';
 		}
 		if (page.url.searchParams.get('page')) {
-			helper.page = parseInt(page.url.searchParams.get('page') as string);
-			helper.start += pageSize * (helper.page - 1);
-			helper.end = helper.start + pageSize - 1;
+			const pageParam = page.url.searchParams.get('page');
+			if (pageParam) {
+				helper.page = parseInt(pageParam);
+				helper.start += pageSize * (helper.page - 1);
+				helper.end = helper.start + pageSize - 1;
+			}
 		}
 		if (page.url.searchParams.get('pageSize')) {
-			pageSize = parseInt(page.url.searchParams.get('pageSize') as string);
+			const pageSizeParam = page.url.searchParams.get('pageSize');
+			if (pageSizeParam) {
+				pageSize = parseInt(pageSizeParam);
+			}
 		}
 		if (page.url.searchParams.get('searchValue')) {
-			savedSearchValue = page.url.searchParams.get('searchValue') as string;
+			savedSearchValue = page.url.searchParams.get('searchValue') || '';
 		}
 		await fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
 	});
@@ -42,12 +49,16 @@
 		helper.start = 1;
 		helper.end = pageSize;
 
-		savedSearchValue = (event.target as HTMLInputElement).value.toLowerCase();
+		const target = event.target as HTMLInputElement;
+		if (target) {
+			savedSearchValue = target.value.toLowerCase();
+		}
 
 		page.url.searchParams.set('searchValue', savedSearchValue);
 		page.url.searchParams.set('page', helper.page.toString());
 		page.url.searchParams.set('pageSize', pageSize.toString());
 
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		replaceState(page.url, page.state);
 
 		fetchProducts(
@@ -65,15 +76,16 @@
 		sortValue: string | undefined
 	) {
 		fetch(
-			`${'https://colruyt.merilairon.com/api'}/products?isAvailable=${isAvailable}&page=${page}&size=${pageSize}${searchValue ? `&search=${searchValue}` : ''}${sortValue ? `&sort=${sortValue}` : ''}`
+			`${PUBLIC_API_BASE_URL}/products?isAvailable=${isAvailable}&page=${page}&size=${pageSize}${searchValue ? `&search=${searchValue}` : ''}${sortValue ? `&sort=${sortValue}` : ''}`
 		)
 			.then((response) => response.json())
 			.then((data) => {
-				helper.total = data.total;
+				if (!data) return;
+				helper.total = data.total || 0;
 				if (pageSize > data.total) {
 					helper.end = data.total;
 				}
-				products.set(data.products);
+				products.set(data.products || []);
 			})
 			.catch((error) => {
 				console.log(error);
@@ -95,13 +107,14 @@
 		page.url.searchParams.set('page', helper.page.toString());
 		page.url.searchParams.set('pageSize', pageSize.toString());
 
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		replaceState(page.url, page.state);
 		fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
 	};
 </script>
 
-<div class="grid grid-cols-4 gap-4">
-	<Search class="col-span-3 mb-4" value={savedSearchValue} oninput={searchProductsDebounced}
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
+	<Search class="mb-4 sm:col-span-3" value={savedSearchValue} oninput={searchProductsDebounced}
 	></Search>
 
 	<Select
@@ -140,7 +153,7 @@
 	<div
 		class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
-		{#each $products as product, index}
+		{#each $products as product (product.productId)}
 			<ProductCard {product} includeFavouriteButton={true} />
 		{/each}
 	</div>

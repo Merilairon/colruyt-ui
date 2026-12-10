@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { PaginationNav, Search, Spinner } from 'flowbite-svelte';
+	import { PaginationNav, Spinner } from 'flowbite-svelte';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import products from '../../stores/products';
 	import { onMount } from 'svelte';
 	import ProductCard from '$lib/components/ProductCard.svelte';
 	import { replaceState } from '$app/navigation';
-	import { _, locale, locales } from 'svelte-i18n';
+	import { _ } from 'svelte-i18n';
+	import { PUBLIC_API_BASE_URL } from '$env/static/public';
 
 	let { fromPercentage = $bindable(), toPercentage = $bindable(), category = $bindable() } = $props();
 
-	// svelte-ignore non_reactive_update
 	let pageSize = 60;
 	let helper = $state({ start: 1, end: pageSize, page: 1, total: 100 });
 	let doneFetching = $state(false);
@@ -21,7 +21,7 @@
 
 	function fetchProducts(page: number) {
 		doneFetching = false;
-		let url = `${'https://colruyt.merilairon.com/api'}/products/changes?&page=${page}&size=${pageSize}&fromPerc=${fromPercentage || -1000}&toPerc=${toPercentage || 0}`;
+		let url = `${PUBLIC_API_BASE_URL}/products/changes?&page=${page}&size=${pageSize}&fromPerc=${fromPercentage || -1000}&toPerc=${toPercentage || 0}`;
 		if (category) {
 			url += `&category=${category}`;
 		}
@@ -51,6 +51,7 @@
 		page.url.searchParams.set('page', helper.page.toString());
 		page.url.searchParams.set('pageSize', pageSize.toString());
 
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		replaceState(page.url, page.state);
 		fetchProducts(helper.page);
 	};
@@ -81,7 +82,7 @@
 	<div
 		class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
-		{#each $products as product, index}
+		{#each $products as product (product.productId)}
 			<ProductCard {product} includeFavouriteButton={true} />
 		{/each}
 	</div>

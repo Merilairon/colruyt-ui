@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/svelte';
 import StateDisplay from './StateDisplay.svelte';
 

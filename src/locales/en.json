@@ -15,6 +15,10 @@
 		},
 		"favourites": {
 			"nav": "Favourites"
+		},
+		"shoppingList": {
+			"nav": "Shopping List",
+			"empty": "Your shopping list is empty"
 		}
 	},
 	"pagination": {
@@ -27,5 +31,155 @@
 		"ascending": "Ascending",
 		"descending": "Descending"
 	},
-	"footer": "The Colruyt logo and all associated logos and designs are trademarks or registered trademarks of Colruyt Group. All other trademarks are the property of their respective owners."
+	"shoppingList": {
+		"add": "Add",
+		"addP2": "Add {quantity} (best price)",
+		"remove": "Remove",
+		"increase": "Increase quantity",
+		"decrease": "Decrease quantity",
+		"promotion": "Promotion",
+		"missingPromotion": "Missing promotion",
+		"addMissing": "Add {needed}",
+		"missingP2": "Missing bulk price",
+		"p2Applied": "Bulk price applied",
+		"added": "{name} added to shopping list",
+		"product": "Product",
+		"unitPrice": "Unit price",
+		"quantity": "Quantity",
+		"lineTotal": "Total",
+		"subtotal": "Subtotal",
+		"savings": "Savings",
+		"total": "Total"
+	},
+	"footer": "The Colruyt logo and all associated logos and designs are trademarks or registered trademarks of Colruyt Group. All other trademarks are the property of their respective owners.",
+	"connectivity": {
+		"online": "Online",
+		"offline": "Offline"
+	},
+	"auth": {
+		"login": "Log in",
+		"logout": "Log out",
+		"completingLogin": "Completing login..."
+	},
+	"locale": {
+		"en": "English",
+		"nl": "Nederlands",
+		"fr": "Français"
+	},
+	"account": {
+		"title": "Account",
+		"notLoggedIn": "You need to be logged in to view this page.",
+		"loading": "Loading your profile...",
+		"email": "Email",
+		"name": "Name",
+		"updateEmail": "Update email",
+		"emailUpdated": "Email updated",
+		"updateEmailError": "Could not update your email. Please try again.",
+		"loadProfileError": "Could not load your profile.",
+		"changePassword": "Change password",
+		"oldPassword": "Current password",
+		"newPassword": "New password",
+		"confirmPassword": "Confirm new password",
+		"oldPasswordRequired": "Please enter your current password.",
+		"passwordTooShort": "Password must be at least 8 characters.",
+		"passwordMismatch": "Passwords do not match.",
+		"passwordUpdated": "Password updated",
+		"updatePasswordError": "Could not update your password. Please try again.",
+		"dangerZone": "Danger zone",
+		"deleteWarning": "Deleting your account permanently removes your Auth0 account and all data we store for you (shopping list, favourites, filters). This cannot be undone.",
+		"deleteButton": "Delete account",
+		"deleteConfirmPrompt": "Type {word} to confirm you want to permanently delete your account.",
+		"cancel": "Cancel"
+	},
+	"cookieBanner": {
+		"title": "We use cookies",
+		"description": "We use browser storage for core app functionality (your shopping list, favourites, filters, and preferences), and optionally for analytics to help us improve the app.",
+		"learnMore": "Learn more",
+		"necessary": "Necessary",
+		"necessaryDescription": "Required for the app to function (shopping list, favourites, filters, sign-in). Cannot be disabled.",
+		"analytics": "Analytics",
+		"analyticsDescription": "Helps us understand how the app is used. Not currently active, but you can opt in or out.",
+		"customize": "Customize",
+		"savePreferences": "Save preferences",
+		"rejectOptional": "Reject non-essential",
+		"acceptAll": "Accept all"
+	},
+	"legal": {
+		"lastUpdated": "Last updated: 2026-08-02",
+		"privacyPolicy": {
+			"title": "Privacy Policy",
+			"dataCollectedTitle": "What we collect",
+			"dataCollectedBody": "We store your shopping list, favourites, and interesting-changes filters in your browser's local storage. If you create an account, we also store your email address and profile information via Auth0.",
+			"purposeTitle": "Why we collect it",
+			"purposeBody": "This data is used solely to provide the app's core functionality: remembering your shopping list, favourites, filters, and (if signed in) syncing that data across devices.",
+			"sharingTitle": "Sharing with third parties",
+			"sharingBody": "We do not sell or share your data with third parties, other than Auth0, our authentication provider, which processes your account credentials on our behalf.",
+			"rightsTitle": "Your rights",
+			"rightsBody": "You can clear your locally stored data at any time via your browser settings. If you have an account, you can update your email/password or permanently delete your account and all associated data from the Account page.",
+			"contactTitle": "Contact",
+			"contactBody": "For privacy-related questions, please contact the site operator via the GitHub repository linked in the footer."
+		},
+		"cookiePolicy": {
+			"title": "Cookie Policy",
+			"intro": "This app uses browser local storage rather than traditional cookies. The table below lists what is stored, why, and for how long.",
+			"columnName": "Name",
+			"columnPurpose": "Purpose",
+			"columnDuration": "Duration",
+			"columnCategory": "Category",
+			"category": {
+				"necessary": "Necessary",
+				"analytics": "Analytics"
+			},
+			"items": {
+				"shoppingList": {
+					"name": "shoppingList",
+					"purpose": "Remembers the products and quantities in your shopping list.",
+					"duration": "Until cleared"
+				},
+				"favourites": {
+					"name": "favourites",
+					"purpose": "Remembers your favourited products.",
+					"duration": "Until cleared"
+				},
+				"filters": {
+					"name": "filters",
+					"purpose": "Remembers your interesting-changes filters.",
+					"duration": "Until cleared"
+				},
+				"darkMode": {
+					"name": "mode-watcher-mode / dark mode preference",
+					"purpose": "Remembers your light/dark theme preference.",
+					"duration": "Until cleared"
+				},
+				"authSession": {
+					"name": "Auth0 session/token storage",
+					"purpose": "Keeps you signed in between visits.",
+					"duration": "Until you sign out or the session expires"
+				},
+				"cookieConsent": {
+					"name": "cookieConsent",
+					"purpose": "Remembers your cookie consent choice so we don't ask again.",
+					"duration": "Until cleared"
+				},
+				"analyticsPlaceholder": {
+					"name": "Analytics (not yet active)",
+					"purpose": "Reserved for future usage analytics, if ever introduced. No analytics are currently collected.",
+					"duration": "N/A"
+				}
+			}
+		},
+		"termsOfService": {
+			"title": "Terms of Service",
+			"serviceTitle": "Description of service",
+			"serviceBody": "This app provides browsing, filtering, and tracking of product prices and promotions, along with optional personal shopping lists and favourites.",
+			"warrantyTitle": "No warranty",
+			"warrantyBody": "The service is provided \"as is\", without warranty of any kind. Prices and promotions are sourced automatically and may contain inaccuracies.",
+			"acceptableUseTitle": "Acceptable use",
+			"acceptableUseBody": "You agree not to misuse the service, including attempting to disrupt it, scrape it at excessive rates, or use it for unlawful purposes.",
+			"liabilityTitle": "Limitation of liability",
+			"liabilityBody": "We are not liable for any damages arising from your use of, or inability to use, this service.",
+			"changesTitle": "Changes to these terms",
+			"changesBody": "We may update these terms from time to time. Continued use of the service after changes constitutes acceptance of the updated terms."
+		}
+	}
 }

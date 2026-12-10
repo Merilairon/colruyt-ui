@@ -2,8 +2,12 @@
 	import { Badge, Button, Card } from 'flowbite-svelte';
 	import { AppleFullOutline, HeartOutline, HeartSolid } from 'flowbite-svelte-icons';
 	import favourites from '../../stores/favourite';
-	import { _, locale, locales } from 'svelte-i18n';
+	import { _ } from 'svelte-i18n';
     import { slugify } from '../slugify';
+	import { resolve } from '$app/paths';
+	import { hasActivePromotion, type PriceChange } from '../pricing';
+	import { safeImageUrl } from '../image';
+	import ShoppingListControls from './ShoppingListControls.svelte';
 
 	let { includeFavouriteButton = false, product } = $props();
 
@@ -26,19 +30,19 @@
 	}
 
 	$effect(() => {
-		priceChangeP1 = product.priceChanges?.find((pc: any) => pc.priceChangeType === 'P1');
-		priceChangeP2 = product.priceChanges?.find((pc: any) => pc.priceChangeType === 'P2');
+		priceChangeP1 = product.priceChanges?.find((pc: PriceChange) => pc.priceChangeType === 'P1');
+		priceChangeP2 = product.priceChanges?.find((pc: PriceChange) => pc.priceChangeType === 'P2');
 	});
 </script>
 
 <Card
 	data-index={product.productId}
-	class="p-8 transition-transform duration-200 ease-in-out hover:scale-105"
+	class="flex h-full flex-col p-4 transition-transform duration-200 ease-in-out hover:scale-105 sm:p-8"
 >
 	<div class="card">
-		<a href="/products/{slugify(product.name)}-{product.productId}" aria-label={`View details for ${product.LongName}`}>
+		<a href={resolve(`/products/${slugify(product.name)}-${product.productId}`)} aria-label={`View details for ${product.LongName}`}>
 			<div class="card-image">
-				<img alt={product.name} class="rounded-xl" src={product.squareImage} loading="lazy"/>
+				<img alt={product.name} class="rounded-xl" src={safeImageUrl(product.squareImage)} loading="lazy"/>
 			</div>
 			<div class="px-5 pb-5">
 				<h5
@@ -68,8 +72,8 @@
 					</Badge>
 					<div class="text-right">
 						<span class="text font-bold text-orange-500 dark:text-orange-500"
-							>€{product.prices[0].quantityPrice}{$_('page.products.from')}{product.prices[0]
-								.quantityPriceQuantity}
+							>€{product.prices[0]?.quantityPrice}{$_('page.products.from')}{product.prices[0]
+								?.quantityPriceQuantity}
 						</span>
 					</div>
 				</div>
@@ -78,7 +82,7 @@
 		{#if includeFavouriteButton}
 			<div class="favouriteBtn">
 				<Button
-					class="h-8 w-8 cursor-pointer !p-2"
+					class="h-8 w-8 cursor-pointer p-2!"
 					onclick={() => handleFavourite(product.productId)}
 					pill
 					color="red"
@@ -103,6 +107,12 @@
 				<AppleFullOutline class="h-6 w-6 text-green-500" />
 			</div>
 		{/if}
+		{#if hasActivePromotion(product)}
+			<Badge color="orange" class="promo-badge mt-2">{$_('shoppingList.promotion')}</Badge>
+		{/if}
+	</div>
+	<div class="mt-auto flex justify-center pt-3">
+		<ShoppingListControls {product} />
 	</div>
 </Card>
 
@@ -158,4 +168,5 @@
 		top: 0;
 		right: 0;
 	}
+
 </style>

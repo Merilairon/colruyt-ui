@@ -1,8 +1,8 @@
-export const debounce = (callback: Function, wait = 300) => {
-    let timeout: ReturnType<typeof setTimeout>;
+export const debounce = <Args extends unknown[]>(callback: (...args: Args) => void, wait = 300) => {
+	let timeout: ReturnType<typeof setTimeout>;
 
-    return (...args: any[]) => {
-        clearTimeout(timeout);
-        timeout = setTimeout(() => callback(...args), wait);
-    };
+	return (...args: Args) => {
+		clearTimeout(timeout);
+		timeout = setTimeout(() => callback(...args), wait);
+	};
 };
