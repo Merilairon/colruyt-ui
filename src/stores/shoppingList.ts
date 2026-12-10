@@ -1,7 +1,7 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { writable } from 'svelte/store';
 import { createSyncedStore } from './syncedStore';
-import { getShoppingList, putShoppingList } from '$lib/api/me';
+import { getShoppingList, putShoppingList } from '#lib/api/me.ts';
 
 export interface ShoppingListItem {
 	productId: string;

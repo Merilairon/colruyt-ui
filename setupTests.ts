@@ -1,4 +1,3 @@
-
 import { expect } from 'vitest';
 import * as matchers from '@testing-library/jest-dom/matchers';
 
@@ -17,6 +16,6 @@ Object.defineProperty(window, 'matchMedia', {
 		removeListener: () => {},
 		addEventListener: () => {},
 		removeEventListener: () => {},
-		dispatchEvent: () => false,
-	}),
+		dispatchEvent: () => false
+	})
 });

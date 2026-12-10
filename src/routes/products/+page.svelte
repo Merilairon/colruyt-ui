@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { PaginationNav, Search, Spinner, Select } from 'flowbite-svelte';
-	import { debounce } from '$lib/debounce';
+	import { debounce } from '#lib/debounce.ts';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import products from '../../stores/products';
 	import { onMount } from 'svelte';
-	import ProductCard from '$lib/components/ProductCard.svelte';
-	import { replaceState } from '$app/navigation';
+	import ProductCard from '#lib/components/ProductCard.svelte';
+	import { goto } from '$app/navigation';
 	import { _ } from 'svelte-i18n';
-	import { PUBLIC_API_BASE_URL } from '$env/static/public';
+	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	let pageSize = $state(60);
 	// svelte-ignore state_referenced_locally
@@ -59,7 +59,7 @@
 		page.url.searchParams.set('pageSize', pageSize.toString());
 
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		replaceState(page.url, page.state);
+		goto(page.url, { shallow: true, replace: true, state: page.state });
 
 		fetchProducts(
 			helper.page,
@@ -108,14 +108,17 @@
 		page.url.searchParams.set('pageSize', pageSize.toString());
 
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		replaceState(page.url, page.state);
+		goto(page.url, { shallow: true, replace: true, state: page.state });
 		fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
 	};
 </script>
 
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
-	<Search class="mb-4 sm:col-span-3" value={savedSearchValue} oninput={searchProductsDebounced}
-	></Search>
+	<Search
+		class="mb-4 sm:col-span-3"
+		value={savedSearchValue}
+		oninput={searchProductsDebounced}
+	/>
 
 	<Select
 		class="mb-4"
@@ -125,7 +128,7 @@
 		]}
 		bind:value={selectedSortValue}
 		onchange={handleSortChange}
-	></Select>
+	/>
 </div>
 
 {#if $products.length === 0}
@@ -154,7 +157,7 @@
 		class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
 		{#each $products as product (product.productId)}
-			<ProductCard {product} includeFavouriteButton={true} />
+			<ProductCard product={product} includeFavouriteButton={true} />
 		{/each}
 	</div>
 	<div class="mb-4 flex flex-col items-center justify-center gap-2">

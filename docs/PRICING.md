@@ -14,16 +14,16 @@ Pure, framework-agnostic functions that compute the effective unit price of a pr
 type PriceSource = 'promotion' | 'p2' | 'basic';
 
 interface EffectivePrice {
-  unitPrice: number;
-  source: PriceSource;
-  promotion?: Promotion;
-  benefit?: PriceBenefit;
+	unitPrice: number;
+	source: PriceSource;
+	promotion?: Promotion;
+	benefit?: PriceBenefit;
 }
 
 interface CartLine {
-  productId: string;
-  product: PricedProduct;
-  quantity: number;
+	productId: string;
+	product: PricedProduct;
+	quantity: number;
 }
 ```
 

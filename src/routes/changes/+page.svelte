@@ -2,9 +2,9 @@
 	import { AccordionItem, Accordion, Button } from 'flowbite-svelte';
 	import { PlusOutline, AdjustmentsHorizontalOutline } from 'flowbite-svelte-icons';
 	import filters from '../../stores/filters';
-	import FilterPopup from '$lib/components/FilterPopup.svelte';
-	import ProductsOverview from '$lib/components/ProductsOverview.svelte';
-	import FilterManagerPopup from '$lib/components/FilterManagerPopup.svelte';
+	import FilterPopup from '#lib/components/FilterPopup.svelte';
+	import ProductsOverview from '#lib/components/ProductsOverview.svelte';
+	import FilterManagerPopup from '#lib/components/FilterManagerPopup.svelte';
 
 	let formModal = $state(false);
 	let managerModal = $state(false);

@@ -3,10 +3,10 @@
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import promotions from '../../stores/promotions';
 	import { onMount } from 'svelte';
-	import PromotionCard from '$lib/components/PromotionCard.svelte';
+	import PromotionCard from '#lib/components/PromotionCard.svelte';
 	import { _ } from 'svelte-i18n';
-	import StateDisplay from '$lib/components/StateDisplay.svelte';
-	import { PUBLIC_API_BASE_URL } from '$env/static/public';
+	import StateDisplay from '#lib/components/StateDisplay.svelte';
+	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	let pageSize = 60;
 	let helper = $state({ page: 1, total: 100 });
@@ -95,20 +95,20 @@
 		class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
 		{#each filteredPromotions as promotion (promotion.promotionId)}
-			<PromotionCard {promotion} />
+			<PromotionCard promotion={promotion} />
 		{/each}
 	</div>
 
 		<div class="mb-4 flex flex-col items-center justify-center gap-2">
-			<div class="text-sm text-gray-700 dark:text-gray-400">
-				{$_('pagination.showing')}
+		<div class="text-sm text-gray-700 dark:text-gray-400">
+			{$_('pagination.showing')}
 				<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.start}</span>
-				{$_('pagination.to')}
+			{$_('pagination.to')}
 				<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.end}</span>
-				{$_('pagination.of')}
+			{$_('pagination.of')}
 				<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.total}</span>
-				{$_('pagination.entries')}
-			</div>
+			{$_('pagination.entries')}
+		</div>
 
 		<PaginationNav
 			currentPage={helper.page}

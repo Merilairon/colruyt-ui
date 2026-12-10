@@ -1,10 +1,10 @@
 
 <script lang="ts">
 	import { Button,ButtonGroup } from 'flowbite-svelte';
-	import ProductsOverview from '$lib/components/ProductsOverview.svelte';
+	import ProductsOverview from '#lib/components/ProductsOverview.svelte';
 	import filters from '../stores/filters';
-    import FilterManagerPopup from '$lib/components/FilterManagerPopup.svelte';
-	import FilterPopup from '$lib/components/FilterPopup.svelte';
+    import FilterManagerPopup from '#lib/components/FilterManagerPopup.svelte';
+	import FilterPopup from '#lib/components/FilterPopup.svelte';
 	import { CogOutline, PlusOutline } from 'flowbite-svelte-icons';
 
 	let activeFilter = $state(0);

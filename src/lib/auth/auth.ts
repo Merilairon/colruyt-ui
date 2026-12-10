@@ -1,11 +1,11 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { get, writable } from 'svelte/store';
 import { createAuth0Client, type Auth0Client, type User } from '@auth0/auth0-spa-js';
 import {
 	PUBLIC_AUTH0_AUDIENCE,
 	PUBLIC_AUTH0_CLIENT_ID,
 	PUBLIC_AUTH0_DOMAIN
-} from '$env/static/public';
+} from '$app/env/public';
 
 export interface AuthState {
 	isLoading: boolean;

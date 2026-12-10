@@ -4,8 +4,8 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import authState, { logout } from '$lib/auth/auth';
-	import { deleteMe, getMe, updateMe, type MeProfile } from '$lib/api/me';
+	import authState, { logout } from '#lib/auth/auth.ts';
+	import { deleteMe, getMe, updateMe, type MeProfile } from '#lib/api/me.ts';
 	import shoppingList from '../../stores/shoppingList';
 	import favourites from '../../stores/favourite';
 	import filters, { defaultFilters } from '../../stores/filters';

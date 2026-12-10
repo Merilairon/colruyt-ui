@@ -10,13 +10,13 @@ The UI is built with **Tailwind CSS v4** and the **Flowbite** / **flowbite-svelt
 
 ### Styling Stack
 
-| Tool | Purpose |
-|------|---------|
-| `tailwindcss` (v4) | Utility-first CSS, imported via `@import 'tailwindcss'` in `src/app.css` |
-| `flowbite` / `flowbite-svelte` | Prebuilt UI components (Card, Modal, Button, Badge, Navbar, PaginationNav, Toast, Spinner, etc.) |
-| `flowbite-svelte-icons` | Icon set (outline/solid) used throughout |
-| `@tailwindcss/typography` | Prose styling plugin |
-| `@flowbite-svelte-plugins/chart` | Price history charts |
+| Tool                             | Purpose                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `tailwindcss` (v4)               | Utility-first CSS, imported via `@import 'tailwindcss'` in `src/app.css`                         |
+| `flowbite` / `flowbite-svelte`   | Prebuilt UI components (Card, Modal, Button, Badge, Navbar, PaginationNav, Toast, Spinner, etc.) |
+| `flowbite-svelte-icons`          | Icon set (outline/solid) used throughout                                                         |
+| `@tailwindcss/typography`        | Prose styling plugin                                                                             |
+| `@flowbite-svelte-plugins/chart` | Price history charts                                                                             |
 
 **Config:** `tailwind.config.ts` registers the `flowbite/plugin` and scans `flowbite-svelte` for class usage. `src/app.css` wires up the Tailwind v4 `@source` directives and dark mode variant:
 
@@ -36,20 +36,21 @@ The UI is built with **Tailwind CSS v4** and the **Flowbite** / **flowbite-svelt
 
 Custom `primary` scale (orange/coral, overrides flowbite-svelte default) defined in `tailwind.config.ts`:
 
-| Shade | Hex |
-|-------|-----|
-| 50 | `#FFF5F2` |
-| 100 | `#FFF1EE` |
-| 200 | `#FFE4DE` |
-| 300 | `#FFD5CC` |
-| 400 | `#FFBCAD` |
-| 500 | `#FE795D` |
-| 600 | `#EF562F` |
-| 700 | `#EB4F27` |
-| 800 | `#CC4522` |
-| 900 | `#A5371B` |
+| Shade | Hex       |
+| ----- | --------- |
+| 50    | `#FFF5F2` |
+| 100   | `#FFF1EE` |
+| 200   | `#FFE4DE` |
+| 300   | `#FFD5CC` |
+| 400   | `#FFBCAD` |
+| 500   | `#FE795D` |
+| 600   | `#EF562F` |
+| 700   | `#EB4F27` |
+| 800   | `#CC4522` |
+| 900   | `#A5371B` |
 
 **Semantic colors used ad-hoc (via Flowbite `color` props):**
+
 - `red` — discount badges, remove/destructive actions
 - `orange` — promotions, "TOP promo", secondary CTAs
 - `green` — add-to-list actions, "New" / bio badges
@@ -101,9 +102,13 @@ All three share the same visual shape for grid consistency:
 ### Grid Layout (`ProductsOverview`)
 
 Responsive card grid:
+
 ```html
-<div class="grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+<div
+	class="grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
+></div>
 ```
+
 Breakpoints scale from 2 columns (mobile) up to 6 columns (2xl desktop).
 
 ### Pagination
@@ -115,6 +120,7 @@ Breakpoints scale from 2 columns (mobile) up to 6 columns (2xl desktop).
 ### Loading / Empty States (`StateDisplay`)
 
 Shared component for consistent loading/empty UX:
+
 - **Loading:** centered `Spinner` + optional text, `animate-pulse`, `min-height: 200px` via `.loading-state` grid.
 - **Empty:** centered message, same min-height container, no spinner.
 - Used by `ProductsOverview`, `/promotions`, `/favourites` instead of duplicating markup per page.
@@ -136,6 +142,7 @@ Shared component for consistent loading/empty UX:
 ### Buttons
 
 Convention across the app:
+
 - `pill` for icon-only / stepper buttons.
 - `color="red"` — destructive or discount-related.
 - `color="orange"` — promotions.
@@ -168,6 +175,7 @@ All user-facing copy goes through `svelte-i18n` (`$_('key')`), with translations
 ## Extending the Design
 
 When adding new UI:
+
 1. Reuse existing Flowbite components before writing custom CSS.
 2. Match the established card/grid/badge/button conventions above for visual consistency.
 3. Always add a `dark:` variant alongside light-mode Tailwind classes.

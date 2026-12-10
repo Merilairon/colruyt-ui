@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const getAccessToken = vi.hoisted(() => vi.fn());
 
-vi.mock('$lib/auth/auth', () => ({
+vi.mock('#lib/auth/auth.ts', () => ({
 	getAccessToken
 }));
 

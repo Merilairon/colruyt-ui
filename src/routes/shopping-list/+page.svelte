@@ -11,7 +11,7 @@
 		TableHeadCell
 	} from 'flowbite-svelte';
 	import { MinusOutline, PlusOutline, TrashBinOutline } from 'flowbite-svelte-icons';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import shoppingList, { removeFromShoppingList, setShoppingListQuantity } from '../../stores/shoppingList';
 	import {
 		getEffectivePrice,
@@ -25,10 +25,10 @@
 		type Product,
 		type Promotion,
 		type PromotionGap
-	} from '$lib/pricing';
-	import StateDisplay from '$lib/components/StateDisplay.svelte';
-	import { safeImageUrl } from '$lib/image';
-	import { PUBLIC_API_BASE_URL } from '$env/static/public';
+	} from '#lib/pricing.ts';
+	import StateDisplay from '#lib/components/StateDisplay.svelte';
+	import { safeImageUrl } from '#lib/image.ts';
+	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	function promotionLabel(benefit: PriceBenefit | undefined) {
 		if (!benefit) return '';
@@ -143,27 +143,27 @@
 	let lineItems = $derived(
 		$shoppingList
 			.map((item) => {
-				const rawProduct = productsById[item.productId];
-				if (!rawProduct) return undefined;
-				const product = withEnrichedPromotions(rawProduct);
+		const rawProduct = productsById[item.productId];
+		if (!rawProduct) return undefined;
+		const product = withEnrichedPromotions(rawProduct);
 				const promotionQuantity = product.promotions
 					?.map((promotion) => promotionQuantities.get(promotion.promotionId))
 					.find((total): total is number => total !== undefined);
-				const effective = getEffectivePrice(product, item.quantity, { promotionQuantity });
-				const gap = getPromotionGap(product, (id) => promotionQuantities.get(id));
-				const p2Gap = getP2Gap(product, item.quantity);
-				const basicPrice = product.prices?.[0]?.basicPrice ?? 0;
-				return {
-					item,
-					product,
-					effective,
-					gap,
-					p2Gap,
-					basicPrice,
-					lineTotalBasic: basicPrice * item.quantity,
-					lineTotal: effective.unitPrice * item.quantity,
-					savings: Math.max((basicPrice - effective.unitPrice) * item.quantity, 0)
-				};
+		const effective = getEffectivePrice(product, item.quantity, { promotionQuantity });
+		const gap = getPromotionGap(product, (id) => promotionQuantities.get(id));
+		const p2Gap = getP2Gap(product, item.quantity);
+		const basicPrice = product.prices?.[0]?.basicPrice ?? 0;
+		return {
+			item,
+			product,
+			effective,
+			gap,
+			p2Gap,
+			basicPrice,
+			lineTotalBasic: basicPrice * item.quantity,
+			lineTotal: effective.unitPrice * item.quantity,
+			savings: Math.max((basicPrice - effective.unitPrice) * item.quantity, 0)
+		};
 			})
 			.filter((line): line is NonNullable<typeof line> => line !== undefined) as LineItem[]
 	);
@@ -177,7 +177,7 @@
 	$effect(() => {
 		if (!browser) return;
 		const mql = window.matchMedia('(max-width: 767px)');
-		const update = () => (isMobile = mql.matches);
+		const update = () => isMobile = mql.matches;
 		update();
 		mql.addEventListener('change', update);
 		return () => mql.removeEventListener('change', update);
@@ -339,7 +339,7 @@
 					<TableHeadCell>{$_('shoppingList.unitPrice')}</TableHeadCell>
 					<TableHeadCell>{$_('shoppingList.quantity')}</TableHeadCell>
 					<TableHeadCell>{$_('shoppingList.lineTotal')}</TableHeadCell>
-					<TableHeadCell></TableHeadCell>
+					<TableHeadCell />
 				</TableHead>
 				<TableBody>
 					{#each lineItems as line (line.item.productId)}

@@ -40,7 +40,10 @@
 	class="flex h-full flex-col p-4 transition-transform duration-200 ease-in-out hover:scale-105 sm:p-8"
 >
 	<div class="card">
-		<a href={resolve(`/products/${slugify(product.name)}-${product.productId}`)} aria-label={`View details for ${product.LongName}`}>
+		<a
+			href={resolve(`products/${slugify(product.name)}-${product.productId}`)}
+			aria-label={`View details for ${product.LongName}`}
+		>
 			<div class="card-image">
 				<img alt={product.name} class="rounded-xl" src={safeImageUrl(product.squareImage)} loading="lazy"/>
 			</div>
@@ -111,9 +114,8 @@
 			<Badge color="orange" class="promo-badge mt-2">{$_('shoppingList.promotion')}</Badge>
 		{/if}
 	</div>
-	<div class="mt-auto flex justify-center pt-3">
-		<ShoppingListControls {product} />
-	</div>
+
+	<div class="mt-auto flex justify-center pt-3"><ShoppingListControls product={product} /></div>
 </Card>
 
 <style>

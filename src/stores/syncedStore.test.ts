@@ -6,7 +6,7 @@ import { get, writable } from 'svelte/store';
 vi.mock('$app/environment', () => ({ browser: true }));
 
 import { createSyncedStore } from './syncedStore';
-import type { AuthState } from '$lib/auth/auth';
+import type { AuthState } from '#lib/auth/auth.ts';
 
 function authStoreWith(state: AuthState) {
 	return writable<AuthState>(state);

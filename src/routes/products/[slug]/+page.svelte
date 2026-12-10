@@ -1,21 +1,21 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { A, Badge, Button, Spinner } from 'flowbite-svelte';
 	import { Chart } from '@flowbite-svelte-plugins/chart';
 	import { ArrowLeftOutline } from 'flowbite-svelte-icons';
 	import { afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
-	import { hasActivePromotion, type Product, type ProductPrice } from '$lib/pricing';
-	import { safeImageUrl } from '$lib/image';
-	import ShoppingListControls from '$lib/components/ShoppingListControls.svelte';
-	import { PUBLIC_API_BASE_URL } from '$env/static/public';
+	import { hasActivePromotion, type Product, type ProductPrice } from '#lib/pricing.ts';
+	import { safeImageUrl } from '#lib/image.ts';
+	import ShoppingListControls from '#lib/components/ShoppingListControls.svelte';
+	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	let previousPage: string = '/products';
 
-	afterNavigate(({ from }) => {
-		previousPage =
-			from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
+	afterNavigate(({ from, shallow, type }) => {
+		if (shallow && type === 'goto') return;
+		previousPage = from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
 	});
 
 	let product = $state<Product | undefined>(undefined);
@@ -81,7 +81,7 @@
 
 	onMount(async () => {
 		try {
-            const productId = $page.params.slug?.split('-').pop();
+			const productId = page.params.slug?.split('-').pop();
 			if (!productId) {
 				console.error('Product ID not found in URL');
 				return;
@@ -163,12 +163,11 @@
 				{#if hasActivePromotion(product)}
 					<Badge color="orange" class="mb-4">{$_('shoppingList.promotion')}</Badge>
 				{/if}
-				<div class="mb-4">
-					<ShoppingListControls {product} />
-				</div>
-				<Chart {options} />
+				<div class="mb-4"><ShoppingListControls product={product} /></div>
+				<Chart options={options} />
 			</div>
 		</div>
+
 		<div class="flex flex-col md:flex-row">
 			<div class="md:w-1/2">
 				<A

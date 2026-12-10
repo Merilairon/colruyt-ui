@@ -1,12 +1,12 @@
 <script lang="ts">
 	import favourites from '../../stores/favourite';
 	import { onMount } from 'svelte';
-	import ProductCard from '$lib/components/ProductCard.svelte';
+	import ProductCard from '#lib/components/ProductCard.svelte';
 	import { PaginationNav } from 'flowbite-svelte';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import { _ } from 'svelte-i18n';
-	import StateDisplay from '$lib/components/StateDisplay.svelte';
-	import { PUBLIC_API_BASE_URL } from '$env/static/public';
+	import StateDisplay from '#lib/components/StateDisplay.svelte';
+	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	let pageSize = 60;
 	let helper = $state({ page: 1, total: 100 });
@@ -76,7 +76,7 @@
 		class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 		>
 			{#each filteredProducts as product (product)}
-				<ProductCard {product} includeFavouriteButton={true} />
+				<ProductCard product={product} includeFavouriteButton={true} />
 			{/each}
 		</div>
 

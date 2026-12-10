@@ -194,7 +194,7 @@ GET /api/products
 **Features:**
 
 - Cart-style table of items added via `ShoppingListControls`
-- Per-line effective pricing (promotion / P2 / basic) via `$lib/pricing`
+- Per-line effective pricing (promotion / P2 / basic) via `#lib/pricing.ts`
 - "Add N more" upsell prompts when a promotion or P2 tier is almost reached
 - Subtotal, total savings, and total summary
 

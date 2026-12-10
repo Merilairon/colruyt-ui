@@ -4,15 +4,15 @@
 	import { Badge, Button, Spinner } from 'flowbite-svelte';
 	import { ArrowLeftOutline } from 'flowbite-svelte-icons';
 	import { onMount } from 'svelte';
-	import { type Promotion } from '$lib/pricing';
-	import ProductCard from '$lib/components/ProductCard.svelte';
-	import { PUBLIC_API_BASE_URL } from '$env/static/public';
+	import { type Promotion } from '#lib/pricing.ts';
+	import ProductCard from '#lib/components/ProductCard.svelte';
+	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	let previousPage: string = '/promotions';
 
-	afterNavigate(({ from }) => {
-		previousPage =
-			from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
+	afterNavigate(({ from, shallow, type }) => {
+		if (shallow && type === 'goto') return;
+		previousPage = from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
 	});
 
 	let promotion: (Promotion & { message?: string }) | undefined = $state(undefined);
@@ -83,7 +83,7 @@
 			>
 				{#each promotion.products as product (product.productId)}
 					<div role="listitem">
-						<ProductCard {product} includeFavouriteButton={false} />
+						<ProductCard product={product} includeFavouriteButton={false} />
 					</div>
 				{/each}
 			</div>

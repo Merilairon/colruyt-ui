@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import type { Promotion } from '$lib/pricing';
+import type { Promotion } from '#lib/pricing.ts';
 
 const promotions = writable<Promotion[]>([]);
 
