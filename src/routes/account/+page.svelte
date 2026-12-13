@@ -141,12 +141,22 @@
 			{#if emailError}
 				<Label color="red" class="mb-2">{emailError}</Label>
 			{/if}
-			<form class="flex flex-col gap-4" onsubmit={(e) => { e.preventDefault(); updateEmail(); }}>
+			<form
+				class="flex flex-col gap-4"
+				onsubmit={(e) => {
+					e.preventDefault();
+					updateEmail();
+				}}
+			>
 				<Label class="space-y-2">
 					<span>{$_('account.email')}</span>
 					<Input type="email" bind:value={email} required />
 				</Label>
-				<Button type="submit" class="w-fit cursor-pointer" disabled={savingEmail || email === profile?.email}>
+				<Button
+					type="submit"
+					class="w-fit cursor-pointer"
+					disabled={savingEmail || email === profile?.email}
+				>
 					{$_('account.updateEmail')}
 				</Button>
 			</form>
@@ -163,10 +173,21 @@
 			{#if passwordError}
 				<Label color="red" class="mb-2">{passwordError}</Label>
 			{/if}
-			<form class="flex flex-col gap-4" onsubmit={(e) => { e.preventDefault(); updatePassword(); }}>
+			<form
+				class="flex flex-col gap-4"
+				onsubmit={(e) => {
+					e.preventDefault();
+					updatePassword();
+				}}
+			>
 				<Label class="space-y-2">
 					<span>{$_('account.oldPassword')}</span>
-					<Input type="password" bind:value={oldPassword} autocomplete="current-password" required />
+					<Input
+						type="password"
+						bind:value={oldPassword}
+						autocomplete="current-password"
+						required
+					/>
 				</Label>
 				<Label class="space-y-2">
 					<span>{$_('account.newPassword')}</span>
@@ -174,7 +195,12 @@
 				</Label>
 				<Label class="space-y-2">
 					<span>{$_('account.confirmPassword')}</span>
-					<Input type="password" bind:value={confirmPassword} autocomplete="new-password" required />
+					<Input
+						type="password"
+						bind:value={confirmPassword}
+						autocomplete="new-password"
+						required
+					/>
 				</Label>
 				<Button type="submit" class="w-fit cursor-pointer" disabled={savingPassword}>
 					{$_('account.changePassword')}

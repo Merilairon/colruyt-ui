@@ -2,7 +2,12 @@
 	import { Button, Toggle } from 'flowbite-svelte';
 	import { _ } from 'svelte-i18n';
 	import { resolve } from '$app/paths';
-	import cookieConsent, { acceptAll, rejectOptional, setAnalytics, save } from '../../stores/cookieConsent';
+	import cookieConsent, {
+		acceptAll,
+		rejectOptional,
+		setAnalytics,
+		save
+	} from '../../stores/cookieConsent';
 
 	let customizing = $state(false);
 </script>
@@ -24,7 +29,9 @@
 					<a
 						href={resolve('cookie-policy')}
 						class="underline hover:text-gray-900 dark:hover:text-white"
-					>{$_('cookieBanner.learnMore')}</a>
+					>
+						{$_('cookieBanner.learnMore')}
+					</a>
 				</p>
 			</div>
 
@@ -64,11 +71,9 @@
 						{$_('cookieBanner.savePreferences')}
 					</Button>
 				{:else}
-					<Button
-						color="light"
-						class="cursor-pointer"
-						onclick={() => customizing = true}
-					>{$_('cookieBanner.customize')}</Button>
+					<Button color="light" class="cursor-pointer" onclick={() => (customizing = true)}>
+						{$_('cookieBanner.customize')}
+					</Button>
 				{/if}
 				<Button color="light" class="cursor-pointer" onclick={rejectOptional}>
 					{$_('cookieBanner.rejectOptional')}

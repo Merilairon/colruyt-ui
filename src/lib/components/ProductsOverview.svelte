@@ -9,7 +9,11 @@
 	import { _ } from 'svelte-i18n';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
-	let { fromPercentage = $bindable(), toPercentage = $bindable(), category = $bindable() } = $props();
+	let {
+		fromPercentage = $bindable(),
+		toPercentage = $bindable(),
+		category = $bindable()
+	} = $props();
 
 	let pageSize = 60;
 	let helper = $state({ start: 1, end: pageSize, page: 1, total: 100 });
@@ -84,7 +88,7 @@
 		class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
 		{#each $products as product (product.productId)}
-			<ProductCard product={product} includeFavouriteButton={true} />
+			<ProductCard {product} includeFavouriteButton={true} />
 		{/each}
 	</div>
 	<div class="mb-4 flex flex-col items-center justify-center gap-2">

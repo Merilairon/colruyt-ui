@@ -9,7 +9,12 @@
 		error = '';
 		if (action === 'add') {
 			const filterName = data.get('filterName')?.toString() || '';
-			const newFilter: { filterName: string; fromPercentage?: number; toPercentage?: number; category?: string } = { filterName };
+			const newFilter: {
+				filterName: string;
+				fromPercentage?: number;
+				toPercentage?: number;
+				category?: string;
+			} = { filterName };
 
 			if (filterType === 'percentage') {
 				const from = Number.parseFloat(data.get('fromPercentage')?.toString() || '0');

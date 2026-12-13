@@ -116,11 +116,7 @@
 </script>
 
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
-	<Search
-		class="mb-4 sm:col-span-3"
-		value={savedSearchValue}
-		oninput={searchProductsDebounced}
-	/>
+	<Search class="mb-4 sm:col-span-3" value={savedSearchValue} oninput={searchProductsDebounced} />
 
 	<Select
 		class="mb-4"
@@ -159,7 +155,7 @@
 		class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
 		{#each $products as product (product.productId)}
-			<ProductCard product={product} includeFavouriteButton={true} />
+			<ProductCard {product} includeFavouriteButton={true} />
 		{/each}
 	</div>
 	<div class="mb-4 flex flex-col items-center justify-center gap-2">

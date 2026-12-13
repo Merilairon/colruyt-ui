@@ -17,14 +17,14 @@ Decisions already taken with the project owner:
 
 ## 1. Health snapshot (verified 2026-12-13)
 
-| Gate                 | Command                                   | Status                                             |
-| -------------------- | ----------------------------------------- | -------------------------------------------------- |
-| Production build     | `vite build` (+ adapter-cloudflare)       | Passing                                            |
-| ESLint               | `npx eslint .`                            | Clean                                              |
-| Prettier             | `npm run lint` (`prettier --check .`)     | **Broken** — crashes on all 25 `.svelte` files     |
-| Type check           | `npm run check` (svelte-check)            | **Broken** — 12 errors in 3 files                  |
-| Unit tests           | `npx vitest run`                          | **Broken** — 10 of 19 files fail (19 tests red)    |
-| CI                   | —                                         | **Missing** — no `.github/` directory              |
+| Gate             | Command                               | Status                                          |
+| ---------------- | ------------------------------------- | ----------------------------------------------- |
+| Production build | `vite build` (+ adapter-cloudflare)   | Passing                                         |
+| ESLint           | `npx eslint .`                        | Clean                                           |
+| Prettier         | `npm run lint` (`prettier --check .`) | **Broken** — crashes on all 25 `.svelte` files  |
+| Type check       | `npm run check` (svelte-check)        | **Broken** — 12 errors in 3 files               |
+| Unit tests       | `npx vitest run`                      | **Broken** — 10 of 19 files fail (19 tests red) |
+| CI               | —                                     | **Missing** — no `.github/` directory           |
 
 The project builds and deploys, but three of its four quality gates are red, which means regressions currently go undetected.
 
@@ -43,6 +43,7 @@ The project builds and deploys, but three of its four quality gates are red, whi
 Fix: add aliases in `vitest.config.ts` for `$app/env` (reuse/extend `src/__mocks__/app-environment.ts`) and `$app/env/public` (new mock or extend `src/__mocks__/env-static-public.ts`), then delete the stale `$env/static/public` alias. The `__mocks__` file names should be renamed to match the new module paths.
 
 **D2. svelte-check: 12 errors, the open MIGRATION_TASKS.md items.**
+
 - `src/routes/products/+page.svelte` (9 errors) and `src/lib/components/ProductsOverview.svelte` (2 errors): the code mutates `page.url.searchParams` (`set(...)`), which SvelteKit 3 exposes as a readonly `ReadonlyURLSearchParams`.
 - `src/lib/auth/auth.ts:192` (1 error): `getTokenSilently` may return `string | undefined`; the value is passed to `scheduleProactiveRefresh(token)` which expects `string`.
 
@@ -68,6 +69,7 @@ Tailwind 4 is CSS-first: a JS config is only loaded through an explicit `@config
 Fix: port the palette into `app.css` as `@theme` tokens, delete `tailwind.config.ts`, and update `docs/UI_DESIGN.md` to describe the real setup.
 
 **D7. Adapters and a Windows-only build script.**
+
 - `build` is `set CF_PAGES=1& vite build` — Windows cmd syntax. The env var appears to exist only to satisfy the Cloudflare Pages detection; adapter-auto detected the environment anyway during the verified build.
 - Both `@sveltejs/adapter-auto` and `@sveltejs/adapter-cloudflare` are installed; the Vite config uses `adapter-auto`.
 
@@ -141,13 +143,14 @@ Everything else depends on being able to trust check/test/lint.
 
   ```css
   @theme {
-      --color-primary-50: #fff5f2;
-      /* ... full 50–900 scale from tailwind.config.ts ... */
-      --color-primary-900: #a5371b;
+  	--color-primary-50: #fff5f2;
+  	/* ... full 50–900 scale from tailwind.config.ts ... */
+  	--color-primary-900: #a5371b;
   }
   ```
 
   Delete `tailwind.config.ts`. Spot-check a Flowbite component that defaults to `color="primary"` (Button/Navbar) in light and dark mode to confirm the brand color now actually renders. Update `docs/UI_DESIGN.md` (D20).
+
 - [ ] **1.3 Pin the Cloudflare adapter (D7).** Use `adapter-cloudflare` directly in `vite.config.ts`; remove `adapter-auto` and the `set CF_PAGES=1&` prefix from the build script; update the Cloudflare Pages build command to `pnpm build`.
 - [ ] **1.4 Standardize on pnpm (D8).** Add `"packageManager"` to `package.json`; rewrite README install/run sections for pnpm; keep `.npmrc`/`pnpm-workspace.yaml`.
 - [ ] **1.5 Config hygiene (D10, D12).** Remove the broken `#lib` self-entry; either delete the boilerplate `src/lib/index.ts` or turn it into a real barrel and import through it consistently (pick one style for `#lib/*` usage — extensionless). Make `vitest.config.ts` extend or share config with `vite.config.ts` so aliases cannot drift again.
@@ -186,7 +189,7 @@ Everything else depends on being able to trust check/test/lint.
 ## 4. Risks & assumptions
 
 - **Cloudflare Pages is the deployment target.** Assumed from `adapter-cloudflare` detection and README. If any other target exists, Phase 1.3 changes.
-- **The `tailwind.config.ts` palette hexes are the intended brand colors**, even though they never rendered. Phase 1.2 makes them live, which is a visible change (Flowbite `primary`-defaulted components will shift from Flowbite's blue to the Colruyt orange). This is considered the *fix*, but reviewers should expect a visual diff.
+- **The `tailwind.config.ts` palette hexes are the intended brand colors**, even though they never rendered. Phase 1.2 makes them live, which is a visible change (Flowbite `primary`-defaulted components will shift from Flowbite's blue to the Colruyt orange). This is considered the _fix_, but reviewers should expect a visual diff.
 - **`page.url` mutation fix (0.2)** must preserve the current URL-driven pagination behavior (`shallow`/`replace` navigation); the products page tests cover it.
 - **Store migration (3.3) is the riskiest item** and deliberately optional per store; the persisted-store shapes in `docs/LOCAL_STORAGE.md` must not change without a migration path for existing users.
 - No code has been changed yet — this document is the plan of record. Execute phases in order; each phase is independently shippable.

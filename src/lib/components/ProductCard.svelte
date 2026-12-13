@@ -3,7 +3,7 @@
 	import { AppleFullOutline, HeartOutline, HeartSolid } from 'flowbite-svelte-icons';
 	import favourites from '../../stores/favourite';
 	import { _ } from 'svelte-i18n';
-    import { slugify } from '../slugify';
+	import { slugify } from '../slugify';
 	import { resolve } from '$app/paths';
 	import { hasActivePromotion, type PriceChange } from '../pricing';
 	import { safeImageUrl } from '../image';
@@ -45,7 +45,12 @@
 			aria-label={`View details for ${product.LongName}`}
 		>
 			<div class="card-image">
-				<img alt={product.name} class="rounded-xl" src={safeImageUrl(product.squareImage)} loading="lazy"/>
+				<img
+					alt={product.name}
+					class="rounded-xl"
+					src={safeImageUrl(product.squareImage)}
+					loading="lazy"
+				/>
 			</div>
 			<div class="px-5 pb-5">
 				<h5
@@ -55,27 +60,27 @@
 				</h5>
 			</div>
 			<div class="flex items-center justify-between">
-				<Badge color="red" class="ms-3" rounded
-					>{priceChangeP1?.priceChange > 0 ? '+' : ''}{Math.floor(
+				<Badge color="red" class="ms-3" rounded>
+					{priceChangeP1?.priceChange > 0 ? '+' : ''}{Math.floor(
 						priceChangeP1?.priceChangePercentage * 10000 || 0
 					) / 100}%
 				</Badge>
 				<div class="text-right">
-					<span class="text-sm font-bold text-gray-900 dark:text-white"
-						>€{product.prices[0]?.basicPrice}</span
-					>
+					<span class="text-sm font-bold text-gray-900 dark:text-white">
+						€{product.prices[0]?.basicPrice}
+					</span>
 				</div>
 			</div>
 			{#if product.prices[0]?.quantityPrice}
 				<div class="flex items-center justify-between">
-					<Badge color="red" class="ms-3" rounded
-						>{priceChangeP2?.priceChange > 0 ? '+' : ''}{Math.floor(
+					<Badge color="red" class="ms-3" rounded>
+						{priceChangeP2?.priceChange > 0 ? '+' : ''}{Math.floor(
 							priceChangeP2?.priceChangePercentage * 10000 || 0
 						) / 100}%
 					</Badge>
 					<div class="text-right">
-						<span class="text font-bold text-orange-500 dark:text-orange-500"
-							>€{product.prices[0]?.quantityPrice}{$_('page.products.from')}{product.prices[0]
+						<span class="text font-bold text-orange-500 dark:text-orange-500">
+							€{product.prices[0]?.quantityPrice}{$_('page.products.from')}{product.prices[0]
 								?.quantityPriceQuantity}
 						</span>
 					</div>
@@ -90,7 +95,7 @@
 					pill
 					color="red"
 					style="margin-left: auto; order: 0;"
-                    aria-label="Add to favourites"
+					aria-label="Add to favourites"
 				>
 					{#if $favourites.includes(product.productId)}
 						<HeartSolid class="h-6 w-6" />
@@ -115,7 +120,7 @@
 		{/if}
 	</div>
 
-	<div class="mt-auto flex justify-center pt-3"><ShoppingListControls product={product} /></div>
+	<div class="mt-auto flex justify-center pt-3"><ShoppingListControls {product} /></div>
 </Card>
 
 <style>
@@ -170,5 +175,4 @@
 		top: 0;
 		right: 0;
 	}
-
 </style>

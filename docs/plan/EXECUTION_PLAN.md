@@ -13,26 +13,26 @@ This document converts the technical-debt analysis into an executable, priority-
 
 Only the agents actually used in this plan are listed. All are defined in `.vibe/agents/` as `subagent` types.
 
-| Agent | Role in this project |
-| --- | --- |
-| agents-orchestrator | Dispatches tasks in priority order, enforces phase gates, keeps the plan current |
-| engineering-minimal-change-engineer | Narrow, scope-disciplined fixes (config edits, renames) |
-| engineering-frontend-developer | Svelte 5 / SvelteKit implementation work (routes, components, state) |
-| engineering-identity-access-engineer | Auth0 token handling (auth.ts) |
-| engineering-devops-automator | Build pipeline, dependencies, adapters, CI/CD, Renovate |
-| engineering-software-architect | Structural decisions (import strategy, store migration approach) |
-| engineering-git-workflow-master | Branch/commit conventions; owns format-only commits |
-| engineering-code-reviewer | Reviews every task diff before merge (quality gatekeeper) |
-| engineering-technical-writer | README, docs/UI_DESIGN.md, doc deletions |
-| design-ux-architect | CSS token system design (@theme, @utility), utility conventions |
-| design-ui-designer | Visual verification of the brand palette and dark mode |
-| engineering-i18n-engineer | Locale normalization |
-| testing-test-automation-engineer | Playwright e2e smoke suite |
-| testing-reality-checker | Certifies lint/check/test/build green; default verdict is NEEDS WORK |
-| testing-evidence-collector | Screenshots and reproducible evidence for phase acceptance |
-| testing-accessibility-auditor | Contrast/dark-mode audit after the brand palette goes live |
-| security-appsec-engineer | Reviews the external-redirect allowlist decision |
-| project-manager-senior | Owns this plan; tracks progress, re-plans on blockers |
+| Agent                                | Role in this project                                                             |
+| ------------------------------------ | -------------------------------------------------------------------------------- |
+| agents-orchestrator                  | Dispatches tasks in priority order, enforces phase gates, keeps the plan current |
+| engineering-minimal-change-engineer  | Narrow, scope-disciplined fixes (config edits, renames)                          |
+| engineering-frontend-developer       | Svelte 5 / SvelteKit implementation work (routes, components, state)             |
+| engineering-identity-access-engineer | Auth0 token handling (auth.ts)                                                   |
+| engineering-devops-automator         | Build pipeline, dependencies, adapters, CI/CD, Renovate                          |
+| engineering-software-architect       | Structural decisions (import strategy, store migration approach)                 |
+| engineering-git-workflow-master      | Branch/commit conventions; owns format-only commits                              |
+| engineering-code-reviewer            | Reviews every task diff before merge (quality gatekeeper)                        |
+| engineering-technical-writer         | README, docs/UI_DESIGN.md, doc deletions                                         |
+| design-ux-architect                  | CSS token system design (@theme, @utility), utility conventions                  |
+| design-ui-designer                   | Visual verification of the brand palette and dark mode                           |
+| engineering-i18n-engineer            | Locale normalization                                                             |
+| testing-test-automation-engineer     | Playwright e2e smoke suite                                                       |
+| testing-reality-checker              | Certifies lint/check/test/build green; default verdict is NEEDS WORK             |
+| testing-evidence-collector           | Screenshots and reproducible evidence for phase acceptance                       |
+| testing-accessibility-auditor        | Contrast/dark-mode audit after the brand palette goes live                       |
+| security-appsec-engineer             | Reviews the external-redirect allowlist decision                                 |
+| project-manager-senior               | Owns this plan; tracks progress, re-plans on blockers                            |
 
 Unused roster agents (backend, database, security-pentest, game/narrative, data-viz, realtime, etc.) have no scope in this roadmap.
 
@@ -40,7 +40,7 @@ Unused roster agents (backend, database, security-pentest, game/narrative, data-
 
 ## 2. Ways of working
 
-- **Phase gates.** Phases run strictly in order (0 → 1 → 2 → 3 → 4). Within a phase, tasks marked *parallel* may run concurrently; tasks with dependencies wait.
+- **Phase gates.** Phases run strictly in order (0 → 1 → 2 → 3 → 4). Within a phase, tasks marked _parallel_ may run concurrently; tasks with dependencies wait.
 - **Definition of done (per task).** Diff reviewed by engineering-code-reviewer; all four gates (`pnpm lint`, `pnpm check`, `pnpm test:run`, `pnpm build`) green; task checkbox in this file ticked with date.
 - **Commits.** engineering-git-workflow-master defines the convention; the one-time `pnpm format` reformat (task 0.3) lands as an isolated, functionally empty commit.
 - **Certification.** No phase closes without testing-reality-checker signing off on fresh gate output, backed by testing-evidence-collector artifacts.
@@ -52,32 +52,32 @@ Unused roster agents (backend, database, security-pentest, game/narrative, data-
 
 P0 = gates are red, do first. P1 = pipeline/config and CSS foundation. P2 = structure, e2e, CI. Effort: S ≤ half day, M ≤ 2 days, L ≤ 5 days for an agent session.
 
-| # | Priority | Task | Debt | Primary agent | Support / review | Deps | Effort |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.1 | P0 | Fix vitest `$app/env` + `$app/env/public` aliases | D1 | engineering-minimal-change-engineer | review: engineering-code-reviewer | — | S |
-| 0.2a | P0 | Fix 11 `page.url.searchParams` type errors | D2 | engineering-frontend-developer | review: engineering-code-reviewer | — | M |
-| 0.2b | P0 | Guard undefined token in auth.ts:192 | D2 | engineering-identity-access-engineer | review: engineering-code-reviewer | — | S |
-| 0.3 | P0 | Upgrade prettier-plugin-svelte + one-time format | D3 | engineering-devops-automator | commit: engineering-git-workflow-master | — | S |
-| 0.4 | P0 | Certify all four gates green | D1–D3 | testing-reality-checker | evidence: testing-evidence-collector | 0.1, 0.2a, 0.2b, 0.3 | S |
-| 0.5 | P0 | Verify remaining migration items, delete stale docs | D2, D11 | engineering-frontend-developer | security: security-appsec-engineer; docs: engineering-technical-writer | 0.4 | S |
-| 1.1 | P1 | Single Tailwind pipeline; drop autoprefixer | D4, D5 | engineering-devops-automator | review: engineering-code-reviewer | 0.4 | S |
-| 1.2 | P1 | Port brand palette to `@theme`; delete tailwind.config.ts | D6 | design-ux-architect | visual: design-ui-designer; review: engineering-code-reviewer | 0.4, 1.1 | M |
-| 1.3 | P1 | Pin adapter-cloudflare; cross-platform build script | D7 | engineering-devops-automator | review: engineering-code-reviewer | 0.4 | S |
-| 1.4 | P1 | Standardize on pnpm (packageManager + README) | D8 | engineering-devops-automator | docs: engineering-technical-writer | 0.4 | S |
-| 1.5 | P1 | Config hygiene: `#lib` imports, vitest extends vite | D10, D12 | engineering-frontend-developer | architecture: engineering-software-architect | 0.4 | M |
-| 1.6 | P1 | Rename shopping-list test to colocated convention | D17 | engineering-minimal-change-engineer | — | 0.4 | S |
-| 2.1 | P1 | Semantic tokens (accent/danger/success) replace ad-hoc colors | D18 | design-ux-architect | implement: engineering-frontend-developer | 1.2 | M |
-| 2.2 | P1 | Convert scoped `<style>` blocks to utilities | D19 | engineering-frontend-developer | review: design-ui-designer | 1.2 | M |
-| 2.3 | P2 | Extract repeated dark-mode pairs to `@utility` | D18 | design-ux-architect | implement: engineering-frontend-developer | 2.1 | M |
-| 2.4 | P1 | Rewrite docs/UI_DESIGN.md for the token system | D20 | engineering-technical-writer | input: design-ux-architect | 2.1–2.3 | S |
-| 2.5 | P2 | Contrast & dark-mode accessibility audit after palette change | D6, D18 | testing-accessibility-auditor | evidence: testing-evidence-collector | 1.2 | S |
-| 3.1 | P2 | Split layout into components; `$effect` cleanup; SW update handling | D14, D15 | engineering-frontend-developer | review: engineering-code-reviewer | 0.4 | M |
-| 3.2 | P2 | Slim shopping-list / account / product-detail routes | D14 | engineering-frontend-developer | review: engineering-code-reviewer | 3.1 | L |
-| 3.3 | P2 | Store modernization to `.svelte.ts` runes (per store) | D13 | engineering-software-architect | implement: engineering-frontend-developer; certify: testing-reality-checker | 0.4, 3.1 | L |
-| 3.4 | P2 | Shared locale normalization (server + client) | D16 | engineering-i18n-engineer | review: engineering-code-reviewer | 0.4 | S |
-| 4.1 | P2 | Playwright smoke e2e suite | D9 | testing-test-automation-engineer | review: engineering-code-reviewer | 0.4, 1.4 | M |
-| 4.2 | P2 | GitHub Actions CI (lint, check, test, build, e2e) | — | engineering-devops-automator | review: engineering-code-reviewer | 0.4, 1.4, 4.1 | M |
-| 4.3 | P2 | Renovate/Dependabot dependency cadence | D3 root cause | engineering-devops-automator | — | 4.2 | S |
+| #    | Priority | Task                                                                | Debt          | Primary agent                        | Support / review                                                            | Deps                 | Effort |
+| ---- | -------- | ------------------------------------------------------------------- | ------------- | ------------------------------------ | --------------------------------------------------------------------------- | -------------------- | ------ |
+| 0.1  | P0       | Fix vitest `$app/env` + `$app/env/public` aliases                   | D1            | engineering-minimal-change-engineer  | review: engineering-code-reviewer                                           | —                    | S      |
+| 0.2a | P0       | Fix 11 `page.url.searchParams` type errors                          | D2            | engineering-frontend-developer       | review: engineering-code-reviewer                                           | —                    | M      |
+| 0.2b | P0       | Guard undefined token in auth.ts:192                                | D2            | engineering-identity-access-engineer | review: engineering-code-reviewer                                           | —                    | S      |
+| 0.3  | P0       | Upgrade prettier-plugin-svelte + one-time format                    | D3            | engineering-devops-automator         | commit: engineering-git-workflow-master                                     | —                    | S      |
+| 0.4  | P0       | Certify all four gates green                                        | D1–D3         | testing-reality-checker              | evidence: testing-evidence-collector                                        | 0.1, 0.2a, 0.2b, 0.3 | S      |
+| 0.5  | P0       | Verify remaining migration items, delete stale docs                 | D2, D11       | engineering-frontend-developer       | security: security-appsec-engineer; docs: engineering-technical-writer      | 0.4                  | S      |
+| 1.1  | P1       | Single Tailwind pipeline; drop autoprefixer                         | D4, D5        | engineering-devops-automator         | review: engineering-code-reviewer                                           | 0.4                  | S      |
+| 1.2  | P1       | Port brand palette to `@theme`; delete tailwind.config.ts           | D6            | design-ux-architect                  | visual: design-ui-designer; review: engineering-code-reviewer               | 0.4, 1.1             | M      |
+| 1.3  | P1       | Pin adapter-cloudflare; cross-platform build script                 | D7            | engineering-devops-automator         | review: engineering-code-reviewer                                           | 0.4                  | S      |
+| 1.4  | P1       | Standardize on pnpm (packageManager + README)                       | D8            | engineering-devops-automator         | docs: engineering-technical-writer                                          | 0.4                  | S      |
+| 1.5  | P1       | Config hygiene: `#lib` imports, vitest extends vite                 | D10, D12      | engineering-frontend-developer       | architecture: engineering-software-architect                                | 0.4                  | M      |
+| 1.6  | P1       | Rename shopping-list test to colocated convention                   | D17           | engineering-minimal-change-engineer  | —                                                                           | 0.4                  | S      |
+| 2.1  | P1       | Semantic tokens (accent/danger/success) replace ad-hoc colors       | D18           | design-ux-architect                  | implement: engineering-frontend-developer                                   | 1.2                  | M      |
+| 2.2  | P1       | Convert scoped `<style>` blocks to utilities                        | D19           | engineering-frontend-developer       | review: design-ui-designer                                                  | 1.2                  | M      |
+| 2.3  | P2       | Extract repeated dark-mode pairs to `@utility`                      | D18           | design-ux-architect                  | implement: engineering-frontend-developer                                   | 2.1                  | M      |
+| 2.4  | P1       | Rewrite docs/UI_DESIGN.md for the token system                      | D20           | engineering-technical-writer         | input: design-ux-architect                                                  | 2.1–2.3              | S      |
+| 2.5  | P2       | Contrast & dark-mode accessibility audit after palette change       | D6, D18       | testing-accessibility-auditor        | evidence: testing-evidence-collector                                        | 1.2                  | S      |
+| 3.1  | P2       | Split layout into components; `$effect` cleanup; SW update handling | D14, D15      | engineering-frontend-developer       | review: engineering-code-reviewer                                           | 0.4                  | M      |
+| 3.2  | P2       | Slim shopping-list / account / product-detail routes                | D14           | engineering-frontend-developer       | review: engineering-code-reviewer                                           | 3.1                  | L      |
+| 3.3  | P2       | Store modernization to `.svelte.ts` runes (per store)               | D13           | engineering-software-architect       | implement: engineering-frontend-developer; certify: testing-reality-checker | 0.4, 3.1             | L      |
+| 3.4  | P2       | Shared locale normalization (server + client)                       | D16           | engineering-i18n-engineer            | review: engineering-code-reviewer                                           | 0.4                  | S      |
+| 4.1  | P2       | Playwright smoke e2e suite                                          | D9            | testing-test-automation-engineer     | review: engineering-code-reviewer                                           | 0.4, 1.4             | M      |
+| 4.2  | P2       | GitHub Actions CI (lint, check, test, build, e2e)                   | —             | engineering-devops-automator         | review: engineering-code-reviewer                                           | 0.4, 1.4, 4.1        | M      |
+| 4.3  | P2       | Renovate/Dependabot dependency cadence                              | D3 root cause | engineering-devops-automator         | —                                                                           | 4.2                  | S      |
 
 ---
 
@@ -187,13 +187,13 @@ Parallel-safe groups once Phase 0 exits: {1.1, 1.3, 1.4, 1.5, 1.6}, {2.2, 2.3, 2
 
 ## 6. Sprint proposal
 
-| Sprint | Content | Exit condition |
-| --- | --- | --- |
-| 1 | Phase 0 (0.1–0.5) | All four gates green, certified |
-| 2 | Phase 1 (1.1–1.6) | One Tailwind pipeline, no dead config, pnpm-only |
-| 3 | Phase 2 (2.1–2.5) | Token-based design system, docs accurate |
-| 4 | Phase 3 (3.1–3.4) | Structure targets met, no behavior change |
-| 5 | Phase 4 (4.1–4.3) | CI enforcing all gates on every PR |
+| Sprint | Content           | Exit condition                                   |
+| ------ | ----------------- | ------------------------------------------------ |
+| 1      | Phase 0 (0.1–0.5) | All four gates green, certified                  |
+| 2      | Phase 1 (1.1–1.6) | One Tailwind pipeline, no dead config, pnpm-only |
+| 3      | Phase 2 (2.1–2.5) | Token-based design system, docs accurate         |
+| 4      | Phase 3 (3.1–3.4) | Structure targets met, no behavior change        |
+| 5      | Phase 4 (4.1–4.3) | CI enforcing all gates on every PR               |
 
 ---
 

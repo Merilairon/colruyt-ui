@@ -18,7 +18,6 @@
 	];
 	let doneFetching = $state(false);
 
-
 	let paginationStatus = $derived.by(() => {
 		const start = pageSize * (helper.page - 1) + 1;
 		const end = Math.min(start + pageSize - 1, helper.total);
@@ -72,10 +71,10 @@
 	<Button class="cursor-pointer" onclick={resetSort}>Reset</Button>
 </div>
 
-<StateDisplay 
-    loading={!doneFetching} 
-    empty={filteredPromotions.length === 0 && doneFetching} 
-    emptyText="No promotions found" 
+<StateDisplay
+	loading={!doneFetching}
+	empty={filteredPromotions.length === 0 && doneFetching}
+	emptyText="No promotions found"
 />
 
 {#if filteredPromotions.length > 0}
@@ -95,18 +94,18 @@
 		class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
 		{#each filteredPromotions as promotion (promotion.promotionId)}
-			<PromotionCard promotion={promotion} />
+			<PromotionCard {promotion} />
 		{/each}
 	</div>
 
-		<div class="mb-4 flex flex-col items-center justify-center gap-2">
+	<div class="mb-4 flex flex-col items-center justify-center gap-2">
 		<div class="text-sm text-gray-700 dark:text-gray-400">
 			{$_('pagination.showing')}
-				<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.start}</span>
+			<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.start}</span>
 			{$_('pagination.to')}
-				<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.end}</span>
+			<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.end}</span>
 			{$_('pagination.of')}
-				<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.total}</span>
+			<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.total}</span>
 			{$_('pagination.entries')}
 		</div>
 

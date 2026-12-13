@@ -1,6 +1,13 @@
 <script lang="ts">
 	import { _ } from 'svelte-i18n';
-	import { Table, TableBody, TableBodyCell, TableBodyRow, TableHead, TableHeadCell } from 'flowbite-svelte';
+	import {
+		Table,
+		TableBody,
+		TableBodyCell,
+		TableBodyRow,
+		TableHead,
+		TableHeadCell
+	} from 'flowbite-svelte';
 
 	const rows = [
 		{ key: 'shoppingList', category: 'necessary' },

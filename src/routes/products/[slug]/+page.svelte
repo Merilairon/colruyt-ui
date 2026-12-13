@@ -15,7 +15,8 @@
 
 	afterNavigate(({ from, shallow, type }) => {
 		if (shallow && type === 'goto') return;
-		previousPage = from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
+		previousPage =
+			from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
 	});
 
 	let product = $state<Product | undefined>(undefined);
@@ -86,9 +87,7 @@
 				console.error('Product ID not found in URL');
 				return;
 			}
-			const response = await fetch(
-				`${PUBLIC_API_BASE_URL}/products/${productId}`
-			);
+			const response = await fetch(`${PUBLIC_API_BASE_URL}/products/${productId}`);
 			product = await response.json();
 			options = {
 				...options,
@@ -99,8 +98,7 @@
 							product?.prices
 								?.filter((p): p is ProductPrice => !!p)
 								?.sort(
-									(a, b) =>
-										new Date(a.date ?? '').getTime() - new Date(b.date ?? '').getTime()
+									(a, b) => new Date(a.date ?? '').getTime() - new Date(b.date ?? '').getTime()
 								)
 								?.map((p) => ({ x: p.date ?? '', y: p.basicPrice })) ?? []
 					},
@@ -113,8 +111,7 @@
 										!!p && p.quantityPrice !== undefined
 								)
 								?.sort(
-									(a, b) =>
-										new Date(a.date ?? '').getTime() - new Date(b.date ?? '').getTime()
+									(a, b) => new Date(a.date ?? '').getTime() - new Date(b.date ?? '').getTime()
 								)
 								?.map((p) => ({ x: p.date ?? '', y: p.quantityPrice })) ?? []
 					}
@@ -141,30 +138,36 @@
 	<div class="container mx-auto px-4">
 		<div class="flex flex-col md:flex-row">
 			<div class="md:w-1/2">
-				<img src={safeImageUrl(product.squareImage)} alt={product.LongName} class="w-half rounded-xl" />
+				<img
+					src={safeImageUrl(product.squareImage)}
+					alt={product.LongName}
+					class="w-half rounded-xl"
+				/>
 			</div>
 			<div class="md:w-1/2 md:pl-8">
 				<h1 class="mb-4 text-3xl font-bold dark:text-white">{product.LongName}</h1>
 				<div class="mb-4 flex items-center">
-					<span class="text-2xl font-bold dark:text-white">€{product?.prices?.[0]?.basicPrice}</span>
+					<span class="text-2xl font-bold dark:text-white">
+						€{product?.prices?.[0]?.basicPrice}
+					</span>
 					<span class="ml-2 text-gray-500 dark:text-white">incl. VAT</span>
 				</div>
 
 				{#if product.prices?.[0]?.quantityPrice}
 					<div class="mb-4 flex items-center">
-						<span class="text-2xl font-bold text-orange-500 dark:text-orange-500"
-							>€{product?.prices?.[0]?.quantityPrice}</span
-						>
-						<span class="ml-2 text-orange-500 dark:text-orange-500"
-							>incl. VAT from {product?.prices?.[0]?.quantityPriceQuantity}</span
-						>
+						<span class="text-2xl font-bold text-orange-500 dark:text-orange-500">
+							€{product?.prices?.[0]?.quantityPrice}
+						</span>
+						<span class="ml-2 text-orange-500 dark:text-orange-500">
+							incl. VAT from {product?.prices?.[0]?.quantityPriceQuantity}
+						</span>
 					</div>
 				{/if}
 				{#if hasActivePromotion(product)}
 					<Badge color="orange" class="mb-4">{$_('shoppingList.promotion')}</Badge>
 				{/if}
-				<div class="mb-4"><ShoppingListControls product={product} /></div>
-				<Chart options={options} />
+				<div class="mb-4"><ShoppingListControls {product} /></div>
+				<Chart {options} />
 			</div>
 		</div>
 
@@ -174,8 +177,9 @@
 					target="_blank"
 					href="https://fic.colruytgroup.com/productinfo/en/algc/{product.technicalArticleNumber}"
 					class="font-medium text-orange-500 hover:underline"
-					>{$_('page.products.slug.productInfo')}</A
 				>
+					{$_('page.products.slug.productInfo')}
+				</A>
 			</div>
 		</div>
 	</div>

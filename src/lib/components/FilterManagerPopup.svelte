@@ -75,42 +75,50 @@
 			<h4 class="flex flex-col items-center justify-center">No filters added yet</h4>
 		{:else}
 			<div class="overflow-x-auto">
-			<Table>
-				<TableHead>
-					<TableHeadCell align="center">Order</TableHeadCell>
-					<TableHeadCell align="right">Filter Name</TableHeadCell>
-					<TableHeadCell align="right">From Percentage</TableHeadCell>
-					<TableHeadCell align="right">To Percentage</TableHeadCell>
-					<TableHeadCell align="right">Category</TableHeadCell>
-					<TableHeadCell align="center">Actions</TableHeadCell>
-				</TableHead>
-				<TableBody>
-					{#each $filters as filter, index (filter.filterName)}
-						<TableBodyRow>
-							<TableBodyCell align="center">
-								{#if index !== 0}
-									<Button class="cursor-pointer" onclick={() => orderUp(index)}><ArrowUpOutline /></Button>
-								{/if}
-								{#if index !== $filters.length - 1}
-									<Button class="cursor-pointer" onclick={() => orderDown(index)}><ArrowDownOutline /></Button>
-								{/if}
-							</TableBodyCell>
-							<TableBodyCell align="right">{filter.filterName}</TableBodyCell>
-							<TableBodyCell align="right">{filter.fromPercentage ? `${filter.fromPercentage}%` : 'N/A'}</TableBodyCell>
-							<TableBodyCell align="right">{filter.toPercentage ? `${filter.toPercentage}%` : 'N/A'}</TableBodyCell>
-							<TableBodyCell align="right">{filter.category || 'N/A'}</TableBodyCell>
-							<TableBodyCell align="center">
-								<Button class="cursor-pointer" onclick={() => openEditFilterModal(index)}>
-									<CogOutline />
-								</Button>
-								<Button class="cursor-pointer" onclick={() => RemoveFilter(index)}>
-									<TrashBinOutline />
-								</Button>
-							</TableBodyCell>
-						</TableBodyRow>
-					{/each}
-				</TableBody>
-			</Table>
+				<Table>
+					<TableHead>
+						<TableHeadCell align="center">Order</TableHeadCell>
+						<TableHeadCell align="right">Filter Name</TableHeadCell>
+						<TableHeadCell align="right">From Percentage</TableHeadCell>
+						<TableHeadCell align="right">To Percentage</TableHeadCell>
+						<TableHeadCell align="right">Category</TableHeadCell>
+						<TableHeadCell align="center">Actions</TableHeadCell>
+					</TableHead>
+					<TableBody>
+						{#each $filters as filter, index (filter.filterName)}
+							<TableBodyRow>
+								<TableBodyCell align="center">
+									{#if index !== 0}
+										<Button class="cursor-pointer" onclick={() => orderUp(index)}>
+											<ArrowUpOutline />
+										</Button>
+									{/if}
+									{#if index !== $filters.length - 1}
+										<Button class="cursor-pointer" onclick={() => orderDown(index)}>
+											<ArrowDownOutline />
+										</Button>
+									{/if}
+								</TableBodyCell>
+								<TableBodyCell align="right">{filter.filterName}</TableBodyCell>
+								<TableBodyCell align="right">
+									{filter.fromPercentage ? `${filter.fromPercentage}%` : 'N/A'}
+								</TableBodyCell>
+								<TableBodyCell align="right">
+									{filter.toPercentage ? `${filter.toPercentage}%` : 'N/A'}
+								</TableBodyCell>
+								<TableBodyCell align="right">{filter.category || 'N/A'}</TableBodyCell>
+								<TableBodyCell align="center">
+									<Button class="cursor-pointer" onclick={() => openEditFilterModal(index)}>
+										<CogOutline />
+									</Button>
+									<Button class="cursor-pointer" onclick={() => RemoveFilter(index)}>
+										<TrashBinOutline />
+									</Button>
+								</TableBodyCell>
+							</TableBodyRow>
+						{/each}
+					</TableBody>
+				</Table>
 			</div>
 		{/if}
 

@@ -12,16 +12,15 @@
 
 	afterNavigate(({ from, shallow, type }) => {
 		if (shallow && type === 'goto') return;
-		previousPage = from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
+		previousPage =
+			from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
 	});
 
 	let promotion: (Promotion & { message?: string }) | undefined = $state(undefined);
 
 	onMount(async () => {
 		try {
-			let response = await fetch(
-				`${PUBLIC_API_BASE_URL}/promotions/${page.params.slug}`
-			);
+			let response = await fetch(`${PUBLIC_API_BASE_URL}/promotions/${page.params.slug}`);
 			promotion = await response.json();
 		} catch (error) {
 			console.log(error);
@@ -42,20 +41,20 @@
 		<div class="promotion-info mb-4">
 			<h1 class="mb-4 text-3xl font-bold dark:text-white">Promotion Info:</h1>
 			<p class="text-2xl font-bold dark:text-white">
-				Promotion Code: <span class=" text-xl font-normal dark:text-white"
-					>{promotion?.promotionId}</span
-				>
+				Promotion Code: <span class=" text-xl font-normal dark:text-white">
+					{promotion?.promotionId}
+				</span>
 			</p>
 			<p class="text-2xl font-bold dark:text-white">
-				Promotion Type: <span class=" text-xl font-normal dark:text-white"
-					>{promotion?.promotionType}</span
-				>
+				Promotion Type: <span class=" text-xl font-normal dark:text-white">
+					{promotion?.promotionType}
+				</span>
 			</p>
 			<p class="text-2xl font-bold dark:text-white">
-				Promotion Active: <span class=" text-xl font-normal dark:text-white"
-					>{promotion?.activeStartDate.toLocaleString().replaceAll('-', '/')}
-					- {promotion?.activeEndDate.toLocaleString().replaceAll('-', '/')}</span
-				>
+				Promotion Active: <span class=" text-xl font-normal dark:text-white">
+					{promotion?.activeStartDate.toLocaleString().replaceAll('-', '/')}
+					- {promotion?.activeEndDate.toLocaleString().replaceAll('-', '/')}
+				</span>
 			</p>
 			{#each promotion?.benefits as benefit, index (benefit.id ?? index)}
 				<Badge color="red" class="mt-4 mr-4 min-h-20 min-w-48">
@@ -83,7 +82,7 @@
 			>
 				{#each promotion.products as product (product.productId)}
 					<div role="listitem">
-						<ProductCard product={product} includeFavouriteButton={false} />
+						<ProductCard {product} includeFavouriteButton={false} />
 					</div>
 				{/each}
 			</div>

@@ -1,19 +1,19 @@
 <script lang="ts">
-    import { Button } from "flowbite-svelte";
-    import { ShareNodesOutline } from "flowbite-svelte-icons";
+	import { Button } from 'flowbite-svelte';
+	import { ShareNodesOutline } from 'flowbite-svelte-icons';
 
-    let { url, title } = $props();
+	let { url, title } = $props();
 
-    function share() {
-        if (navigator.share) {
-            navigator.share({
-                title,
-                url
-            });
-        }
-    }
+	function share() {
+		if (navigator.share) {
+			navigator.share({
+				title,
+				url
+			});
+		}
+	}
 </script>
 
 <Button onclick={share}>
-    <ShareNodesOutline class="w-6 h-6" />
+	<ShareNodesOutline class="h-6 w-6" />
 </Button>

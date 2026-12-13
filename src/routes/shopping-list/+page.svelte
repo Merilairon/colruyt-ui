@@ -12,7 +12,10 @@
 	} from 'flowbite-svelte';
 	import { MinusOutline, PlusOutline, TrashBinOutline } from 'flowbite-svelte-icons';
 	import { browser } from '$app/env';
-	import shoppingList, { removeFromShoppingList, setShoppingListQuantity } from '../../stores/shoppingList';
+	import shoppingList, {
+		removeFromShoppingList,
+		setShoppingListQuantity
+	} from '../../stores/shoppingList';
 	import {
 		getEffectivePrice,
 		getP2Gap,
@@ -116,7 +119,9 @@
 		);
 		promotionsById = {
 			...promotionsById,
-			...Object.fromEntries(fetched.filter((entry): entry is [string, Promotion] => entry !== undefined))
+			...Object.fromEntries(
+				fetched.filter((entry): entry is [string, Promotion] => entry !== undefined)
+			)
 		};
 	}
 
@@ -124,7 +129,9 @@
 	function withEnrichedPromotions(product: Product): Product {
 		return {
 			...product,
-			promotions: product.promotions?.map((promotion) => promotionsById[promotion.promotionId] ?? promotion)
+			promotions: product.promotions?.map(
+				(promotion) => promotionsById[promotion.promotionId] ?? promotion
+			)
 		};
 	}
 
@@ -132,7 +139,8 @@
 		$shoppingList
 			.map((item) => ({
 				productId: item.productId,
-				product: productsById[item.productId] && withEnrichedPromotions(productsById[item.productId]),
+				product:
+					productsById[item.productId] && withEnrichedPromotions(productsById[item.productId]),
 				quantity: item.quantity
 			}))
 			.filter((line) => Boolean(line.product)) as CartLine[]
@@ -143,27 +151,27 @@
 	let lineItems = $derived(
 		$shoppingList
 			.map((item) => {
-		const rawProduct = productsById[item.productId];
-		if (!rawProduct) return undefined;
-		const product = withEnrichedPromotions(rawProduct);
+				const rawProduct = productsById[item.productId];
+				if (!rawProduct) return undefined;
+				const product = withEnrichedPromotions(rawProduct);
 				const promotionQuantity = product.promotions
 					?.map((promotion) => promotionQuantities.get(promotion.promotionId))
 					.find((total): total is number => total !== undefined);
-		const effective = getEffectivePrice(product, item.quantity, { promotionQuantity });
-		const gap = getPromotionGap(product, (id) => promotionQuantities.get(id));
-		const p2Gap = getP2Gap(product, item.quantity);
-		const basicPrice = product.prices?.[0]?.basicPrice ?? 0;
-		return {
-			item,
-			product,
-			effective,
-			gap,
-			p2Gap,
-			basicPrice,
-			lineTotalBasic: basicPrice * item.quantity,
-			lineTotal: effective.unitPrice * item.quantity,
-			savings: Math.max((basicPrice - effective.unitPrice) * item.quantity, 0)
-		};
+				const effective = getEffectivePrice(product, item.quantity, { promotionQuantity });
+				const gap = getPromotionGap(product, (id) => promotionQuantities.get(id));
+				const p2Gap = getP2Gap(product, item.quantity);
+				const basicPrice = product.prices?.[0]?.basicPrice ?? 0;
+				return {
+					item,
+					product,
+					effective,
+					gap,
+					p2Gap,
+					basicPrice,
+					lineTotalBasic: basicPrice * item.quantity,
+					lineTotal: effective.unitPrice * item.quantity,
+					savings: Math.max((basicPrice - effective.unitPrice) * item.quantity, 0)
+				};
 			})
 			.filter((line): line is NonNullable<typeof line> => line !== undefined) as LineItem[]
 	);
@@ -177,7 +185,7 @@
 	$effect(() => {
 		if (!browser) return;
 		const mql = window.matchMedia('(max-width: 767px)');
-		const update = () => isMobile = mql.matches;
+		const update = () => (isMobile = mql.matches);
 		update();
 		mql.addEventListener('change', update);
 		return () => mql.removeEventListener('change', update);
@@ -201,16 +209,20 @@
 			class="h-12 w-12 shrink-0 rounded"
 		/>
 		<div class="min-w-0">
-			<span class="block font-semibold text-gray-900 dark:text-white md:inline">{line.product.LongName}</span>
+			<span class="block font-semibold text-gray-900 md:inline dark:text-white">
+				{line.product.LongName}
+			</span>
 			{#if line.effective.source === 'promotion'}
-				<Badge color="orange" class="mt-1 inline-flex md:ml-2 md:mt-0">
+				<Badge color="orange" class="mt-1 inline-flex md:mt-0 md:ml-2">
 					{promotionLabel(line.effective.benefit)}
 					{line.effective.promotion?.texts?.[0]?.text ??
 						line.effective.promotion?.promotionTexts?.[0]?.text ??
 						$_('shoppingList.promotion')}
 				</Badge>
 			{:else if line.effective.source === 'p2'}
-				<Badge color="red" class="mt-1 inline-flex md:ml-2 md:mt-0">{$_('shoppingList.p2Applied')}</Badge>
+				<Badge color="red" class="mt-1 inline-flex md:mt-0 md:ml-2">
+					{$_('shoppingList.p2Applied')}
+				</Badge>
 			{/if}
 			{#if line.gap}
 				{@const gap = line.gap}
@@ -222,7 +234,8 @@
 						color="yellow"
 						class="cursor-pointer"
 						aria-label={$_('shoppingList.addMissing', { values: { needed: gap.needed } })}
-						onclick={() => setShoppingListQuantity(line.item.productId, line.item.quantity + gap.needed)}
+						onclick={() =>
+							setShoppingListQuantity(line.item.productId, line.item.quantity + gap.needed)}
 					>
 						+{gap.needed}
 					</Button>
@@ -237,7 +250,8 @@
 						color="yellow"
 						class="cursor-pointer"
 						aria-label={$_('shoppingList.addMissing', { values: { needed: p2Gap.needed } })}
-						onclick={() => setShoppingListQuantity(line.item.productId, line.item.quantity + p2Gap.needed)}
+						onclick={() =>
+							setShoppingListQuantity(line.item.productId, line.item.quantity + p2Gap.needed)}
 					>
 						+{p2Gap.needed}
 					</Button>
@@ -249,8 +263,12 @@
 
 {#snippet unitPriceCell(line: LineItem)}
 	{#if line.effective.source !== 'basic'}
-		<span class="mr-2 text-gray-400 line-through dark:text-gray-500">€{line.basicPrice.toFixed(2)}</span>
-		<span class="font-semibold text-orange-500 dark:text-orange-500">€{line.effective.unitPrice.toFixed(2)}</span>
+		<span class="mr-2 text-gray-400 line-through dark:text-gray-500">
+			€{line.basicPrice.toFixed(2)}
+		</span>
+		<span class="font-semibold text-orange-500 dark:text-orange-500">
+			€{line.effective.unitPrice.toFixed(2)}
+		</span>
 	{:else}
 		<span>€{line.effective.unitPrice.toFixed(2)}</span>
 	{/if}
@@ -262,7 +280,7 @@
 			size="xs"
 			pill
 			color="light"
-			class="p-2! cursor-pointer"
+			class="cursor-pointer p-2!"
 			aria-label={$_('shoppingList.decrease')}
 			onclick={() => setShoppingListQuantity(line.item.productId, line.item.quantity - 1)}
 		>
@@ -273,7 +291,7 @@
 			size="xs"
 			pill
 			color="light"
-			class="p-2! cursor-pointer"
+			class="cursor-pointer p-2!"
 			aria-label={$_('shoppingList.increase')}
 			onclick={() => setShoppingListQuantity(line.item.productId, line.item.quantity + 1)}
 		>
@@ -284,8 +302,12 @@
 
 {#snippet lineTotalCell(line: LineItem)}
 	{#if line.effective.source !== 'basic'}
-		<span class="mr-2 text-gray-400 line-through dark:text-gray-500">€{line.lineTotalBasic.toFixed(2)}</span>
-		<span class="font-semibold text-orange-500 dark:text-orange-500">€{line.lineTotal.toFixed(2)}</span>
+		<span class="mr-2 text-gray-400 line-through dark:text-gray-500">
+			€{line.lineTotalBasic.toFixed(2)}
+		</span>
+		<span class="font-semibold text-orange-500 dark:text-orange-500">
+			€{line.lineTotal.toFixed(2)}
+		</span>
 	{:else}
 		<span>€{line.lineTotal.toFixed(2)}</span>
 	{/if}
@@ -296,7 +318,7 @@
 		size="xs"
 		pill
 		color="red"
-		class="p-2! cursor-pointer"
+		class="cursor-pointer p-2!"
 		aria-label={$_('shoppingList.remove')}
 		onclick={() => removeFromShoppingList(line.item.productId)}
 	>
@@ -317,14 +339,18 @@
 					</div>
 					<div class="mt-4 grid grid-cols-[1fr_auto_1fr] items-end gap-2">
 						<div>
-							<div class="text-xs uppercase text-gray-700 dark:text-gray-400">{$_('shoppingList.unitPrice')}</div>
+							<div class="text-xs text-gray-700 uppercase dark:text-gray-400">
+								{$_('shoppingList.unitPrice')}
+							</div>
 							{@render unitPriceCell(line)}
 						</div>
 						<div class="flex justify-center">
 							{@render quantityCell(line)}
 						</div>
 						<div class="text-right">
-							<div class="text-xs uppercase text-gray-700 dark:text-gray-400">{$_('shoppingList.lineTotal')}</div>
+							<div class="text-xs text-gray-700 uppercase dark:text-gray-400">
+								{$_('shoppingList.lineTotal')}
+							</div>
 							{@render lineTotalCell(line)}
 						</div>
 					</div>

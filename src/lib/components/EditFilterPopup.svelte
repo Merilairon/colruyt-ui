@@ -9,7 +9,12 @@
 		error = '';
 		if (action === 'edit') {
 			const filterName = data.get('filterName')?.toString() || '';
-			const newFilter: { filterName: string; fromPercentage?: number; toPercentage?: number; category?: string } = { filterName };
+			const newFilter: {
+				filterName: string;
+				fromPercentage?: number;
+				toPercentage?: number;
+				category?: string;
+			} = { filterName };
 
 			if (filterType === 'percentage') {
 				const from = Number.parseFloat(data.get('fromPercentage')?.toString() || '0');
@@ -27,7 +32,7 @@
 			}
 
 			filters.update((f) => {
-                f[filterIndex] = newFilter;
+				f[filterIndex] = newFilter;
 				return f;
 			});
 		}
@@ -35,11 +40,11 @@
 		return false;
 	}
 
-    $effect(() => {
-        if(filter.category) {
-            filterType = 'category'
-        }
-    })
+	$effect(() => {
+		if (filter.category) {
+			filterType = 'category';
+		}
+	});
 </script>
 
 <Modal form bind:open={formModal} size="xs" {onaction}>
@@ -50,7 +55,13 @@
 		{/if}
 		<Label class="space-y-2">
 			<span>Filter Name</span>
-			<Input type="text" name="filterName" placeholder="e.g., High Discounts" required value={filter.filterName}/>
+			<Input
+				type="text"
+				name="filterName"
+				placeholder="e.g., High Discounts"
+				required
+				value={filter.filterName}
+			/>
 		</Label>
 		<Label class="space-y-2">
 			<span>Filter Type</span>
@@ -66,17 +77,35 @@
 		{#if filterType === 'percentage'}
 			<Label class="space-y-2">
 				<span>From Percentage</span>
-				<Input type="number" name="fromPercentage" placeholder="-100" required value={filter.fromPercentage}/>
-		</Label>
+				<Input
+					type="number"
+					name="fromPercentage"
+					placeholder="-100"
+					required
+					value={filter.fromPercentage}
+				/>
+			</Label>
 			<Label class="space-y-2">
 				<span>To Percentage</span>
-				<Input type="number" name="toPercentage" placeholder="0" required value={filter.toPercentage}/>
-		</Label>
+				<Input
+					type="number"
+					name="toPercentage"
+					placeholder="0"
+					required
+					value={filter.toPercentage}
+				/>
+			</Label>
 		{:else}
 			<Label class="space-y-2">
 				<span>Category</span>
-				<Input type="text" name="category" placeholder="e.g., Fruits" required value={filter.category}/>
-		</Label>
+				<Input
+					type="text"
+					name="category"
+					placeholder="e.g., Fruits"
+					required
+					value={filter.category}
+				/>
+			</Label>
 		{/if}
 
 		<Button type="submit" value="edit">Save Changes</Button>

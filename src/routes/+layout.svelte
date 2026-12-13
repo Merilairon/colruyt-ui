@@ -1,4 +1,3 @@
-
 <script lang="ts">
 	import '../app.css';
 	import { _, locale, locales } from 'svelte-i18n';
@@ -59,22 +58,21 @@
 			});
 
 			if (!dev && 'serviceWorker' in navigator) {
-                navigator.serviceWorker.register('/service-worker.js')
-                    .then((reg) => {
+				navigator.serviceWorker.register('/service-worker.js').then((reg) => {
 					console.log('Service worker registered.', reg);
 				});
 			}
 
 			import('#lib/components/CookieNotice.svelte')
 				.then((module) => {
-				CookieNotice = module.default;
+					CookieNotice = module.default;
 				})
 				.catch((error) => {
 					console.error(
 						'Could not load the cookie notice (likely blocked by a browser extension such as an ad blocker); continuing without it.',
 						error
 					);
-			});
+				});
 		}
 	});
 
@@ -95,17 +93,17 @@
 		>
 			<NavBrand href="/">
 				<img alt="Colruit Logo" class="me-3 h-6 sm:h-9" src="/images/colruit-logo.svg" />
-				<span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white"
-					>Colruit</span
-				>
+				<span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">
+					Colruit
+				</span>
 			</NavBrand>
 
 			<NavHamburger
-				onclick={() => mobileMenuOpen = !mobileMenuOpen}
+				onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
 				aria-expanded={mobileMenuOpen}
 			/>
 
-			<NavUl activeUrl={activeUrl} transition={fade}>
+			<NavUl {activeUrl} transition={fade}>
 				<NavLi href="/products">{$_('page.products.nav')}</NavLi>
 				<NavLi href="/changes">{$_('page.changes.nav')}</NavLi>
 				<NavLi href="/promotions">{$_('page.promotions.nav')}</NavLi>
@@ -118,35 +116,30 @@
 					transition:fade={{ duration: 150 }}
 				>
 					<ul class="flex flex-col gap-1">
-						<NavLi
-							href="/products"
-							onclick={() => mobileMenuOpen = false}
-						>{$_('page.products.nav')}</NavLi>
+						<NavLi href="/products" onclick={() => (mobileMenuOpen = false)}>
+							{$_('page.products.nav')}
+						</NavLi>
 
-						<NavLi
-							href="/changes"
-							onclick={() => mobileMenuOpen = false}
-						>{$_('page.changes.nav')}</NavLi>
+						<NavLi href="/changes" onclick={() => (mobileMenuOpen = false)}>
+							{$_('page.changes.nav')}
+						</NavLi>
 
-						<NavLi
-							href="/promotions"
-							onclick={() => mobileMenuOpen = false}
-						>{$_('page.promotions.nav')}</NavLi>
+						<NavLi href="/promotions" onclick={() => (mobileMenuOpen = false)}>
+							{$_('page.promotions.nav')}
+						</NavLi>
 
-						<NavLi
-							href="/favourites"
-							onclick={() => mobileMenuOpen = false}
-						>{$_('page.favourites.nav')}</NavLi>
+						<NavLi href="/favourites" onclick={() => (mobileMenuOpen = false)}>
+							{$_('page.favourites.nav')}
+						</NavLi>
 
-						<NavLi
-							href="/shopping-list"
-							onclick={() => mobileMenuOpen = false}
-						>{$_('page.shoppingList.nav')}</NavLi>
+						<NavLi href="/shopping-list" onclick={() => (mobileMenuOpen = false)}>
+							{$_('page.shoppingList.nav')}
+						</NavLi>
 					</ul>
 					{@render navControls(true)}
 				</div>
 			{/if}
-			<div class="hidden md:flex items-center justify-center gap-4">
+			<div class="hidden items-center justify-center gap-4 md:flex">
 				{@render navControls(false)}
 			</div>
 		</Navbar>
@@ -158,30 +151,21 @@
 		<div
 			class="flex flex-col items-center gap-2 bg-gray-100 px-4 py-6 text-center text-gray-700 md:flex-row md:justify-between md:gap-4 md:text-left dark:bg-gray-700 dark:text-white"
 		>
-			<FooterCopyright
-				class="text-sm text-gray-900 dark:text-gray-200"
-				href="/"
-				by="Merilairon™"
-			/>
+			<FooterCopyright class="text-sm text-gray-900 dark:text-gray-200" href="/" by="Merilairon™" />
 			<span class="text-sm">{$_('footer')}</span>
 
-			<div
-				class="flex flex-col items-center gap-2 text-sm md:flex-row md:gap-4"
-			>
-				<a
-					href={resolve('privacy-policy')}
-					class="hover:underline"
-				>{$_('legal.privacyPolicy.title')}</a>
+			<div class="flex flex-col items-center gap-2 text-sm md:flex-row md:gap-4">
+				<a href={resolve('privacy-policy')} class="hover:underline">
+					{$_('legal.privacyPolicy.title')}
+				</a>
 
-				<a
-					href={resolve('cookie-policy')}
-					class="hover:underline"
-				>{$_('legal.cookiePolicy.title')}</a>
+				<a href={resolve('cookie-policy')} class="hover:underline">
+					{$_('legal.cookiePolicy.title')}
+				</a>
 
-				<a
-					href={resolve('terms-of-service')}
-					class="hover:underline"
-				>{$_('legal.termsOfService.title')}</a>
+				<a href={resolve('terms-of-service')} class="hover:underline">
+					{$_('legal.termsOfService.title')}
+				</a>
 			</div>
 			<div class="flex space-x-6 rtl:space-x-reverse">
 				<FooterIcon href="https://github.com/Merilairon/colruyt-ui">
@@ -239,7 +223,7 @@
 					<DarkMode class="cursor-pointer" />
 					<Select
 						bind:value={$locale}
-						onchange={() => mobileMenuOpen = false}
+						onchange={() => (mobileMenuOpen = false)}
 						placeholder={undefined}
 						class="w-full"
 					>
@@ -253,15 +237,15 @@
 						{#if $authState.isAuthenticated}
 							<a
 								href={resolve('account')}
-								onclick={() => mobileMenuOpen = false}
-								class="flex items-center gap-1 whitespace-nowrap text-sm text-gray-900 hover:underline dark:text-white"
+								onclick={() => (mobileMenuOpen = false)}
+								class="flex items-center gap-1 text-sm whitespace-nowrap text-gray-900 hover:underline dark:text-white"
 							>
 								<UserCircleSolid class="h-5 w-5" />
 								{$authState.user?.email ?? $authState.user?.name}
 							</a>
 							<Button
 								color="light"
-								class="cursor-pointer w-full"
+								class="w-full cursor-pointer"
 								onclick={() => {
 									mobileMenuOpen = false;
 									void logout();
@@ -272,7 +256,7 @@
 						{:else}
 							<Button
 								color="light"
-								class="cursor-pointer w-full"
+								class="w-full cursor-pointer"
 								onclick={() => {
 									mobileMenuOpen = false;
 									void login();
@@ -300,16 +284,16 @@
 				{#if $authState.isAuthenticated}
 					<a
 						href={resolve('account')}
-						class="flex shrink-0 items-center gap-1 whitespace-nowrap text-sm text-gray-900 hover:underline dark:text-white"
+						class="flex shrink-0 items-center gap-1 text-sm whitespace-nowrap text-gray-900 hover:underline dark:text-white"
 					>
 						<UserCircleSolid class="h-5 w-5" />
 						{$authState.user?.email ?? $authState.user?.name}
 					</a>
-					<Button color="light" class="cursor-pointer shrink-0" onclick={() => logout()}>
+					<Button color="light" class="shrink-0 cursor-pointer" onclick={() => logout()}>
 						{$_('auth.logout')}
 					</Button>
 				{:else}
-					<Button color="light" class="cursor-pointer shrink-0" onclick={() => login()}>
+					<Button color="light" class="shrink-0 cursor-pointer" onclick={() => login()}>
 						{$_('auth.login')}
 					</Button>
 				{/if}

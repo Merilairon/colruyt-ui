@@ -30,20 +30,20 @@
 				size="xs"
 				pill
 				color="light"
-				class="p-2! cursor-pointer"
+				class="cursor-pointer p-2!"
 				aria-label={$_('shoppingList.decrease')}
 				onclick={() => setShoppingListQuantity(product.productId, quantityInList - 1)}
 			>
 				<MinusOutline class="h-3 w-3" />
 			</Button>
-			<span class="min-w-6 text-center font-semibold text-gray-900 dark:text-white"
-				>{quantityInList}</span
-			>
+			<span class="min-w-6 text-center font-semibold text-gray-900 dark:text-white">
+				{quantityInList}
+			</span>
 			<Button
 				size="xs"
 				pill
 				color="light"
-				class="p-2! cursor-pointer"
+				class="cursor-pointer p-2!"
 				aria-label={$_('shoppingList.increase')}
 				onclick={() => setShoppingListQuantity(product.productId, quantityInList + 1)}
 			>
@@ -53,7 +53,7 @@
 				size="xs"
 				pill
 				color="red"
-				class="p-2! cursor-pointer"
+				class="cursor-pointer p-2!"
 				aria-label={$_('shoppingList.remove')}
 				onclick={() => removeFromShoppingList(product.productId)}
 			>

@@ -25,9 +25,9 @@ The UI is built with **Tailwind CSS v4** and the **Flowbite** / **flowbite-svelt
 @plugin '@tailwindcss/typography';
 @plugin 'flowbite/plugin';
 
-@source "../node_modules/flowbite-svelte/dist";
-@source "../node_modules/flowbite-svelte-icons/dist";
-@source "../node_modules/@flowbite-svelte-plugins/chart/dist";
+@source '../node_modules/flowbite-svelte/dist';
+@source '../node_modules/flowbite-svelte-icons/dist';
+@source '../node_modules/@flowbite-svelte-plugins/chart/dist';
 
 @custom-variant dark (&:where(.dark, .dark *));
 ```
