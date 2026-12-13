@@ -1,4 +1,4 @@
-// Mock for SvelteKit's `$env/static/public` module, used because vitest.config.ts
+// Mock for SvelteKit's `$app/env/public` module, used because vitest.config.ts
 // does not run the full SvelteKit vite plugin (only @sveltejs/vite-plugin-svelte),
 // so the real virtual module is never generated. Mirrors `.env.test`.
 export const PUBLIC_API_BASE_URL = 'https://colruyt.merilairon.com/api';
