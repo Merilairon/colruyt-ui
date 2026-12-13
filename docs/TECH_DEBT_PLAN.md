@@ -138,8 +138,8 @@ Everything else depends on being able to trust check/test/lint.
 
 ### Phase 1 — Build pipeline & dependency consolidation (P1)
 
-- [ ] **1.1 Single Tailwind pipeline (D4, D5).** Delete `postcss.config.js`; remove `@tailwindcss/postcss` and `autoprefixer` from devDependencies. Verify `vite build` output still contains the flowbite styles (`@source` directives in `app.css` already cover scanning).
-- [ ] **1.2 Port the brand palette to `@theme` (D6).** In `src/app.css` add:
+- [x] **1.1 Single Tailwind pipeline (D4, D5).** Delete `postcss.config.js`; remove `@tailwindcss/postcss` and `autoprefixer` from devDependencies. Verify `vite build` output still contains the flowbite styles (`@source` directives in `app.css` already cover scanning).
+- [x] **1.2 Port the brand palette to `@theme` (D6).** In `src/app.css` add:
 
   ```css
   @theme {
@@ -151,10 +151,10 @@ Everything else depends on being able to trust check/test/lint.
 
   Delete `tailwind.config.ts`. Spot-check a Flowbite component that defaults to `color="primary"` (Button/Navbar) in light and dark mode to confirm the brand color now actually renders. Update `docs/UI_DESIGN.md` (D20).
 
-- [ ] **1.3 Pin the Cloudflare adapter (D7).** Use `adapter-cloudflare` directly in `vite.config.ts`; remove `adapter-auto` and the `set CF_PAGES=1&` prefix from the build script; update the Cloudflare Pages build command to `pnpm build`.
-- [ ] **1.4 Standardize on pnpm (D8).** Add `"packageManager"` to `package.json`; rewrite README install/run sections for pnpm; keep `.npmrc`/`pnpm-workspace.yaml`.
-- [ ] **1.5 Config hygiene (D10, D12).** Remove the broken `#lib` self-entry; either delete the boilerplate `src/lib/index.ts` or turn it into a real barrel and import through it consistently (pick one style for `#lib/*` usage — extensionless). Make `vitest.config.ts` extend or share config with `vite.config.ts` so aliases cannot drift again.
-- [ ] **1.6 Test naming (D17).** Rename `shopping-list.page.test.ts` to colocated convention.
+- [x] **1.3 Pin the Cloudflare adapter (D7).** Use `adapter-cloudflare` directly in `vite.config.ts`; remove `adapter-auto` and the `set CF_PAGES=1&` prefix from the build script; update the Cloudflare Pages build command to `pnpm build`.
+- [x] **1.4 Standardize on pnpm (D8).** Add `"packageManager"` to `package.json`; rewrite README install/run sections for pnpm; keep `.npmrc`/`pnpm-workspace.yaml`.
+- [x] **1.5 Config hygiene (D10, D12).** Remove the broken `#lib` self-entry; either delete the boilerplate `src/lib/index.ts` or turn it into a real barrel and import through it consistently (pick one style for `#lib/*` usage — extensionless). Make `vitest.config.ts` extend or share config with `vite.config.ts` so aliases cannot drift again.
+- [x] **1.6 Test naming (D17).** Rename `shopping-list.page.test.ts` to colocated convention.
 
 **Acceptance:** build passes with one Tailwind pipeline; no dead config files remain (`tailwind.config.ts`, `postcss.config.js` gone); README matches reality; `pnpm install && pnpm build` works from clean.
 
