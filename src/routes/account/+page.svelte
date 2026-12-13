@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, Input, Label, Modal } from 'flowbite-svelte';
+	import { Button } from 'flowbite-svelte';
 	import { _ } from 'svelte-i18n';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -10,6 +10,9 @@
 	import favourites from '../../stores/favourite';
 	import filters, { defaultFilters } from '../../stores/filters';
 	import { notify } from '../../stores/notification';
+	import AccountEmailSection from '#lib/components/account/AccountEmailSection.svelte';
+	import AccountPasswordSection from '#lib/components/account/AccountPasswordSection.svelte';
+	import AccountDangerZone from '#lib/components/account/AccountDangerZone.svelte';
 
 	let profile: MeProfile | undefined = $state(undefined);
 	let profileLoading = $state(true);
@@ -23,13 +26,6 @@
 	let confirmPassword = $state('');
 	let passwordError: string | undefined = $state(undefined);
 	let savingPassword = $state(false);
-
-	let confirmModal = $state(false);
-	let confirmText = $state('');
-	let isDeleting = $state(false);
-	let deleteError: string | undefined = $state(undefined);
-
-	const CONFIRM_WORD = 'DELETE';
 
 	onMount(async () => {
 		if (!$authState.isAuthenticated) {
@@ -92,30 +88,14 @@
 		}
 	}
 
-	function openConfirm() {
-		confirmText = '';
-		deleteError = undefined;
-		confirmModal = true;
-	}
-
-	async function confirmDelete() {
-		if (confirmText !== CONFIRM_WORD) return;
-		isDeleting = true;
-		deleteError = undefined;
-		try {
-			await deleteMe();
-			// The backend account is gone - reset local caches so guest mode doesn't
-			// resurrect data belonging to the now-deleted account.
-			shoppingList.set([]);
-			favourites.set([]);
-			filters.set(defaultFilters);
-			confirmModal = false;
-			await logout();
-		} catch (e) {
-			console.error(e);
-			deleteError = e instanceof Error ? e.message : 'Failed to delete account';
-			isDeleting = false;
-		}
+	async function deleteAccount() {
+		await deleteMe();
+		// The backend account is gone - reset local caches so guest mode doesn't
+		// resurrect data belonging to the now-deleted account.
+		shoppingList.set([]);
+		favourites.set([]);
+		filters.set(defaultFilters);
+		await logout();
 	}
 </script>
 
@@ -136,116 +116,22 @@
 	{:else if profileLoading}
 		<p>{$_('account.loading')}</p>
 	{:else}
-		<div class="rounded-lg border border-gray-200 p-4 dark:border-gray-700">
-			<h2 class="mb-4 text-xl font-semibold">{$_('account.email')}</h2>
-			{#if emailError}
-				<Label color="red" class="mb-2">{emailError}</Label>
-			{/if}
-			<form
-				class="flex flex-col gap-4"
-				onsubmit={(e) => {
-					e.preventDefault();
-					updateEmail();
-				}}
-			>
-				<Label class="space-y-2">
-					<span>{$_('account.email')}</span>
-					<Input type="email" bind:value={email} required />
-				</Label>
-				<Button
-					type="submit"
-					class="w-fit cursor-pointer"
-					disabled={savingEmail || email === profile?.email}
-				>
-					{$_('account.updateEmail')}
-				</Button>
-			</form>
-			{#if $authState.user?.name}
-				<dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-					<dt class="font-semibold">{$_('account.email')}</dt>
-					<dd>{$authState.user?.name}</dd>
-				</dl>
-			{/if}
-		</div>
-
-		<div class="rounded-lg border border-gray-200 p-4 dark:border-gray-700">
-			<h2 class="mb-4 text-xl font-semibold">{$_('account.changePassword')}</h2>
-			{#if passwordError}
-				<Label color="red" class="mb-2">{passwordError}</Label>
-			{/if}
-			<form
-				class="flex flex-col gap-4"
-				onsubmit={(e) => {
-					e.preventDefault();
-					updatePassword();
-				}}
-			>
-				<Label class="space-y-2">
-					<span>{$_('account.oldPassword')}</span>
-					<Input
-						type="password"
-						bind:value={oldPassword}
-						autocomplete="current-password"
-						required
-					/>
-				</Label>
-				<Label class="space-y-2">
-					<span>{$_('account.newPassword')}</span>
-					<Input type="password" bind:value={newPassword} autocomplete="new-password" required />
-				</Label>
-				<Label class="space-y-2">
-					<span>{$_('account.confirmPassword')}</span>
-					<Input
-						type="password"
-						bind:value={confirmPassword}
-						autocomplete="new-password"
-						required
-					/>
-				</Label>
-				<Button type="submit" class="w-fit cursor-pointer" disabled={savingPassword}>
-					{$_('account.changePassword')}
-				</Button>
-			</form>
-		</div>
-
-		<div class="rounded-lg border border-danger-300 p-4 dark:border-danger-700">
-			<h2 class="mb-2 text-xl font-semibold text-danger-600 dark:text-danger-400">
-				{$_('account.dangerZone')}
-			</h2>
-			<p class="mb-4 text-sm text-muted">
-				{$_('account.deleteWarning')}
-			</p>
-			<Button color="red" class="cursor-pointer" onclick={openConfirm}>
-				{$_('account.deleteButton')}
-			</Button>
-		</div>
+		<AccountEmailSection
+			bind:email
+			{emailError}
+			{savingEmail}
+			canSave={email !== profile?.email}
+			profileName={$authState.user?.name}
+			onsubmit={updateEmail}
+		/>
+		<AccountPasswordSection
+			bind:oldPassword
+			bind:newPassword
+			bind:confirmPassword
+			{passwordError}
+			{savingPassword}
+			onsubmit={updatePassword}
+		/>
+		<AccountDangerZone onconfirm={deleteAccount} />
 	{/if}
 </div>
-
-<Modal bind:open={confirmModal} size="sm" title={$_('account.deleteButton')}>
-	<div class="flex flex-col space-y-4">
-		<p class="text-sm text-muted">
-			{$_('account.deleteConfirmPrompt', { values: { word: CONFIRM_WORD } })}
-		</p>
-		{#if deleteError}
-			<Label color="red">{deleteError}</Label>
-		{/if}
-		<Label class="space-y-2">
-			<span>{CONFIRM_WORD}</span>
-			<Input type="text" bind:value={confirmText} autocomplete="off" />
-		</Label>
-		<div class="flex justify-end gap-2">
-			<Button color="light" class="cursor-pointer" onclick={() => (confirmModal = false)}>
-				{$_('account.cancel')}
-			</Button>
-			<Button
-				color="red"
-				class="cursor-pointer"
-				disabled={confirmText !== CONFIRM_WORD || isDeleting}
-				onclick={confirmDelete}
-			>
-				{$_('account.deleteButton')}
-			</Button>
-		</div>
-	</div>
-</Modal>

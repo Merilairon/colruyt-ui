@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { A, Badge, Button, Spinner } from 'flowbite-svelte';
-	import { Chart } from '@flowbite-svelte-plugins/chart';
 	import { ArrowLeftOutline } from 'flowbite-svelte-icons';
 	import { afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
-	import { hasActivePromotion, type Product, type ProductPrice } from '#lib/pricing';
+	import { hasActivePromotion, type Product } from '#lib/pricing';
 	import { safeImageUrl } from '#lib/image';
 	import ShoppingListControls from '#lib/components/ShoppingListControls.svelte';
+	import PriceHistoryChart from '#lib/components/product-detail/PriceHistoryChart.svelte';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	let previousPage: string = '/products';
@@ -20,65 +20,6 @@
 	});
 
 	let product = $state<Product | undefined>(undefined);
-	let options = $state({
-		theme: {
-			mode: 'dark' as const
-		},
-		chart: {
-			height: '400px',
-			maxWidth: '100%',
-			type: 'area' as const,
-			fontFamily: 'Inter, sans-serif',
-			background: '#475569',
-			dropShadow: {
-				enabled: false
-			},
-			toolbar: {
-				show: true
-			}
-		},
-		dataLabels: {
-			enabled: false
-		},
-		fill: {
-			type: 'gradient' as const,
-			gradient: {
-				shadeIntensity: 1,
-				opacityFrom: 0.7,
-				opacityTo: 0.9,
-				stops: [0, 90, 100]
-			}
-		},
-		stroke: {
-			curve: 'stepline' as const
-		},
-		tooltip: {
-			enabled: true,
-			x: {
-				show: true
-			}
-		},
-		series: [
-			{
-				name: 'Price P1',
-				// return the prices sorted by date
-				data: [] as { x: string; y: number }[],
-				color: '#f5782d'
-			},
-			{
-				name: 'Price P2',
-				// return the prices sorted by date
-				data: [] as { x: string; y: number }[],
-				color: '#f52d5a'
-			}
-		],
-		xaxis: {
-			type: 'datetime' as const
-		},
-		yaxis: {
-			min: 0
-		}
-	});
 
 	onMount(async () => {
 		try {
@@ -89,34 +30,6 @@
 			}
 			const response = await fetch(`${PUBLIC_API_BASE_URL}/products/${productId}`);
 			product = await response.json();
-			options = {
-				...options,
-				series: [
-					{
-						...options.series[0],
-						data:
-							product?.prices
-								?.filter((p): p is ProductPrice => !!p)
-								?.sort(
-									(a, b) => new Date(a.date ?? '').getTime() - new Date(b.date ?? '').getTime()
-								)
-								?.map((p) => ({ x: p.date ?? '', y: p.basicPrice })) ?? []
-					},
-					{
-						...options.series[1],
-						data:
-							product?.prices
-								?.filter(
-									(p): p is ProductPrice & { quantityPrice: number } =>
-										!!p && p.quantityPrice !== undefined
-								)
-								?.sort(
-									(a, b) => new Date(a.date ?? '').getTime() - new Date(b.date ?? '').getTime()
-								)
-								?.map((p) => ({ x: p.date ?? '', y: p.quantityPrice })) ?? []
-					}
-				]
-			};
 		} catch (error) {
 			console.log(error);
 		}
@@ -167,7 +80,7 @@
 					<Badge color="orange" class="mb-4">{$_('shoppingList.promotion')}</Badge>
 				{/if}
 				<div class="mb-4"><ShoppingListControls {product} /></div>
-				<Chart {options} />
+				<PriceHistoryChart prices={product.prices ?? []} />
 			</div>
 		</div>
 
