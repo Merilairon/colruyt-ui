@@ -7,9 +7,9 @@
 
 <Footer footerType="sitemap">
 	<div
-		class="flex flex-col items-center gap-2 bg-gray-100 px-4 py-6 text-center text-gray-700 md:flex-row md:justify-between md:gap-4 md:text-left dark:bg-gray-700 dark:text-white"
+		class="flex flex-col items-center gap-2 border-t border-gray-200 bg-gray-100 px-4 py-6 text-center text-gray-700 md:flex-row md:justify-between md:gap-4 md:text-left dark:border-gray-800 dark:bg-gray-800 dark:text-gray-300"
 	>
-		<FooterCopyright class="text-sm text-gray-900 dark:text-gray-200" href="/" by="Merilairon™" />
+		<FooterCopyright class="text-sm text-gray-900 dark:text-gray-100" href="/" by="Merilairon™" />
 		<span class="text-sm">{$_('footer')}</span>
 
 		<div class="flex flex-col items-center gap-2 text-sm md:flex-row md:gap-4">
@@ -28,7 +28,7 @@
 		<div class="flex space-x-6 rtl:space-x-reverse">
 			<FooterIcon href="https://github.com/Merilairon/colruyt-ui">
 				<GithubSolid
-					class="h-5 w-5 text-gray-500 hover:text-gray-900 dark:text-gray-500 dark:hover:text-white"
+					class="h-5 w-5 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white"
 				/>
 			</FooterIcon>
 		</div>

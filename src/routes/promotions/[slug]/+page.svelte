@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
-	import { Badge, Button, Spinner } from 'flowbite-svelte';
+	import { Button, Spinner } from 'flowbite-svelte';
 	import { ArrowLeftOutline } from 'flowbite-svelte-icons';
 	import { onMount } from 'svelte';
 	import { type Promotion } from '#lib/pricing';
@@ -33,50 +33,55 @@
 </script>
 
 <div>
-	<Button color="red" aria-label="Go back" class="mb-4 cursor-pointer" onclick={goBack}>
-		<ArrowLeftOutline class="ms-2 h-5 w-5" />
+	<Button color="light" aria-label="Go back" class="mb-6 cursor-pointer" onclick={goBack}>
+		<ArrowLeftOutline class="me-2 h-5 w-5" />
 		Back
 	</Button>
 	{#if promotion && promotion.message !== 'Promotion not found'}
-		<div class="promotion-info mb-4">
-			<h1 class="mb-4 text-3xl font-bold dark:text-white">Promotion Info:</h1>
-			<p class="text-2xl font-bold dark:text-white">
-				Promotion Code: <span class=" text-xl font-normal dark:text-white">
-					{promotion?.promotionId}
-				</span>
-			</p>
-			<p class="text-2xl font-bold dark:text-white">
-				Promotion Type: <span class=" text-xl font-normal dark:text-white">
-					{promotion?.promotionType}
-				</span>
-			</p>
-			<p class="text-2xl font-bold dark:text-white">
-				Promotion Active: <span class=" text-xl font-normal dark:text-white">
-					{promotion?.activeStartDate.toLocaleString().replaceAll('-', '/')}
-					- {promotion?.activeEndDate.toLocaleString().replaceAll('-', '/')}
-				</span>
-			</p>
-			{#each promotion?.benefits as benefit, index (benefit.id ?? index)}
-				<Badge color="red" class="mt-4 mr-4 min-h-20 min-w-48">
-					<span class="float-left m-2 p-2 text-left">
-						- {benefit.benefitAmount
-							? '€' + benefit.benefitAmount / 100
-							: benefit.benefitPercentage + '%'}
+		<div class="mb-8">
+			<h1 class="mb-4 text-2xl font-bold text-surface">Promotion Info:</h1>
+			<div class="space-y-1 text-surface">
+				<p>
+					<span class="font-semibold">Promotion Code:</span>
+					<span class="text-muted"> {promotion?.promotionId}</span>
+				</p>
+				<p>
+					<span class="font-semibold">Promotion Type:</span>
+					<span class="text-muted"> {promotion?.promotionType}</span>
+				</p>
+				<p>
+					<span class="font-semibold">Promotion Active:</span>
+					<span class="text-muted">
+						{promotion?.activeStartDate.toLocaleString().replaceAll('-', '/')} -
+						{promotion?.activeEndDate.toLocaleString().replaceAll('-', '/')}
 					</span>
-					<span class="float-left m-2 border-l-2 border-gray-800 p-2 text-right">
-						From: {benefit.minLimit}
-						{benefit.limitUnit}<br />
-						{#if benefit.maxLimit}
-							To: {benefit.maxLimit} {benefit.limitUnit}
-						{/if}
-					</span>
-				</Badge>
-			{/each}
+				</p>
+			</div>
+			<div class="mt-4 flex flex-wrap gap-3">
+				{#each promotion?.benefits as benefit, index (benefit.id ?? index)}
+					<div
+						class="flex items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800"
+					>
+						<span class="rounded-md price-tag px-2.5 py-1 text-xl font-bold tabular-nums">
+							- {benefit.benefitAmount
+								? '€' + benefit.benefitAmount / 100
+								: benefit.benefitPercentage + '%'}
+						</span>
+						<div class="text-sm text-muted">
+							From: {benefit.minLimit}
+							{benefit.limitUnit}<br />
+							{#if benefit.maxLimit}
+								To: {benefit.maxLimit} {benefit.limitUnit}
+							{/if}
+						</div>
+					</div>
+				{/each}
+			</div>
 		</div>
 		<div class="products-panel">
-			<h1 class="mb-4 text-3xl font-bold dark:text-white">Products:</h1>
+			<h1 class="mb-4 text-2xl font-bold text-surface">Products:</h1>
 			<div
-				class="mb-4 grid auto-cols-max grid-flow-col grid-rows-1 gap-5 overflow-scroll overflow-y-hidden"
+				class="mb-4 grid auto-cols-max grid-flow-col grid-rows-1 gap-4 overflow-scroll overflow-y-hidden md:gap-6"
 				role="list"
 				aria-label="Product list"
 			>
@@ -89,7 +94,7 @@
 		</div>
 	{:else if promotion && promotion.message === 'Promotion not found'}
 		<div class="text-center">
-			<h1 class="text-3xl font-bold dark:text-white">Promotion not found</h1>
+			<h1 class="text-3xl font-bold text-surface">Promotion not found</h1>
 		</div>
 	{:else}
 		<div class="loading-state">

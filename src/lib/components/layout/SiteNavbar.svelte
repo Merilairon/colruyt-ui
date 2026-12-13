@@ -31,14 +31,12 @@
 
 <div class="relative px-2 sm:px-4 md:px-8">
 	<Navbar
-		class="fixed inset-s-0 top-0 z-20 w-full bg-white px-2 py-2.5 shadow-lg sm:px-4 dark:bg-slate-600"
+		class="fixed inset-s-0 top-0 z-20 w-full border-b border-gray-200 bg-white px-2 py-2.5 shadow-sm sm:px-4 dark:border-gray-800 dark:bg-gray-900"
 		color="form"
 	>
 		<NavBrand href="/">
 			<img alt="Colruit Logo" class="me-3 h-6 sm:h-9" src="/images/colruit-logo.svg" />
-			<span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">
-				Colruit
-			</span>
+			<span class="self-center text-xl font-bold whitespace-nowrap text-surface"> Colruit </span>
 		</NavBrand>
 
 		<NavHamburger
@@ -55,7 +53,7 @@
 		</NavUl>
 		{#if mobileMenuOpen}
 			<div
-				class="absolute inset-x-0 top-full z-50 w-full border-t border-gray-100 bg-white p-4 shadow-lg md:hidden dark:border-gray-700 dark:bg-gray-800"
+				class="absolute inset-x-0 top-full z-50 w-full border-t border-gray-100 bg-white p-4 shadow-lg md:hidden dark:border-gray-800 dark:bg-gray-900"
 				transition:fade={{ duration: 150 }}
 			>
 				<ul class="flex flex-col gap-1">
@@ -112,7 +110,7 @@
 							<a
 								href={resolve('account')}
 								onclick={() => (mobileMenuOpen = false)}
-								class="flex items-center gap-1 text-sm whitespace-nowrap text-gray-900 hover:underline dark:text-white"
+								class="flex items-center gap-1 text-sm whitespace-nowrap text-surface hover:underline"
 							>
 								<UserCircleSolid class="h-5 w-5" />
 								{$authState.user?.email ?? $authState.user?.name}
@@ -158,7 +156,7 @@
 				{#if $authState.isAuthenticated}
 					<a
 						href={resolve('account')}
-						class="flex shrink-0 items-center gap-1 text-sm whitespace-nowrap text-gray-900 hover:underline dark:text-white"
+						class="flex shrink-0 items-center gap-1 text-sm whitespace-nowrap text-surface hover:underline"
 					>
 						<UserCircleSolid class="h-5 w-5" />
 						{$authState.user?.email ?? $authState.user?.name}

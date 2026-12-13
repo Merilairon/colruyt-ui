@@ -115,11 +115,12 @@
 	};
 </script>
 
-<div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
-	<Search class="mb-4 sm:col-span-3" value={savedSearchValue} oninput={searchProductsDebounced} />
+<h1 class="mb-6 text-2xl font-bold text-surface">{$_('page.products.nav')}</h1>
+
+<div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-4">
+	<Search class="sm:col-span-3" value={savedSearchValue} oninput={searchProductsDebounced} />
 
 	<Select
-		class="mb-4"
 		items={[
 			{ value: 'desc', name: $_('sort.descending') },
 			{ value: 'asc', name: $_('sort.ascending') }
@@ -152,7 +153,7 @@
 		</div>
 	</div>
 	<div
-		class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
+		class="mb-4 grid grid-flow-row auto-rows-max gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
 		{#each $products as product (product.productId)}
 			<ProductCard {product} includeFavouriteButton={true} />

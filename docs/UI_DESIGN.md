@@ -77,8 +77,11 @@ Class-based dark mode, defined once in `app.css` via `@custom-variant dark` and 
 | Utility         | Replaces                                                                                                                 |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `text-surface`  | `text-gray-900 dark:text-white`                                                                                          |
-| `text-muted`    | `text-gray-700 dark:text-gray-400`                                                                                       |
+| `text-muted`    | `text-gray-700 dark:text-gray-300`                                                                                       |
+| `price-tag`     | Yellow in-store shelf price label: `bg-yellow-200 text-gray-900` light, `bg-yellow-300 text-gray-900` dark               |
 | `loading-state` | the shared grid-centered loading/empty box (used by `StateDisplay`, `ProductsOverview`, and the product/promotion pages) |
+
+The page canvas sits on the `<body>` (`src/app.html`): `bg-gray-50 dark:bg-gray-900`. Cards are white (`gray-800` in dark) so they read as shelf tiles against it.
 
 ### Utility Conventions
 
@@ -108,8 +111,8 @@ Class-based dark mode, defined once in `app.css` via `@custom-variant dark` and 
   [Toast stack, fixed top-right, animated with flip/fly]
 ```
 
-- **Navbar:** `flowbite-svelte` `Navbar`/`NavBrand`/`NavUl`/`NavLi`, `fixed` positioned, white/`slate-600` background, shadow.
-- **Footer:** `Footer` with `footerType="sitemap"`, gray background, GitHub `FooterIcon`.
+- **Navbar:** `flowbite-svelte` `Navbar`/`NavBrand`/`NavUl`/`NavLi`, `fixed` positioned, white background (gray-900 in dark) with a `border-b` and `shadow-sm`.
+- **Footer:** `Footer` with `footerType="sitemap"`, gray background with `border-t`, GitHub `FooterIcon`.
 - **Notifications:** Toasts rendered from the `notification` store, stacked with `svelte/animate` `flip` + `svelte/transition` `fly`.
 
 ---
@@ -120,12 +123,13 @@ Class-based dark mode, defined once in `app.css` via `@custom-variant dark` and 
 
 All three share the same visual shape for grid consistency:
 
-- Flowbite `Card`, `p-4 sm:p-8`, `relative` positioning for absolutely-placed badges.
-- Fixed-size centered image container: `mx-auto mb-5 flex h-30 w-30 max-w-full items-center justify-center`.
-- Hover lift: `transition-transform duration-200 ease-in-out hover:scale-105` (product cards).
-- Absolutely positioned corner badges as utilities: "New"/bio badges (`absolute left-0 top-0|top-10 rounded-[5px] bg-[darkslategray] p-[5px]`), favourite button (`absolute right-0 top-0`), promo info (`absolute bottom-4 left-0|right-4`).
-- Price/discount shown via Flowbite `Badge` (`color="red"` for markdown %, `color="orange"` for promo labels); brand-highlighted prices use `text-accent-500`.
-- `SkeletonCard` mirrors the same layout with `animate-pulse` gray blocks as a loading placeholder — used while data fetches.
+- Flowbite `Card`, `p-4`, `relative` positioning for absolutely-placed chips; hover lifts the card (`hover:-translate-y-1 hover:shadow-lg`) instead of scaling it.
+- Product image sits on a light tile: `mx-auto mb-4 flex h-32 w-32 items-center justify-center rounded-xl bg-gray-100 p-2` (`dark:bg-gray-700/50`), with a gentle `group-hover:scale-105` zoom on the tile.
+- Names are left-aligned and clamped (`line-clamp-3 min-h-15 text-sm font-semibold`) so prices align across the grid via `mt-auto`.
+- **Prices are the primary signal** and sit on the yellow `price-tag` utility (shelf-label metaphor): `<span class="price-tag rounded-md px-2 py-1 text-base font-bold tabular-nums">€…</span>`. Unit/quantity prices use `text-accent-700 dark:text-accent-300`.
+- Price-change badges encode direction: rises use Flowbite `color="red"` (danger), drops use `color="green"` (success); zero/absent changes render no badge. Discount amounts on promotion cards use `color="red"`.
+- Absolutely positioned chips stack top-left (`New` accent chip, bio icon chip on success green, promotion chip on accent); the favourite toggle is a top-right light pill with a `text-danger-500` solid heart when active.
+- `SkeletonCard` mirrors the same layout with `animate-pulse` gray blocks plus a yellow price-tag-shaped block as a loading placeholder — used while data fetches.
 
 ### Grid Layout (`ProductsOverview`)
 
@@ -172,9 +176,10 @@ Shared component for consistent loading/empty UX:
 Convention across the app:
 
 - `pill` for icon-only / stepper buttons.
+- `color="primary"` — brand CTAs (accept cookies, add filter, active filter chips). Primary button labels carry `font-semibold` while on `primary-700`.
 - `color="red"` — destructive or discount-related (semantic: danger).
 - `color="orange"` — promotions (semantic: accent).
-- `color="green"` — positive/add actions (semantic: success).
+- `color="green"` — positive/add actions, and price-drop badges (semantic: success).
 - `color="light"` — neutral secondary actions.
 - `cursor-pointer` explicitly added (Flowbite defaults don't always set it).
 
@@ -211,9 +216,9 @@ WCAG AA requires 4.5:1 for normal text, 3:1 for large text (≥18.66px bold / 24
 
 Logged remediations (design decisions, not yet applied):
 
-1. Use `accent-700`/`accent-800` for small accent text; keep `accent-500` for large/decorative prices.
-2. For dark mode on slate-600, shift muted/danger/success text to the `-200`/`-300` shades (e.g. `text-muted` pairing gray-300 vs gray-400) or darken the dark-mode surface.
-3. Consider `primary-800` backgrounds for normal-size primary buttons, or bold/large button labels on `primary-700`.
+1. ~~Use `accent-700`/`accent-800` for small accent text; keep `accent-500` for large/decorative prices.~~ **Applied (2026-12-13):** accent text now uses `text-accent-700 dark:text-accent-300`; the main price moved to the `price-tag` utility (dark text on yellow, ratio > 10:1 in both schemes).
+2. ~~For dark mode on slate-600, shift muted/danger/success text to the `-200`/`-300` shades or darken the dark-mode surface.~~ **Applied (2026-12-13):** the dark canvas is now `gray-900` (body, navbar, footer) instead of slate-600, `text-muted` resolves to `gray-300` in dark, and dark success/danger text uses the `-300` shades. Verified in-browser via computed styles: dark `text-muted` = gray-300 on gray-900.
+3. ~~Consider `primary-800` backgrounds for normal-size primary buttons, or bold/large button labels on `primary-700`.~~ **Applied (2026-12-13):** primary button labels carry `font-semibold`.
 
 ---
 

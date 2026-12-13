@@ -24,11 +24,11 @@
 
 {#if !hidden}
 	<Button
-		color="red"
+		color="light"
 		onclick={scrollToTop}
 		pill={true}
-		class="fixed inset-e-6 bottom-6 cursor-pointer p-3!"
+		class="fixed inset-e-6 bottom-6 cursor-pointer border-gray-200 p-3! shadow-md dark:border-gray-700"
 	>
-		<CaretUpSolid class="h-8 w-8" />
+		<CaretUpSolid class="h-5 w-5" />
 	</Button>
 {/if}

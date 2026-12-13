@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { AccordionItem, Accordion, Button } from 'flowbite-svelte';
+	import { _ } from 'svelte-i18n';
 	import { PlusOutline, AdjustmentsHorizontalOutline } from 'flowbite-svelte-icons';
 	import filters from '../../stores/filters';
 	import FilterPopup from '#lib/components/FilterPopup.svelte';
@@ -15,9 +16,11 @@
 	$effect(() => {});
 </script>
 
-<div class="flex flex-col items-end justify-center">
-	<Button color="light" aria-label="Go back" class="mb-4 cursor-pointer" onclick={manageFilters}>
-		<AdjustmentsHorizontalOutline class="ms-2 h-5 w-5" />
+<h1 class="mb-6 text-2xl font-bold text-surface">{$_('page.changes.nav')}</h1>
+
+<div class="mb-6 flex justify-end">
+	<Button color="light" aria-label="Go back" class="cursor-pointer" onclick={manageFilters}>
+		<AdjustmentsHorizontalOutline class="me-2 h-5 w-5" />
 		Manage filters
 	</Button>
 </div>
@@ -31,9 +34,9 @@
 		</AccordionItem>
 	{/each}
 </Accordion>
-<div class="flex flex-col items-center justify-center">
-	<Button color="light" aria-label="Go back" class="mb-4 cursor-pointer" onclick={addFilter}>
-		<PlusOutline class="ms-2 h-5 w-5" />
+<div class="flex justify-center">
+	<Button color="light" aria-label="Go back" class="cursor-pointer" onclick={addFilter}>
+		<PlusOutline class="me-2 h-5 w-5" />
 		Add new change filter
 	</Button>
 </div>

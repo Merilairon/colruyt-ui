@@ -23,7 +23,7 @@
 	}
 </script>
 
-<div class="flex flex-col items-center gap-1">
+<div class="flex flex-col items-center gap-1.5">
 	{#if quantityInList > 0}
 		<div class="flex items-center gap-2">
 			<Button
@@ -36,7 +36,7 @@
 			>
 				<MinusOutline class="h-3 w-3" />
 			</Button>
-			<span class="min-w-6 text-center font-semibold text-surface">
+			<span class="min-w-6 text-center font-semibold text-surface tabular-nums">
 				{quantityInList}
 			</span>
 			<Button
@@ -61,13 +61,23 @@
 			</Button>
 		</div>
 	{:else}
-		<Button size="xs" color="green" class="cursor-pointer" onclick={() => handleAdd(1)}>
+		<Button
+			size="xs"
+			color="green"
+			class="w-full cursor-pointer justify-center"
+			onclick={() => handleAdd(1)}
+		>
 			<CartPlusSolid class="mr-1 h-4 w-4" />
 			{$_('shoppingList.add')}
 		</Button>
 	{/if}
 	{#if quantityInList === 0 && p2Quantity && p2Quantity > 1}
-		<Button size="xs" color="orange" class="cursor-pointer" onclick={() => handleAdd(p2Quantity)}>
+		<Button
+			size="xs"
+			color="orange"
+			class="w-full cursor-pointer justify-center"
+			onclick={() => handleAdd(p2Quantity)}
+		>
 			{$_('shoppingList.addP2', { values: { quantity: p2Quantity } })}
 		</Button>
 	{/if}

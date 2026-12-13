@@ -78,7 +78,7 @@
 				<Button color="light" class="cursor-pointer" onclick={rejectOptional}>
 					{$_('cookieBanner.rejectOptional')}
 				</Button>
-				<Button color="red" class="cursor-pointer" onclick={acceptAll}>
+				<Button color="primary" class="cursor-pointer font-semibold" onclick={acceptAll}>
 					{$_('cookieBanner.acceptAll')}
 				</Button>
 			</div>

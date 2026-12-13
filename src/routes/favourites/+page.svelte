@@ -49,8 +49,12 @@
 	};
 </script>
 
+<h1 class="mb-6 text-2xl font-bold text-surface">{$_('page.favourites.nav')}</h1>
+
 {#if $favourites.length === 0}
-	<div class="text-center text-surface">Add some favourites to see them here</div>
+	<div class="loading-state">
+		<div class="text-center text-muted">Add some favourites to see them here</div>
+	</div>
 {:else}
 	<StateDisplay
 		loading={!doneFetching && filteredProducts.length === 0}
@@ -72,7 +76,7 @@
 		</div>
 
 		<div
-			class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
+			class="mb-4 grid grid-flow-row auto-rows-max gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 		>
 			{#each filteredProducts as product (product)}
 				<ProductCard {product} includeFavouriteButton={true} />

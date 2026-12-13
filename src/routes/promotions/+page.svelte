@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, Label, PaginationNav, Select } from 'flowbite-svelte';
+	import { Button, PaginationNav, Select } from 'flowbite-svelte';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import promotions from '../../stores/promotions';
 	import { onMount } from 'svelte';
@@ -13,8 +13,8 @@
 	let filteredPromotions = $state($promotions);
 	let selectedSortOption = $state('desc');
 	let sortOptions = [
-		{ value: 'asc', name: 'Ascending' },
-		{ value: 'desc', name: 'Descending' }
+		{ value: 'asc', name: $_('sort.ascending') },
+		{ value: 'desc', name: $_('sort.descending') }
 	];
 	let doneFetching = $state(false);
 
@@ -59,16 +59,16 @@
 	};
 </script>
 
-<div class="mb-5 flex w-full max-w-sm flex-col items-stretch gap-2 sm:flex-row sm:items-end">
-	<Label class="flex-1">
-		Sort: <Select
-			onchange={sortPromotions}
-			class="mt-2"
-			items={sortOptions}
-			bind:value={selectedSortOption}
-		/>
-	</Label>
-	<Button class="cursor-pointer" onclick={resetSort}>Reset</Button>
+<h1 class="mb-6 text-2xl font-bold text-surface">{$_('page.promotions.nav')}</h1>
+
+<div class="mb-6 flex w-full max-w-sm items-center gap-2">
+	<Select
+		onchange={sortPromotions}
+		class="flex-1"
+		items={sortOptions}
+		bind:value={selectedSortOption}
+	/>
+	<Button color="light" class="shrink-0 cursor-pointer" onclick={resetSort}>Reset</Button>
 </div>
 
 <StateDisplay
@@ -91,7 +91,7 @@
 	</div>
 
 	<div
-		class="mb-4 grid grid-flow-row auto-rows-max gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
+		class="mb-4 grid grid-flow-row auto-rows-max gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
 		{#each filteredPromotions as promotion (promotion.promotionId)}
 			<PromotionCard {promotion} />

@@ -47,7 +47,7 @@
 
 <div class="flex min-h-screen flex-col">
 	<SiteNavbar />
-	<main class="flex-1 p-4 sm:p-6 md:p-8" style="margin-top: 5em">
+	<main class="mt-20 flex-1 p-4 sm:p-6 md:p-8">
 		{@render children?.()}
 	</main>
 	<SiteFooter />

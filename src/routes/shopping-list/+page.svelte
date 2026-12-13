@@ -141,7 +141,7 @@
 	let total = $derived(lineItems.reduce((sum, line) => sum + line.lineTotal, 0));
 </script>
 
-<h1 class="mb-4 text-3xl font-bold dark:text-white">{$_('page.shoppingList.nav')}</h1>
+<h1 class="mb-6 text-2xl font-bold text-surface">{$_('page.shoppingList.nav')}</h1>
 
 <StateDisplay
 	loading={!initialLoadDone && $shoppingList.length > 0}

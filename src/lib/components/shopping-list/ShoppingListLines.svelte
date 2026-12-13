@@ -50,7 +50,7 @@
 			class="h-12 w-12 shrink-0 rounded"
 		/>
 		<div class="min-w-0">
-			<span class="block font-semibold text-gray-900 md:inline dark:text-white">
+			<span class="block font-semibold text-surface md:inline">
 				{line.product.LongName}
 			</span>
 			{#if line.effective.source === 'promotion'}
@@ -107,11 +107,11 @@
 		<span class="mr-2 text-gray-400 line-through dark:text-gray-500">
 			€{line.basicPrice.toFixed(2)}
 		</span>
-		<span class="font-semibold text-accent-500 dark:text-accent-500">
+		<span class="font-semibold text-accent-700 dark:text-accent-300">
 			€{line.effective.unitPrice.toFixed(2)}
 		</span>
 	{:else}
-		<span>€{line.effective.unitPrice.toFixed(2)}</span>
+		<span class="tabular-nums">€{line.effective.unitPrice.toFixed(2)}</span>
 	{/if}
 {/snippet}
 
@@ -146,11 +146,11 @@
 		<span class="mr-2 text-gray-400 line-through dark:text-gray-500">
 			€{line.lineTotalBasic.toFixed(2)}
 		</span>
-		<span class="font-semibold text-accent-500 dark:text-accent-500">
+		<span class="font-semibold text-accent-700 dark:text-accent-300">
 			€{line.lineTotal.toFixed(2)}
 		</span>
 	{:else}
-		<span>€{line.lineTotal.toFixed(2)}</span>
+		<span class="tabular-nums">€{line.lineTotal.toFixed(2)}</span>
 	{/if}
 {/snippet}
 
@@ -179,7 +179,7 @@
 				</div>
 				<div class="mt-4 grid grid-cols-[1fr_auto_1fr] items-end gap-2">
 					<div>
-						<div class="text-xs text-gray-700 uppercase dark:text-gray-400">
+						<div class="text-xs text-muted uppercase">
 							{$_('shoppingList.unitPrice')}
 						</div>
 						{@render unitPriceCell(line)}
@@ -188,7 +188,7 @@
 						{@render quantityCell(line)}
 					</div>
 					<div class="text-right">
-						<div class="text-xs text-gray-700 uppercase dark:text-gray-400">
+						<div class="text-xs text-muted uppercase">
 							{$_('shoppingList.lineTotal')}
 						</div>
 						{@render lineTotalCell(line)}
