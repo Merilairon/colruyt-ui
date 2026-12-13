@@ -9,13 +9,13 @@
 		<div class="text-center">
 			<Spinner />
 			{#if loadingText}
-				<p class="mt-2 text-center text-gray-900 dark:text-white">{loadingText}</p>
+				<p class="mt-2 text-center text-surface">{loadingText}</p>
 			{/if}
 		</div>
 	</div>
 {:else if empty}
 	<div class="loading-state">
-		<div class="text-center text-gray-900 dark:text-white">
+		<div class="text-center text-surface">
 			{emptyText}
 		</div>
 	</div>

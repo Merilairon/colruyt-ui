@@ -20,9 +20,7 @@
 	});
 </script>
 
-<div
-	class="flex min-h-[50vh] flex-col items-center justify-center gap-2 text-gray-900 dark:text-white"
->
+<div class="flex min-h-[50vh] flex-col items-center justify-center gap-2 text-surface">
 	{#if error}
 		<p class="text-danger-600 dark:text-danger-400">{error}</p>
 		<a href={resolve('/')} class="underline">{$_('page.products.nav')}</a>

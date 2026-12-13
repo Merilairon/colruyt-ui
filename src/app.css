@@ -17,6 +17,22 @@
 	min-height: 200px;
 }
 
+/* Light/dark text pairings, defined once instead of hand-paired on every
+   element. Mirrors the `dark` custom variant defined above. */
+@utility text-surface {
+	color: var(--color-gray-900);
+	.dark & {
+		color: var(--color-white);
+	}
+}
+
+@utility text-muted {
+	color: var(--color-gray-700);
+	.dark & {
+		color: var(--color-gray-400);
+	}
+}
+
 /* Brand palette (Colruyt orange/coral), replacing flowbite-svelte's default
    `primary` blue. This is the single source of truth for brand colors:
    was tailwind.config.ts, which Tailwind 4 never loaded (CSS-first config). */

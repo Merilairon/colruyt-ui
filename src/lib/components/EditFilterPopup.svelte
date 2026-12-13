@@ -49,7 +49,7 @@
 
 <Modal form bind:open={formModal} size="xs" {onaction}>
 	<div class="flex flex-col space-y-6">
-		<h3 class="mb-4 text-xl font-medium text-gray-900 dark:text-white">Add a new change filter</h3>
+		<h3 class="mb-4 text-xl font-medium text-surface">Add a new change filter</h3>
 		{#if error}
 			<Label color="red">{error}</Label>
 		{/if}

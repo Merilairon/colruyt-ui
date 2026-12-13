@@ -20,7 +20,7 @@
 	>
 		<div class="mx-auto flex max-w-4xl flex-col gap-4">
 			<div class="flex flex-col gap-2 text-sm text-gray-700 dark:text-gray-300">
-				<h2 class="text-base font-semibold text-gray-900 dark:text-white">
+				<h2 class="text-base font-semibold text-surface">
 					{$_('cookieBanner.title')}
 				</h2>
 				<p>
@@ -39,7 +39,7 @@
 				<div class="flex flex-col gap-3 rounded-lg border border-gray-200 p-4 dark:border-gray-600">
 					<div class="flex items-center justify-between gap-4">
 						<div>
-							<p class="font-medium text-gray-900 dark:text-white">
+							<p class="font-medium text-surface">
 								{$_('cookieBanner.necessary')}
 							</p>
 							<p class="text-xs text-gray-500 dark:text-gray-400">
@@ -50,7 +50,7 @@
 					</div>
 					<div class="flex items-center justify-between gap-4">
 						<div>
-							<p class="font-medium text-gray-900 dark:text-white">
+							<p class="font-medium text-surface">
 								{$_('cookieBanner.analytics')}
 							</p>
 							<p class="text-xs text-gray-500 dark:text-gray-400">

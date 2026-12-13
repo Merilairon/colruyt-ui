@@ -36,7 +36,7 @@
 			>
 				<MinusOutline class="h-3 w-3" />
 			</Button>
-			<span class="min-w-6 text-center font-semibold text-gray-900 dark:text-white">
+			<span class="min-w-6 text-center font-semibold text-surface">
 				{quantityInList}
 			</span>
 			<Button

@@ -382,7 +382,7 @@
 		</div>
 	{/if}
 
-	<div class="mt-6 flex flex-col items-end gap-1 text-gray-900 dark:text-white">
+	<div class="mt-6 flex flex-col items-end gap-1 text-surface">
 		<div>{$_('shoppingList.subtotal')}: €{subtotal.toFixed(2)}</div>
 		{#if totalSavings > 0}
 			<div class="text-success-600 dark:text-success-400">

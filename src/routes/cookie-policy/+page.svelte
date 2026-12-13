@@ -24,7 +24,7 @@
 	<title>{$_('legal.cookiePolicy.title')}</title>
 </svelte:head>
 
-<div class="mx-auto flex max-w-3xl flex-col gap-6 text-gray-900 dark:text-white">
+<div class="mx-auto flex max-w-3xl flex-col gap-6 text-surface">
 	<h1 class="text-3xl font-bold">{$_('legal.cookiePolicy.title')}</h1>
 	<p class="text-sm text-gray-500 dark:text-gray-400">{$_('legal.lastUpdated')}</p>
 

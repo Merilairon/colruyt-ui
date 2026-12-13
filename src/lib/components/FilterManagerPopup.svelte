@@ -68,9 +68,7 @@
 {/if}
 <Modal bind:open={managerModal} size="lg">
 	<div class="flex flex-col space-y-6">
-		<h3 class="mb-4 text-center text-xl font-medium text-gray-900 dark:text-white">
-			Manage filters
-		</h3>
+		<h3 class="mb-4 text-center text-xl font-medium text-surface">Manage filters</h3>
 		{#if $filters.length === 0}
 			<h4 class="flex flex-col items-center justify-center">No filters added yet</h4>
 		{:else}

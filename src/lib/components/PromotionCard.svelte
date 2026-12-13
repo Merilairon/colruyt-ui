@@ -18,7 +18,7 @@
 		</div>
 		<div class="px-5 pb-5">
 			<div>
-				<h5 class="text-center text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
+				<h5 class="text-center text-xl font-semibold tracking-tight text-surface">
 					{#if promotion.promotionTexts && promotion.promotionTexts.length > 0}
 						{promotion.promotionTexts[0]?.text}
 					{:else if promotion.seoBrandList}

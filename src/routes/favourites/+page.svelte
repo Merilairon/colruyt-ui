@@ -50,7 +50,7 @@
 </script>
 
 {#if $favourites.length === 0}
-	<div class="text-center text-gray-900 dark:text-white">Add some favourites to see them here</div>
+	<div class="text-center text-surface">Add some favourites to see them here</div>
 {:else}
 	<StateDisplay
 		loading={!doneFetching && filteredProducts.length === 0}
@@ -60,13 +60,13 @@
 
 	{#if filteredProducts.length > 0}
 		<div class="mb-4 flex flex-col items-center justify-center gap-2">
-			<div class="text-sm text-gray-700 dark:text-gray-400">
+			<div class="text-sm text-muted">
 				{$_('pagination.showing')}
-				<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.start}</span>
+				<span class="font-semibold text-surface">{paginationStatus.start}</span>
 				{$_('pagination.to')}
-				<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.end}</span>
+				<span class="font-semibold text-surface">{paginationStatus.end}</span>
 				{$_('pagination.of')}
-				<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.total}</span>
+				<span class="font-semibold text-surface">{paginationStatus.total}</span>
 				{$_('pagination.entries')}
 			</div>
 		</div>
@@ -80,13 +80,13 @@
 		</div>
 
 		<div class="mb-4 flex flex-col items-center justify-center gap-2">
-			<div class="text-sm text-gray-700 dark:text-gray-400">
+			<div class="text-sm text-muted">
 				{$_('pagination.showing')}
-				<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.start}</span>
+				<span class="font-semibold text-surface">{paginationStatus.start}</span>
 				{$_('pagination.to')}
-				<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.end}</span>
+				<span class="font-semibold text-surface">{paginationStatus.end}</span>
 				{$_('pagination.of')}
-				<span class="font-semibold text-gray-900 dark:text-white">{paginationStatus.total}</span>
+				<span class="font-semibold text-surface">{paginationStatus.total}</span>
 				{$_('pagination.entries')}
 			</div>
 

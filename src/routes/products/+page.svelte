@@ -133,7 +133,7 @@
 	<div class="loading-state animate-pulse">
 		<div class="text-center">
 			{#if savedSearchValue}
-				<span class="font-semibold text-gray-900 dark:text-white">No results found</span>
+				<span class="font-semibold text-surface">No results found</span>
 			{:else}
 				<Spinner />
 			{/if}
@@ -141,13 +141,13 @@
 	</div>
 {:else}
 	<div class="mb-4 flex flex-col items-center justify-center gap-2">
-		<div class="text-sm text-gray-700 dark:text-gray-400">
+		<div class="text-sm text-muted">
 			{$_('pagination.showing')}
-			<span class="font-semibold text-gray-900 dark:text-white">{helper.start}</span>
+			<span class="font-semibold text-surface">{helper.start}</span>
 			{$_('pagination.to')}
-			<span class="font-semibold text-gray-900 dark:text-white">{helper.end}</span>
+			<span class="font-semibold text-surface">{helper.end}</span>
 			{$_('pagination.of')}
-			<span class="font-semibold text-gray-900 dark:text-white">{helper.total}</span>
+			<span class="font-semibold text-surface">{helper.total}</span>
 			{$_('pagination.entries')}
 		</div>
 	</div>
@@ -159,13 +159,13 @@
 		{/each}
 	</div>
 	<div class="mb-4 flex flex-col items-center justify-center gap-2">
-		<div class="text-sm text-gray-700 dark:text-gray-400">
+		<div class="text-sm text-muted">
 			{$_('pagination.showing')}
-			<span class="font-semibold text-gray-900 dark:text-white">{helper.start}</span>
+			<span class="font-semibold text-surface">{helper.start}</span>
 			{$_('pagination.to')}
-			<span class="font-semibold text-gray-900 dark:text-white">{helper.end}</span>
+			<span class="font-semibold text-surface">{helper.end}</span>
 			{$_('pagination.of')}
-			<span class="font-semibold text-gray-900 dark:text-white">{helper.total}</span>
+			<span class="font-semibold text-surface">{helper.total}</span>
 			{$_('pagination.entries')}
 		</div>
 

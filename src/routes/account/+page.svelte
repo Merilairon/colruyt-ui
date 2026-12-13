@@ -123,7 +123,7 @@
 	<title>{$_('account.title')}</title>
 </svelte:head>
 
-<div class="mx-auto flex max-w-xl flex-col gap-8 text-gray-900 dark:text-white">
+<div class="mx-auto flex max-w-xl flex-col gap-8 text-surface">
 	<h1 class="text-3xl font-bold">{$_('account.title')}</h1>
 
 	{#if $authState.isLoading}
@@ -212,7 +212,7 @@
 			<h2 class="mb-2 text-xl font-semibold text-danger-600 dark:text-danger-400">
 				{$_('account.dangerZone')}
 			</h2>
-			<p class="mb-4 text-sm text-gray-700 dark:text-gray-400">
+			<p class="mb-4 text-sm text-muted">
 				{$_('account.deleteWarning')}
 			</p>
 			<Button color="red" class="cursor-pointer" onclick={openConfirm}>
@@ -224,7 +224,7 @@
 
 <Modal bind:open={confirmModal} size="sm" title={$_('account.deleteButton')}>
 	<div class="flex flex-col space-y-4">
-		<p class="text-sm text-gray-700 dark:text-gray-400">
+		<p class="text-sm text-muted">
 			{$_('account.deleteConfirmPrompt', { values: { word: CONFIRM_WORD } })}
 		</p>
 		{#if deleteError}
