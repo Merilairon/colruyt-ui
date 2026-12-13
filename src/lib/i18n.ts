@@ -1,12 +1,11 @@
 import { register, init, getLocaleFromNavigator } from 'svelte-i18n';
-
-const defaultLocale = 'en';
+import { normalizeLocale, FALLBACK_LOCALE } from './normalizeLocale';
 
 register('en', () => import('../locales/en.json'));
 register('fr', () => import('../locales/fr.json'));
 register('nl', () => import('../locales/nl.json'));
 
 init({
-	fallbackLocale: defaultLocale,
-	initialLocale: getLocaleFromNavigator()?.slice(0, 2)
+	fallbackLocale: FALLBACK_LOCALE,
+	initialLocale: normalizeLocale(getLocaleFromNavigator())
 });
