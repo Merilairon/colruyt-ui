@@ -189,7 +189,11 @@ export async function getAccessToken(options?: GetAccessTokenOptions): Promise<s
 	if (!browser || !client) return undefined;
 	try {
 		const token = await client.getTokenSilently({ cacheMode: options?.cacheMode });
-		scheduleProactiveRefresh(token);
+		// An undefined token means Auth0 returned an opaque (non-JWT) access token;
+		// there is no expiry to decode, so no proactive renewal can be scheduled.
+		if (token) {
+			scheduleProactiveRefresh(token);
+		}
 		return token;
 	} catch (error) {
 		console.error('Failed to get Auth0 access token', error);
