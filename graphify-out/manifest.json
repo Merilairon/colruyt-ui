@@ -1,0 +1,792 @@
+{
+  "/home/baetensjan/Projects/colruyt-ui/vite.config.ts": {
+    "mtime": 1797172844.4227593,
+    "ast_hash": "e74ea1e13ae5193a8f4cacaed0346ccc",
+    "semantic_hash": "e74ea1e13ae5193a8f4cacaed0346ccc"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/vitest.config.ts": {
+    "mtime": 1797173036.6746833,
+    "ast_hash": "b5c79c1b3c7bab0cd167d6bb92b181d9",
+    "semantic_hash": "b5c79c1b3c7bab0cd167d6bb92b181d9"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/tsconfig.json": {
+    "mtime": 1797173092.6302285,
+    "ast_hash": "64142b5dca22a5a24b4c3aeb76764539",
+    "semantic_hash": "64142b5dca22a5a24b4c3aeb76764539"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/vite.e2e.config.ts": {
+    "mtime": 1797176040.3193586,
+    "ast_hash": "4ee505c20fa73e8cc9af8c5b0eb78983",
+    "semantic_hash": "4ee505c20fa73e8cc9af8c5b0eb78983"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/playwright.config.ts": {
+    "mtime": 1797176410.1885011,
+    "ast_hash": "b62f03670b5678c420e4f35d69de32f5",
+    "semantic_hash": "b62f03670b5678c420e4f35d69de32f5"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/renovate.json": {
+    "mtime": 1797176414.8764398,
+    "ast_hash": "59456ef161fab530e4adfd944bef42df",
+    "semantic_hash": "59456ef161fab530e4adfd944bef42df"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/setupTests.ts": {
+    "mtime": 1797177564.6613255,
+    "ast_hash": "1d3e023083f259a279e5e428c70efdbf",
+    "semantic_hash": "1d3e023083f259a279e5e428c70efdbf"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/eslint.config.js": {
+    "mtime": 1797177821.9459746,
+    "ast_hash": "57df7f0b44fc31f1f3fb09dfa2f2b888",
+    "semantic_hash": "57df7f0b44fc31f1f3fb09dfa2f2b888"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/package.json": {
+    "mtime": 1797178730.099921,
+    "ast_hash": "fb3ce9875f3ab7701708a24fb9d6f75e",
+    "semantic_hash": "fb3ce9875f3ab7701708a24fb9d6f75e"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vscode/settings.json": {
+    "mtime": 1784366679.4704995,
+    "ast_hash": "c855a3a39eafef6d5af70842ecaf98e0",
+    "semantic_hash": "c855a3a39eafef6d5af70842ecaf98e0"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/env.ts": {
+    "mtime": 1796920467.8493109,
+    "ast_hash": "bbf8d7683b867980bdfcba96eb8f8db6",
+    "semantic_hash": "bbf8d7683b867980bdfcba96eb8f8db6"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/params.ts": {
+    "mtime": 1796920476.915204,
+    "ast_hash": "5eeade0cb1f8543caaeb9d1c0d7d1e9b",
+    "semantic_hash": "5eeade0cb1f8543caaeb9d1c0d7d1e9b"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/app.d.ts": {
+    "mtime": 1797173159.5754845,
+    "ast_hash": "ddda3a9411502ba082b34e2c5753af4b",
+    "semantic_hash": "ddda3a9411502ba082b34e2c5753af4b"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/hooks.server.ts": {
+    "mtime": 1797180166.0074213,
+    "ast_hash": "d8a2091611699734d14a9cbe1e44d322",
+    "semantic_hash": "d8a2091611699734d14a9cbe1e44d322"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/__mocks__/app-paths.ts": {
+    "mtime": 1785663303.215699,
+    "ast_hash": "cd84c6d14b6ba4fe11af246ceadc5897",
+    "semantic_hash": "cd84c6d14b6ba4fe11af246ceadc5897"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/__mocks__/app-env.ts": {
+    "mtime": 1784366679.4711614,
+    "ast_hash": "9d052ea4cea3f65f6b370ff779268f03",
+    "semantic_hash": "9d052ea4cea3f65f6b370ff779268f03"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/__mocks__/app-env-public.ts": {
+    "mtime": 1797172476.3880615,
+    "ast_hash": "9e220cbf77612bd18c385a1cf67219d4",
+    "semantic_hash": "9e220cbf77612bd18c385a1cf67219d4"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/debounce.test.ts": {
+    "mtime": 1784366679.4713445,
+    "ast_hash": "a3a7bfd5571d9d58e31e1824f5725e19",
+    "semantic_hash": "a3a7bfd5571d9d58e31e1824f5725e19"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/debounce.ts": {
+    "mtime": 1785322685.0458655,
+    "ast_hash": "3355e6c8e7aae9f28739facd76d75450",
+    "semantic_hash": "3355e6c8e7aae9f28739facd76d75450"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/slugify.test.ts": {
+    "mtime": 1784366679.4713445,
+    "ast_hash": "96a06e6ffe8bea3b0263c874e051223f",
+    "semantic_hash": "96a06e6ffe8bea3b0263c874e051223f"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/slugify.ts": {
+    "mtime": 1796920476.8897054,
+    "ast_hash": "c04d2cce1907e9d69b6f49ada2b08df8",
+    "semantic_hash": "c04d2cce1907e9d69b6f49ada2b08df8"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/pricing.ts": {
+    "mtime": 1785497297.8839483,
+    "ast_hash": "d5723ae0c74229fa6ef113d8cd0e7ea0",
+    "semantic_hash": "d5723ae0c74229fa6ef113d8cd0e7ea0"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/pricing.test.ts": {
+    "mtime": 1785497344.632284,
+    "ast_hash": "61e86c9e8f9ad1f7c4c546e9f6ab0c2c",
+    "semantic_hash": "61e86c9e8f9ad1f7c4c546e9f6ab0c2c"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/image.ts": {
+    "mtime": 1785662348.3535414,
+    "ast_hash": "2c773d0a5e11e591aaa5f12987077f5e",
+    "semantic_hash": "2c773d0a5e11e591aaa5f12987077f5e"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/image.test.ts": {
+    "mtime": 1785662352.6493485,
+    "ast_hash": "a73d49eac954f20e700a1b88de4250e9",
+    "semantic_hash": "a73d49eac954f20e700a1b88de4250e9"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/normalizeLocale.test.ts": {
+    "mtime": 1797174300.542967,
+    "ast_hash": "52f7f0a7e9291c776fe3700bf8dc605c",
+    "semantic_hash": "52f7f0a7e9291c776fe3700bf8dc605c"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/i18n.ts": {
+    "mtime": 1797174311.3049603,
+    "ast_hash": "9f5c982fae9a7cc80d6d68ac402ad825",
+    "semantic_hash": "9f5c982fae9a7cc80d6d68ac402ad825"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/normalizeLocale.ts": {
+    "mtime": 1797176040.3062932,
+    "ast_hash": "ec2ed772232debf3cffbab9d116901c2",
+    "semantic_hash": "ec2ed772232debf3cffbab9d116901c2"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/Share.svelte": {
+    "mtime": 1797172591.5767632,
+    "ast_hash": "a5d87a75820074390fd7f59c99f1f5c5",
+    "semantic_hash": "a5d87a75820074390fd7f59c99f1f5c5"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/SkeletonCard.test.ts": {
+    "mtime": 1797173613.585251,
+    "ast_hash": "c046c6ccef6bf6177bdaedab0e3d584a",
+    "semantic_hash": "c046c6ccef6bf6177bdaedab0e3d584a"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/FilterManagerPopup.svelte": {
+    "mtime": 1797173746.100683,
+    "ast_hash": "bd27c6b05839fec9972d76dcdd4f8f8a",
+    "semantic_hash": "bd27c6b05839fec9972d76dcdd4f8f8a"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/EditFilterPopup.svelte": {
+    "mtime": 1797173713.2160733,
+    "ast_hash": "729b800488afa558d05a5baed22f206a",
+    "semantic_hash": "729b800488afa558d05a5baed22f206a"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/FilterPopup.svelte": {
+    "mtime": 1797173713.2168345,
+    "ast_hash": "2b82310e171a7e3c6d26f13f0911f625",
+    "semantic_hash": "2b82310e171a7e3c6d26f13f0911f625"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/StateDisplay.svelte": {
+    "mtime": 1797173713.218934,
+    "ast_hash": "3cb6c85553d9558def1a936439e821de",
+    "semantic_hash": "3cb6c85553d9558def1a936439e821de"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/StateDisplay.test.ts": {
+    "mtime": 1797177564.5135126,
+    "ast_hash": "93e1085a9dca4efefd1e5d5ad5c1a206",
+    "semantic_hash": "93e1085a9dca4efefd1e5d5ad5c1a206"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/CookieNotice.test.ts": {
+    "mtime": 1797177564.513616,
+    "ast_hash": "7e12b613c4c0143ef993ef6e09ac0b36",
+    "semantic_hash": "7e12b613c4c0143ef993ef6e09ac0b36"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/CookieNotice.svelte": {
+    "mtime": 1797180123.1573584,
+    "ast_hash": "1733957c7a3254e9300a83ed5622d5c8",
+    "semantic_hash": "1733957c7a3254e9300a83ed5622d5c8"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/ProductCard.svelte": {
+    "mtime": 1797180123.1574063,
+    "ast_hash": "2a516c2c289db01347ede454139d13df",
+    "semantic_hash": "2a516c2c289db01347ede454139d13df"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/ProductsOverview.svelte": {
+    "mtime": 1797180123.1574624,
+    "ast_hash": "d51dd0cac3517bcb683b56501e5e0039",
+    "semantic_hash": "d51dd0cac3517bcb683b56501e5e0039"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/PromotionCard.svelte": {
+    "mtime": 1797180123.1575086,
+    "ast_hash": "93d0c61603b51e3acd794f9fb7b8beb4",
+    "semantic_hash": "93d0c61603b51e3acd794f9fb7b8beb4"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/ShoppingListControls.svelte": {
+    "mtime": 1797180123.157542,
+    "ast_hash": "ad1f2ec95e2452c4c5efd558b6817db3",
+    "semantic_hash": "ad1f2ec95e2452c4c5efd558b6817db3"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/SkeletonCard.svelte": {
+    "mtime": 1797180123.157542,
+    "ast_hash": "fa5a529b66f72b45986310dd0aeeffee",
+    "semantic_hash": "fa5a529b66f72b45986310dd0aeeffee"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/layout/ToastStack.svelte": {
+    "mtime": 1797176040.3107781,
+    "ast_hash": "cc7c2354d6e5bfcb1d81e76a83805531",
+    "semantic_hash": "cc7c2354d6e5bfcb1d81e76a83805531"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/layout/registerServiceWorker.ts": {
+    "mtime": 1797176040.3108187,
+    "ast_hash": "26892799f82fe4489955cbdf381dbd9f",
+    "semantic_hash": "26892799f82fe4489955cbdf381dbd9f"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/layout/ScrollToTop.svelte": {
+    "mtime": 1797180123.1576452,
+    "ast_hash": "129c19975204a3f3bf552f79ce937c36",
+    "semantic_hash": "129c19975204a3f3bf552f79ce937c36"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/layout/SiteFooter.svelte": {
+    "mtime": 1797180123.1576924,
+    "ast_hash": "981ba3286677a2fd95c61e1e05eb4480",
+    "semantic_hash": "981ba3286677a2fd95c61e1e05eb4480"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/layout/SiteNavbar.svelte": {
+    "mtime": 1797180123.157741,
+    "ast_hash": "4fdd80c9d19e3b983b516837e055ad8e",
+    "semantic_hash": "4fdd80c9d19e3b983b516837e055ad8e"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/shopping-list/lineItem.ts": {
+    "mtime": 1797174156.2819521,
+    "ast_hash": "0cd26e17969ec2a1a5676aaf31d7e3f4",
+    "semantic_hash": "0cd26e17969ec2a1a5676aaf31d7e3f4"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/shopping-list/ShoppingListLines.svelte": {
+    "mtime": 1797180123.1577966,
+    "ast_hash": "baab272522cf7ccd0b4875e03475651c",
+    "semantic_hash": "baab272522cf7ccd0b4875e03475651c"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/shopping-list/ShoppingListTotals.svelte": {
+    "mtime": 1797180123.1578467,
+    "ast_hash": "40e965385d5fa66c4e48d4702d339737",
+    "semantic_hash": "40e965385d5fa66c4e48d4702d339737"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/account/AccountPasswordSection.svelte": {
+    "mtime": 1797174199.4877646,
+    "ast_hash": "6ca9a977172eb019a9f019f3bc945bd7",
+    "semantic_hash": "6ca9a977172eb019a9f019f3bc945bd7"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/account/AccountEmailSection.svelte": {
+    "mtime": 1797174199.4996126,
+    "ast_hash": "cb2177de6ccb2c5c80d1e4defc4fb61f",
+    "semantic_hash": "cb2177de6ccb2c5c80d1e4defc4fb61f"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/account/AccountDangerZone.svelte": {
+    "mtime": 1797174199.8538837,
+    "ast_hash": "fc3635b67f25a266fe8c2e71f0cbc10a",
+    "semantic_hash": "fc3635b67f25a266fe8c2e71f0cbc10a"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/components/product-detail/PriceHistoryChart.svelte": {
+    "mtime": 1797174228.089113,
+    "ast_hash": "0a35c66a816ab3a2fb616be792b3cdf5",
+    "semantic_hash": "0a35c66a816ab3a2fb616be792b3cdf5"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/auth/auth.test.ts": {
+    "mtime": 1790708051.936154,
+    "ast_hash": "49f4ed1461f2b0f4bf03be4dd9696c3c",
+    "semantic_hash": "49f4ed1461f2b0f4bf03be4dd9696c3c"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/auth/auth.ts": {
+    "mtime": 1797172530.108049,
+    "ast_hash": "23758a651e754febb8e54204f509403b",
+    "semantic_hash": "23758a651e754febb8e54204f509403b"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/api/me.ts": {
+    "mtime": 1790707325.1537294,
+    "ast_hash": "988e5a90998dd275af4106d8c5a1b0f6",
+    "semantic_hash": "988e5a90998dd275af4106d8c5a1b0f6"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/api/me.test.ts": {
+    "mtime": 1797172934.1643069,
+    "ast_hash": "2653a84af06e75ef50dcaf2af0afe540",
+    "semantic_hash": "2653a84af06e75ef50dcaf2af0afe540"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/api/client.ts": {
+    "mtime": 1797172934.1651642,
+    "ast_hash": "772fefca82e216c2b2c64b01cec4db73",
+    "semantic_hash": "772fefca82e216c2b2c64b01cec4db73"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/lib/api/client.test.ts": {
+    "mtime": 1797172934.1660144,
+    "ast_hash": "1d328e3e0c1574caf85d82ab7b919e5d",
+    "semantic_hash": "1d328e3e0c1574caf85d82ab7b919e5d"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/locales/en.json": {
+    "mtime": 1797174047.8240752,
+    "ast_hash": "c369c436c96bb80e6f2639f1e7a646b6",
+    "semantic_hash": "c369c436c96bb80e6f2639f1e7a646b6"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/locales/fr.json": {
+    "mtime": 1797174053.9510016,
+    "ast_hash": "b7a4f86cdb1b35908387568943ba4725",
+    "semantic_hash": "b7a4f86cdb1b35908387568943ba4725"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/locales/nl.json": {
+    "mtime": 1797174058.22795,
+    "ast_hash": "fa001d0136d06f5bace2c5b913a1060b",
+    "semantic_hash": "fa001d0136d06f5bace2c5b913a1060b"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/+layout.svelte": {
+    "mtime": 1797180123.1578984,
+    "ast_hash": "655b748920ccc0613377117845ee4c5b",
+    "semantic_hash": "655b748920ccc0613377117845ee4c5b"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/+page.svelte": {
+    "mtime": 1797180123.1579483,
+    "ast_hash": "b502c62e509719ba45680ed8e6084dfc",
+    "semantic_hash": "b502c62e509719ba45680ed8e6084dfc"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/+layout.ts": {
+    "mtime": 1797180460.3935492,
+    "ast_hash": "fca92652203b670e2e8c6da46a9156c5",
+    "semantic_hash": "fca92652203b670e2e8c6da46a9156c5"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/changes/+page.svelte": {
+    "mtime": 1797180123.1579874,
+    "ast_hash": "627d55a0fbbca72cd6e10570f5cf7771",
+    "semantic_hash": "627d55a0fbbca72cd6e10570f5cf7771"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/favourites/+page.svelte": {
+    "mtime": 1797180123.1580312,
+    "ast_hash": "0f1f3616793661ee5afc246cb13105ed",
+    "semantic_hash": "0f1f3616793661ee5afc246cb13105ed"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/products/+page.svelte": {
+    "mtime": 1797180123.1580753,
+    "ast_hash": "208ee20a43d35fa4f3a26a1bc072292f",
+    "semantic_hash": "208ee20a43d35fa4f3a26a1bc072292f"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/products/[slug]/+page.svelte": {
+    "mtime": 1797180123.158119,
+    "ast_hash": "3f42c652e961c0131c8c00607e4c4e25",
+    "semantic_hash": "3f42c652e961c0131c8c00607e4c4e25"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/promotions/+page.svelte": {
+    "mtime": 1797180123.1581748,
+    "ast_hash": "6360815cb41501d4e3acf6d8d1a7a0ca",
+    "semantic_hash": "6360815cb41501d4e3acf6d8d1a7a0ca"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/promotions/[slug]/+page.svelte": {
+    "mtime": 1797180123.158215,
+    "ast_hash": "b291974e8fa093826365c9b5506c36a3",
+    "semantic_hash": "b291974e8fa093826365c9b5506c36a3"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/shopping-list/+page.test.ts": {
+    "mtime": 1797177564.5137346,
+    "ast_hash": "4a24327edb27bad7fbc12f2292da9335",
+    "semantic_hash": "4a24327edb27bad7fbc12f2292da9335"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/shopping-list/+page.svelte": {
+    "mtime": 1797180123.1582603,
+    "ast_hash": "6116627595d6de5721e256b2ed175933",
+    "semantic_hash": "6116627595d6de5721e256b2ed175933"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/auth/callback/+page.ts": {
+    "mtime": 1785656190.7643068,
+    "ast_hash": "e026919dfd81594eeb3f7d17d4152c7e",
+    "semantic_hash": "e026919dfd81594eeb3f7d17d4152c7e"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/auth/callback/+page.svelte": {
+    "mtime": 1797180168.5393674,
+    "ast_hash": "7e9fe4982ad6d6f4dd1d9b84e3cadc90",
+    "semantic_hash": "7e9fe4982ad6d6f4dd1d9b84e3cadc90"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/account/+page.ts": {
+    "mtime": 1785656859.0153375,
+    "ast_hash": "94681cda492d450698e7dd7dbaedbf8d",
+    "semantic_hash": "94681cda492d450698e7dd7dbaedbf8d"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/account/+page.svelte": {
+    "mtime": 1797180166.2490811,
+    "ast_hash": "2a265cdfa2b0f42309f535cfae7428a1",
+    "semantic_hash": "2a265cdfa2b0f42309f535cfae7428a1"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/privacy-policy/+page.svelte": {
+    "mtime": 1797173713.2275734,
+    "ast_hash": "2cc192cb2a3ee6f0d42f313f889cd5c6",
+    "semantic_hash": "2cc192cb2a3ee6f0d42f313f889cd5c6"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/cookie-policy/+page.svelte": {
+    "mtime": 1797173713.2282443,
+    "ast_hash": "daffe4a3036090a5d76190c2953e9eb1",
+    "semantic_hash": "daffe4a3036090a5d76190c2953e9eb1"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/routes/terms-of-service/+page.svelte": {
+    "mtime": 1797173713.2289357,
+    "ast_hash": "c87cd9f18ddc02eee8ff45f32754cef3",
+    "semantic_hash": "c87cd9f18ddc02eee8ff45f32754cef3"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/favourite.test.ts": {
+    "mtime": 1785322418.0612884,
+    "ast_hash": "dbc27dfad71122f442ddb54a5ab0de70",
+    "semantic_hash": "dbc27dfad71122f442ddb54a5ab0de70"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/products.test.ts": {
+    "mtime": 1785322862.9524536,
+    "ast_hash": "9f7fbe0c2d482af502e1a72eb4b1cca6",
+    "semantic_hash": "9f7fbe0c2d482af502e1a72eb4b1cca6"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/promotions.test.ts": {
+    "mtime": 1785322885.8205848,
+    "ast_hash": "cc4323ee4eb5938da59fd8a26ab71bce",
+    "semantic_hash": "cc4323ee4eb5938da59fd8a26ab71bce"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/shoppingList.test.ts": {
+    "mtime": 1785317949.265797,
+    "ast_hash": "b614c1a2d0afe5e1fb8e4cde56098d91",
+    "semantic_hash": "b614c1a2d0afe5e1fb8e4cde56098d91"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/cookieConsent.ts": {
+    "mtime": 1796920467.7203124,
+    "ast_hash": "c13f2d8597add546055054b91cdf379a",
+    "semantic_hash": "c13f2d8597add546055054b91cdf379a"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/cookieConsent.test.ts": {
+    "mtime": 1785663142.0612617,
+    "ast_hash": "c266a80b5bcb5b14f6d2f4e26ca0c9d8",
+    "semantic_hash": "c266a80b5bcb5b14f6d2f4e26ca0c9d8"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/favourite.ts": {
+    "mtime": 1797172934.1743853,
+    "ast_hash": "d41d9b48431763acdc22807b397db3ec",
+    "semantic_hash": "d41d9b48431763acdc22807b397db3ec"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/filters.ts": {
+    "mtime": 1797172934.17532,
+    "ast_hash": "85666aed81d1f5f1146c3395c64ae8d1",
+    "semantic_hash": "85666aed81d1f5f1146c3395c64ae8d1"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/products.ts": {
+    "mtime": 1797172934.1759617,
+    "ast_hash": "de4fd285edc4266f40cfd0c0fdde1cf8",
+    "semantic_hash": "de4fd285edc4266f40cfd0c0fdde1cf8"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/promotions.ts": {
+    "mtime": 1797172934.176661,
+    "ast_hash": "cd6afcb11b04be4c6a99e72d4c939c33",
+    "semantic_hash": "cd6afcb11b04be4c6a99e72d4c939c33"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/shoppingList.ts": {
+    "mtime": 1797172934.1775782,
+    "ast_hash": "7f68233f4ab7cc640d005bc20ce81f7e",
+    "semantic_hash": "7f68233f4ab7cc640d005bc20ce81f7e"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/syncedStore.test.ts": {
+    "mtime": 1797172934.1797612,
+    "ast_hash": "f91f084b6b25bd41c7843782016511a3",
+    "semantic_hash": "f91f084b6b25bd41c7843782016511a3"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/connectivity.svelte.ts": {
+    "mtime": 1797176040.3109188,
+    "ast_hash": "3e74d3cc510dc610bd3ed6ecafc1f4e2",
+    "semantic_hash": "3e74d3cc510dc610bd3ed6ecafc1f4e2"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/connectivity.test.ts": {
+    "mtime": 1797176040.310945,
+    "ast_hash": "876f6d34efcb9825ec8b2b2072f6c94a",
+    "semantic_hash": "876f6d34efcb9825ec8b2b2072f6c94a"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/notification.svelte.ts": {
+    "mtime": 1797176040.310969,
+    "ast_hash": "bc8275bcf06ab582201666b79eda31d6",
+    "semantic_hash": "bc8275bcf06ab582201666b79eda31d6"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/notification.test.ts": {
+    "mtime": 1797176040.3110042,
+    "ast_hash": "05d7a9b9148af54e34445ac80ef939d9",
+    "semantic_hash": "05d7a9b9148af54e34445ac80ef939d9"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/stores/syncedStore.ts": {
+    "mtime": 1797176040.3110664,
+    "ast_hash": "c724be8b6314a1104eb0f4016bc40974",
+    "semantic_hash": "c724be8b6314a1104eb0f4016bc40974"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/static/manifest.json": {
+    "mtime": 1796920477.2472,
+    "ast_hash": "f8c3cbbffa12159686bb358a9bed4c4f",
+    "semantic_hash": "f8c3cbbffa12159686bb358a9bed4c4f"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/static/service-worker.js": {
+    "mtime": 1785318312.3442945,
+    "ast_hash": "363dba0dd1cb02376f07e097cb566cd1",
+    "semantic_hash": "363dba0dd1cb02376f07e097cb566cd1"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/static/.well-known/gpc.json": {
+    "mtime": 1784366679.472192,
+    "ast_hash": "7fa6842958aea878169ef93e0e1444aa",
+    "semantic_hash": "7fa6842958aea878169ef93e0e1444aa"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.kilo/agent-manager.json": {
+    "mtime": 1796920475.8802161,
+    "ast_hash": "e75ea8d6942a327d53767421c3cfa02a",
+    "semantic_hash": "e75ea8d6942a327d53767421c3cfa02a"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/e2e/home.spec.ts": {
+    "mtime": 1797176040.318825,
+    "ast_hash": "44f062b4b00269ad75274e67281952d1",
+    "semantic_hash": "44f062b4b00269ad75274e67281952d1"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/e2e/shopping-list.spec.ts": {
+    "mtime": 1797176410.1588502,
+    "ast_hash": "edd7aa49d211ca075ec1528b79f48b7e",
+    "semantic_hash": "edd7aa49d211ca075ec1528b79f48b7e"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/e2e/dark-mode.spec.ts": {
+    "mtime": 1797176410.2054994,
+    "ast_hash": "e95f5f33a7c84179d6b665891e16cb26",
+    "semantic_hash": "e95f5f33a7c84179d6b665891e16cb26"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/e2e/products.spec.ts": {
+    "mtime": 1797176410.2561066,
+    "ast_hash": "23d0879c21b5c682e3d14e14e81ac9ef",
+    "semantic_hash": "23d0879c21b5c682e3d14e14e81ac9ef"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/pnpm-workspace.yaml": {
+    "mtime": 1796917648.2073562,
+    "ast_hash": "c4ea8e7f475b43a08dca815ef7d4af6f",
+    "semantic_hash": "c4ea8e7f475b43a08dca815ef7d4af6f"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/README.md": {
+    "mtime": 1797173416.9998746,
+    "ast_hash": "a0a935bc72adb42e319843aef590c790",
+    "semantic_hash": "a0a935bc72adb42e319843aef590c790"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/src/app.html": {
+    "mtime": 1797180123.1572645,
+    "ast_hash": "908052b84a7d32e98317d35547f704ed",
+    "semantic_hash": "908052b84a7d32e98317d35547f704ed"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/docs/ARCHITECTURE.md": {
+    "mtime": 1785656490.973887,
+    "ast_hash": "dedd88ded468b2ef6ea406ba77495697",
+    "semantic_hash": "dedd88ded468b2ef6ea406ba77495697"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/docs/I18N.md": {
+    "mtime": 1797172591.095582,
+    "ast_hash": "459ad0f2bf2bf43ef0fccd20b5aa6517",
+    "semantic_hash": "459ad0f2bf2bf43ef0fccd20b5aa6517"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/docs/PRICING.md": {
+    "mtime": 1796920476.2902114,
+    "ast_hash": "4a4e31897698239cabd496db3eb5afab",
+    "semantic_hash": "4a4e31897698239cabd496db3eb5afab"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/docs/LOCAL_STORAGE.md": {
+    "mtime": 1785663343.5958052,
+    "ast_hash": "5a5b2693e637ea3e84cd32d0071a7397",
+    "semantic_hash": "5a5b2693e637ea3e84cd32d0071a7397"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/docs/AUTH0.md": {
+    "mtime": 1790708131.684983,
+    "ast_hash": "88bb263f7f91084e5ad29f5990e4f1d2",
+    "semantic_hash": "88bb263f7f91084e5ad29f5990e4f1d2"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/docs/DOCUMENTATION.md": {
+    "mtime": 1797172591.0630004,
+    "ast_hash": "2f8a8d02dcf9a34b142d543ffc7b22ef",
+    "semantic_hash": "2f8a8d02dcf9a34b142d543ffc7b22ef"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/docs/COMPONENTS.md": {
+    "mtime": 1797173417.0048945,
+    "ast_hash": "8dffb2cece4a75bbe0dc076468b1171a",
+    "semantic_hash": "8dffb2cece4a75bbe0dc076468b1171a"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/docs/TECH_DEBT_PLAN.md": {
+    "mtime": 1797176111.3084211,
+    "ast_hash": "4b5b3e558e74453d823338c1aeb35c36",
+    "semantic_hash": "4b5b3e558e74453d823338c1aeb35c36"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/docs/UI_DESIGN.md": {
+    "mtime": 1797180123.1571572,
+    "ast_hash": "6257bd48d71f8a8cf37a29d8b18476b4",
+    "semantic_hash": "6257bd48d71f8a8cf37a29d8b18476b4"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/docs/plan/EXECUTION_PLAN.md": {
+    "mtime": 1797176115.6109693,
+    "ast_hash": "6c23108f498532ba05348909bc48bec7",
+    "semantic_hash": "6c23108f498532ba05348909bc48bec7"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.devin/rules/ponytail.md": {
+    "mtime": 1785316752.0509574,
+    "ast_hash": "c66c27b495e0e8d25bacf8ffeb310bf7",
+    "semantic_hash": "c66c27b495e0e8d25bacf8ffeb310bf7"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/agents-orchestrator.md": {
+    "mtime": 1797172589.7023168,
+    "ast_hash": "b7cc59ad091d44bbb6e89eede9c90853",
+    "semantic_hash": "b7cc59ad091d44bbb6e89eede9c90853"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/design-ui-designer.md": {
+    "mtime": 1797172589.868739,
+    "ast_hash": "39c99a48c455a84fb9bd74f98841591c",
+    "semantic_hash": "39c99a48c455a84fb9bd74f98841591c"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/design-ux-architect.md": {
+    "mtime": 1797172589.9647188,
+    "ast_hash": "4d0bbf292912c1644d8f8d617c1952ca",
+    "semantic_hash": "4d0bbf292912c1644d8f8d617c1952ca"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/design-ux-researcher.md": {
+    "mtime": 1797172590.003313,
+    "ast_hash": "7a52fc99343d5bacc4d474398ed91e3b",
+    "semantic_hash": "7a52fc99343d5bacc4d474398ed91e3b"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-backend-architect.md": {
+    "mtime": 1797172590.0305462,
+    "ast_hash": "6bb7ec68a1e92484d5abf5853948cef1",
+    "semantic_hash": "6bb7ec68a1e92484d5abf5853948cef1"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-code-reviewer.md": {
+    "mtime": 1797172590.0374036,
+    "ast_hash": "8672550616b76b4580c691544cc0ae01",
+    "semantic_hash": "8672550616b76b4580c691544cc0ae01"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-data-visualization-engineer.md": {
+    "mtime": 1797172590.0664167,
+    "ast_hash": "2929dac10e101517f1af0d0abe88127d",
+    "semantic_hash": "2929dac10e101517f1af0d0abe88127d"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-database-reliability-engineer.md": {
+    "mtime": 1797172590.091312,
+    "ast_hash": "f7e7559e8faf17ef504b729d446bd253",
+    "semantic_hash": "f7e7559e8faf17ef504b729d446bd253"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-devops-automator.md": {
+    "mtime": 1797172590.1293113,
+    "ast_hash": "1a5cf964af870f46e50309074cbd3906",
+    "semantic_hash": "1a5cf964af870f46e50309074cbd3906"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-frontend-developer.md": {
+    "mtime": 1797172590.2511284,
+    "ast_hash": "8ebec6ab8619dd17987bc87050f7f828",
+    "semantic_hash": "8ebec6ab8619dd17987bc87050f7f828"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-git-workflow-master.md": {
+    "mtime": 1797172590.2633097,
+    "ast_hash": "83d487c669fd5f43435f0bb719a3e60f",
+    "semantic_hash": "83d487c669fd5f43435f0bb719a3e60f"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-i18n-engineer.md": {
+    "mtime": 1797172590.3292298,
+    "ast_hash": "8cbea1785d2b29a9f44ada29ccad9686",
+    "semantic_hash": "8cbea1785d2b29a9f44ada29ccad9686"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-identity-access-engineer.md": {
+    "mtime": 1797172590.3763084,
+    "ast_hash": "035f76ff3829d49726a7a7414f35f53c",
+    "semantic_hash": "035f76ff3829d49726a7a7414f35f53c"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-knowledge-graph-engineer.md": {
+    "mtime": 1797172590.4132276,
+    "ast_hash": "f0696d176b20b2798d29c8ec3ecb7ed0",
+    "semantic_hash": "f0696d176b20b2798d29c8ec3ecb7ed0"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-minimal-change-engineer.md": {
+    "mtime": 1797172590.4463074,
+    "ast_hash": "0a589ef3d8268a6be59f8f5fe5327642",
+    "semantic_hash": "0a589ef3d8268a6be59f8f5fe5327642"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-realtime-collaboration-engineer.md": {
+    "mtime": 1797172590.4746127,
+    "ast_hash": "8b15c875d37a8dd672d494f22aaef2d7",
+    "semantic_hash": "8b15c875d37a8dd672d494f22aaef2d7"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-software-architect.md": {
+    "mtime": 1797172590.485305,
+    "ast_hash": "206f30a994237e86443ba5797eff2494",
+    "semantic_hash": "206f30a994237e86443ba5797eff2494"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/engineering-technical-writer.md": {
+    "mtime": 1797172590.5210228,
+    "ast_hash": "270b3458e2ce9f97afd8d05e6da5453d",
+    "semantic_hash": "270b3458e2ce9f97afd8d05e6da5453d"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/game-designer.md": {
+    "mtime": 1797172590.5363064,
+    "ast_hash": "39845a30cf97952044adf02cd83edfe3",
+    "semantic_hash": "39845a30cf97952044adf02cd83edfe3"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/narrative-designer.md": {
+    "mtime": 1797172590.5743675,
+    "ast_hash": "87b3ecae3c0481224fa98b5d35df72c5",
+    "semantic_hash": "87b3ecae3c0481224fa98b5d35df72c5"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/product-manager.md": {
+    "mtime": 1797172590.6342103,
+    "ast_hash": "46c56691dc5344652308da8f8db62652",
+    "semantic_hash": "46c56691dc5344652308da8f8db62652"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/product-sprint-prioritizer.md": {
+    "mtime": 1797172590.649377,
+    "ast_hash": "4f753ae927c7799ad52841c24d48d7ff",
+    "semantic_hash": "4f753ae927c7799ad52841c24d48d7ff"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/project-assistant.md": {
+    "mtime": 1793875891.4857624,
+    "ast_hash": "ab5b01aeab73ec10a3fa617e98720f43",
+    "semantic_hash": "ab5b01aeab73ec10a3fa617e98720f43"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/project-manager-senior.md": {
+    "mtime": 1797172590.6743047,
+    "ast_hash": "83d35c3f0313f606743ebbd249ed351a",
+    "semantic_hash": "83d35c3f0313f606743ebbd249ed351a"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/security-appsec-engineer.md": {
+    "mtime": 1797172590.725437,
+    "ast_hash": "3753cb5bad42b60a8ee206687f87994f",
+    "semantic_hash": "3753cb5bad42b60a8ee206687f87994f"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/security-architect.md": {
+    "mtime": 1797172590.7537966,
+    "ast_hash": "eb1fbaaa48b3a6d929b8c170ffafcace",
+    "semantic_hash": "eb1fbaaa48b3a6d929b8c170ffafcace"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/security-penetration-tester.md": {
+    "mtime": 1797172590.7793033,
+    "ast_hash": "56d985c01bd75542b976bde9c44032ac",
+    "semantic_hash": "56d985c01bd75542b976bde9c44032ac"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/specialized-developer-advocate.md": {
+    "mtime": 1797172590.808081,
+    "ast_hash": "5d9dfeed3213eabdc9470b4488131324",
+    "semantic_hash": "5d9dfeed3213eabdc9470b4488131324"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/specialized-mcp-builder.md": {
+    "mtime": 1797172590.8303027,
+    "ast_hash": "2a2792c2db91a6d735645d7030a6c0a8",
+    "semantic_hash": "2a2792c2db91a6d735645d7030a6c0a8"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/support-legal-compliance-checker.md": {
+    "mtime": 1797172590.8559616,
+    "ast_hash": "2212e56ec7939c3b8c21a287cb1878e5",
+    "semantic_hash": "2212e56ec7939c3b8c21a287cb1878e5"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/testing-accessibility-auditor.md": {
+    "mtime": 1797172590.885302,
+    "ast_hash": "0169ba3ec727529ab2144a52a55cb3d2",
+    "semantic_hash": "0169ba3ec727529ab2144a52a55cb3d2"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/testing-api-tester.md": {
+    "mtime": 1797172590.9133017,
+    "ast_hash": "6c7c08c21410e57e86039b20d788fdf1",
+    "semantic_hash": "6c7c08c21410e57e86039b20d788fdf1"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/testing-evidence-collector.md": {
+    "mtime": 1797172590.933944,
+    "ast_hash": "4390dc2b4816c117184ff507117b4a6d",
+    "semantic_hash": "4390dc2b4816c117184ff507117b4a6d"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/testing-performance-benchmarker.md": {
+    "mtime": 1797172590.957388,
+    "ast_hash": "2b0a323151a5172586459125c0d748b7",
+    "semantic_hash": "2b0a323151a5172586459125c0d748b7"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/testing-reality-checker.md": {
+    "mtime": 1797172590.978301,
+    "ast_hash": "fd519f1b5d9f418ddf68b448b6108548",
+    "semantic_hash": "fd519f1b5d9f418ddf68b448b6108548"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.vibe/prompts/testing-test-automation-engineer.md": {
+    "mtime": 1797172591.0050492,
+    "ast_hash": "8da5f6e014101eb59e6d41eeaeb0d556",
+    "semantic_hash": "8da5f6e014101eb59e6d41eeaeb0d556"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/.github/workflows/ci.yml": {
+    "mtime": 1797177085.499331,
+    "ast_hash": "a56fad862c3ba16332418b548d749a83",
+    "semantic_hash": "a56fad862c3ba16332418b548d749a83"
+  },
+  "/home/baetensjan/Projects/colruyt-ui/static/images/colruit-logo.svg": {
+    "mtime": 1784366679.472192,
+    "ast_hash": "fa09977b27a0a096ac8d26b69378bc13",
+    "semantic_hash": "fa09977b27a0a096ac8d26b69378bc13"
+  }
+}
