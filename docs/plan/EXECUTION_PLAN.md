@@ -230,3 +230,7 @@ project-manager-senior owns this file. Tick checkboxes in the master backlog (§
 | 2.3 | 2026-12-13 | 5e7cd50 — `text-surface` (45 uses) and `text-muted` (10 uses) defined once in app.css |
 | 2.4 | 2026-12-13 | e9c6656 — UI_DESIGN.md rewritten for the token system, zero tailwind.config.ts references |
 | 2.5 | 2026-12-13 | e9c6656 — WCAG contrast audit logged in UI_DESIGN.md: text-danger-600, text-surface, text-muted light pass AA; accent/success small-text pairs and dark-mode muted/danger text fail (mostly pre-existing); remediations logged as design tasks |
+| 3.1 | 2026-12-13 | 152a7b0 — layout 333 → 72 lines; SiteNavbar/SiteFooter/ScrollToTop/ToastStack in components/layout/; scroll listener in $effect with cleanup; registerServiceWorker() with updatefound toast (pwa.updateAvailable, en/fr/nl) |
+| 3.2 | 2026-12-13 | 6316b16 — shopping-list 394 → 157, account 251 → 137, products/[slug] 196 → 109 lines; page tests pass unmodified |
+| 3.3 | 2026-12-13 | 8cb60e4 — connectivity + notification migrated to .svelte.ts runes, tests ported (171 green). Persisted stores + syncedStore deliberately stay on the store API (persistence/cross-tab sync via svelte-persisted-store; migration risk > payoff; localStorage shapes unchanged) |
+| 3.4 | 2026-12-13 | ec2a9de + 3150b6f — shared normalizeLocale() (2-letter, en/fr/nl, fallback en) used by hooks.server.ts and i18n.ts; unit tests added |

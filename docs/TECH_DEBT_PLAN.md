@@ -169,10 +169,10 @@ Everything else depends on being able to trust check/test/lint.
 
 ### Phase 3 — Structure & state modernization (P2, independent per item)
 
-- [ ] **3.1 Split the layout (D14).** Extract `Navbar`+footer+speed-dial+toast regions from `+layout.svelte` into `src/lib/components/layout/` components; move the scroll listener into a `$effect` with cleanup and the service-worker registration into a small `registerServiceWorker()` helper with update handling (D15).
-- [ ] **3.2 Slim the big routes (D14).** `shopping-list/+page.svelte` (368) → extract list section + totals + controls components; `account/+page.svelte` (225) and `products/[slug]/+page.svelte` (200) → extract presentational sections. Target: no route file > ~150 lines.
-- [ ] **3.3 Store modernization (D13) — per store, only where it pays.** Migrate one store at a time to `.svelte.ts` `$state`-based modules, starting with the simplest (`connectivity`, `notification`), then `filters`/`favourite`/`cookieConsent` (persisted → keep `svelte-persisted-store` or replicate with `$effect` + `localStorage`). Keep `syncedStore` (server-sync logic, well tested) last and only if the migration of the others proved painless. Port/keep tests as the safety net for each move.
-- [ ] **3.4 Locale normalization (D16).** Share one `normalizeLocale()` (2-letter, fallback `en`) used by both `hooks.server.ts` and `i18n.ts`.
+- [x] **3.1 Split the layout (D14).** Extract `Navbar`+footer+speed-dial+toast regions from `+layout.svelte` into `src/lib/components/layout/` components; move the scroll listener into a `$effect` with cleanup and the service-worker registration into a small `registerServiceWorker()` helper with update handling (D15).
+- [x] **3.2 Slim the big routes (D14).** `shopping-list/+page.svelte` (368) → extract list section + totals + controls components; `account/+page.svelte` (225) and `products/[slug]/+page.svelte` (200) → extract presentational sections. Target: no route file > ~150 lines.
+- [x] **3.3 Store modernization (D13) — per store, only where it pays.** Migrate one store at a time to `.svelte.ts` `$state`-based modules, starting with the simplest (`connectivity`, `notification`), then `filters`/`favourite`/`cookieConsent` (persisted → keep `svelte-persisted-store` or replicate with `$effect` + `localStorage`). Keep `syncedStore` (server-sync logic, well tested) last and only if the migration of the others proved painless. Port/keep tests as the safety net for each move.
+- [x] **3.4 Locale normalization (D16).** Share one `normalizeLocale()` (2-letter, fallback `en`) used by both `hooks.server.ts` and `i18n.ts`.
 
 **Acceptance:** gates still green after each sub-step; no behavior change (this phase is refactoring, not feature work).
 
