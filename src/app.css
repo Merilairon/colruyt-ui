@@ -33,6 +33,65 @@
 	}
 }
 
+/* ApexCharts price-history tooltip. Two upstream quirks make the stock
+   tooltip unreadable: (1) ApexCharts' dark tooltip theme paints a translucent
+   (80% alpha) background that washes out against the chart's gradient fill,
+   and (2) flowbite's chart styles set its text colors with !important rules
+   that reference flowbite theme variables (--color-body, --color-heading,
+   ...) which this app never defines, so they resolve to inherited black.
+   ApexCharts owns this DOM (no utility classes possible from markup), so the
+   override lives here; the `body` prefix outranks ApexCharts' injected
+   stylesheet regardless of load order. The scoped variables let flowbite's
+   own !important rules resolve to readable values instead of fighting them.
+   The chart canvas is always dark-styled, so the tooltip is dark in both
+   color schemes. */
+body .apexcharts-canvas .apexcharts-tooltip.apexcharts-theme-dark {
+	--color-body: var(--color-gray-300);
+	--color-heading: white;
+	--color-light: var(--color-gray-600);
+	--color-default: var(--color-gray-700);
+	--color-neutral-tertiary-medium: var(--color-gray-700);
+	/* The plugin's .dark box rule paints the background with this variable
+	   (!important); an undefined value would resolve to transparent, so it
+	   must resolve to the same opaque surface as the light-mode rule below. */
+	--color-neutral-secondary-medium: var(--color-gray-800);
+	background: var(--color-gray-800);
+	border-color: var(--color-gray-700);
+	box-shadow:
+		0 4px 6px -1px rgb(0 0 0 / 0.2),
+		0 2px 4px -2px rgb(0 0 0 / 0.2);
+}
+/* Flowbite's light-mode value rule is not !important but references an
+   undefined variable, so it loses to this one. */
+body .apexcharts-canvas .apexcharts-tooltip.apexcharts-theme-dark .apexcharts-tooltip-text-y-value {
+	color: white;
+	font-weight: 600;
+}
+
+/* The x-axis date callout (.apexcharts-xaxistooltip) is a sibling of the main
+   tooltip, so the scoped variables above do not reach it. Flowbite's
+   !important rules reference the same undefined variables there, so in dark
+   mode its background resolves to transparent and its light-mode rule paints
+   the box white, clashing with the always-dark chart canvas; the arrow
+   pseudo-elements fall back to currentcolor for the same reason. The scoped
+   variables fix its `color: var(--color-body) !important` text and the
+   arrow color; --color-neutral-secondary-medium feeds the dark-mode
+   background rule. */
+body .apexcharts-canvas .apexcharts-xaxistooltip {
+	--color-body: var(--color-gray-300);
+	--color-neutral-primary-medium: var(--color-gray-800);
+	--color-neutral-secondary-medium: var(--color-gray-800);
+}
+@layer base {
+	/* Flowbite ships `background: white !important` for this box inside
+	   @layer utilities; for !important declarations cascade layers reverse,
+	   so an unlayered !important cannot win. This must sit in the earlier
+	   `base` layer to take the box back from the plugin in light mode. */
+	body .apexcharts-canvas .apexcharts-xaxistooltip {
+		background: var(--color-gray-800) !important;
+	}
+}
+
 /* In-store shelf price label. Grocery pricing is the app's primary signal, so
    prices sit on a yellow tag echoing Colruyt's shelf labels. Dark text on a
    bright tag keeps WCAG AA contrast in both color schemes. */
