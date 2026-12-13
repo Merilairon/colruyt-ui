@@ -56,13 +56,13 @@ A modern, feature-rich web application that provides an enhanced browsing experi
 Make sure you have the following installed before getting started:
 
 - **Node.js** 20 or newer recommended
-- **npm** a recent version compatible with your installed Node.js release
+- **pnpm** 10 or newer (the repository is pnpm-only: lockfile, workspace config, and scripts all assume pnpm)
 
 Verify your versions:
 
 ```bash
 node --version
-npm --version
+pnpm --version
 ```
 
 ---
@@ -79,7 +79,7 @@ npm --version
 2. **Install dependencies:**
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 ---
@@ -89,7 +89,7 @@ npm --version
 Start the local development server with hot-module replacement:
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 The app will be available at `http://localhost:5173` by default.
@@ -97,13 +97,13 @@ The app will be available at `http://localhost:5173` by default.
 To automatically open it in your browser:
 
 ```bash
-npm run dev -- --open
+pnpm dev -- --open
 ```
 
 To run TypeScript type-checking alongside development (in a second terminal):
 
 ```bash
-npm run check:watch
+pnpm check:watch
 ```
 
 ---
@@ -113,13 +113,13 @@ npm run check:watch
 Create an optimized production build:
 
 ```bash
-npm run build
+pnpm build
 ```
 
 Preview the production build locally before deploying:
 
 ```bash
-npm run preview
+pnpm preview
 ```
 
 > **Note:** The build targets Cloudflare via `@sveltejs/adapter-cloudflare` (configured in `vite.config.ts`), so `vite build` is deterministic across platforms. If you need to target a different deployment environment, update the adapter there. See [SvelteKit adapters](https://kit.svelte.dev/docs/adapters) for more information.
@@ -132,10 +132,10 @@ Run the test suite using Vitest:
 
 ```bash
 # Run tests once
-npm test
+pnpm test
 
 # Run tests with an interactive UI
-npm run test:ui
+pnpm test:ui
 ```
 
 Tests are co-located with the source files under `src/` and follow the `*.test.ts` / `*.spec.ts` naming convention. The test environment is JSDOM with `@testing-library/svelte` for component testing.
@@ -147,19 +147,19 @@ Tests are co-located with the source files under `src/` and follow the `*.test.t
 Check for lint and formatting issues:
 
 ```bash
-npm run lint
+pnpm lint
 ```
 
 Auto-fix formatting issues with Prettier:
 
 ```bash
-npm run format
+pnpm format
 ```
 
 Run TypeScript / Svelte type-checking:
 
 ```bash
-npm run check
+pnpm check
 ```
 
 ---
@@ -235,7 +235,7 @@ To deploy manually:
 1. Build the project:
 
    ```bash
-   npm run build
+   pnpm build
    ```
 
 2. Deploy the generated output to Cloudflare Pages using the Cloudflare dashboard or the [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/).
@@ -277,7 +277,7 @@ Contributions are welcome! To get started:
 2. Make your changes, ensuring they pass all checks:
 
    ```bash
-   npm run lint && npm run check && npm test
+   pnpm lint && pnpm check && pnpm test:run
    ```
 
 3. Commit your changes with a descriptive message and open a pull request against `main`.
