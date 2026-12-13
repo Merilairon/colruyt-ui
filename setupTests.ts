@@ -1,7 +1,7 @@
-import { expect } from 'vitest';
-import * as matchers from '@testing-library/jest-dom/matchers';
-
-expect.extend(matchers);
+// The /vitest entry both registers the jest-dom matchers on expect and
+// augments vitest's Assertion type (vitest 5 requires it for
+// toBeInTheDocument/toBeChecked etc. to type-check).
+import '@testing-library/jest-dom/vitest';
 
 // jsdom does not implement matchMedia – provide a minimal stub so that
 // flowbite-svelte components (which rely on Svelte's MediaQuery reactive class)
