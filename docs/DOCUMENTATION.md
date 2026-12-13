@@ -14,6 +14,8 @@ For setup, scripts, and deployment, see the top-level [README.md](../README.md).
 | [PRICING.md](./PRICING.md)             | Promotion and P2 (multi-buy) pricing engine (`src/lib/pricing.ts`) used by the shopping list |
 | [UI_DESIGN.md](./UI_DESIGN.md)         | Design system, Tailwind/Flowbite conventions, component visual patterns, accessibility       |
 | [I18N.md](./I18N.md)                   | `svelte-i18n` setup, usage, and adding new languages                                         |
+| [TECH_DEBT_PLAN.md](./TECH_DEBT_PLAN.md) | Technical-debt audit (2026-12-13) and phased restructuring/CSS roadmap                      |
+| [plan/EXECUTION_PLAN.md](./plan/EXECUTION_PLAN.md) | Prioritized execution plan with agent assignments (sprints, dependencies, acceptance criteria) |
 
 ## Best Practices
 
