@@ -27,6 +27,13 @@ export default tseslint.config(
 		}
 	},
 	{
+		// Svelte 5 runes modules: TypeScript files, parsed with the TS parser.
+		files: ['**/*.svelte.ts'],
+		languageOptions: {
+			parser: tseslint.parser
+		}
+	},
+	{
 		ignores: ['build/', '.svelte-kit/', 'dist/']
 	}
 );

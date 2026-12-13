@@ -1,7 +1,7 @@
 import { browser } from '$app/env';
 import { get, type Readable, type Writable } from 'svelte/store';
 import defaultAuthState, { type AuthState } from '#lib/auth/auth';
-import { notify } from './notification';
+import { notify } from './notification.svelte';
 
 export interface SyncedStoreOptions<T> {
 	/** localStorage-backed writable store used for guest mode and as an optimistic-update cache. */

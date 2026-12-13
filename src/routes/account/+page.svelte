@@ -9,7 +9,7 @@
 	import shoppingList from '../../stores/shoppingList';
 	import favourites from '../../stores/favourite';
 	import filters, { defaultFilters } from '../../stores/filters';
-	import { notify } from '../../stores/notification';
+	import { notify } from '../../stores/notification.svelte';
 	import AccountEmailSection from '#lib/components/account/AccountEmailSection.svelte';
 	import AccountPasswordSection from '#lib/components/account/AccountPasswordSection.svelte';
 	import AccountDangerZone from '#lib/components/account/AccountDangerZone.svelte';

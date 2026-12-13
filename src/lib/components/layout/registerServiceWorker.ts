@@ -1,7 +1,7 @@
 import { dev } from '$app/env';
 import { get } from 'svelte/store';
 import { _ } from 'svelte-i18n';
-import { notify } from '../../../stores/notification';
+import { notify } from '../../../stores/notification.svelte';
 
 /**
  * Registers the PWA service worker and notifies the user when a new version

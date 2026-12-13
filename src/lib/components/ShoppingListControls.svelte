@@ -8,7 +8,7 @@
 		setShoppingListQuantity
 	} from '../../stores/shoppingList';
 	import { getP2Quantity } from '../pricing';
-	import { notify } from '../../stores/notification';
+	import { notify } from '../../stores/notification.svelte';
 
 	let { product } = $props();
 

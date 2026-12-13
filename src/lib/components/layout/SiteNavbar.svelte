@@ -14,7 +14,7 @@
 	import { resolve } from '$app/paths';
 	import { UserCircleSolid } from 'flowbite-svelte-icons';
 	import { fade } from 'svelte/transition';
-	import isOnline from '../../../stores/connectivity';
+	import { isOnline } from '../../../stores/connectivity.svelte';
 	import authState, { login, logout } from '#lib/auth/auth';
 
 	let activeUrl: string = $derived(page.url.pathname);
@@ -180,12 +180,12 @@
 	<div
 		class="flex shrink-0 items-center gap-1.5 text-sm text-gray-700 dark:text-gray-300"
 		aria-live="polite"
-		title={$isOnline ? $_('connectivity.online') : $_('connectivity.offline')}
+		title={isOnline.current ? $_('connectivity.online') : $_('connectivity.offline')}
 	>
 		<span
-			class="h-2.5 w-2.5 rounded-full {$isOnline ? 'bg-success-500' : 'bg-danger-500'}"
+			class="h-2.5 w-2.5 rounded-full {isOnline.current ? 'bg-success-500' : 'bg-danger-500'}"
 			aria-hidden="true"
 		></span>
-		{$isOnline ? $_('connectivity.online') : $_('connectivity.offline')}
+		{isOnline.current ? $_('connectivity.online') : $_('connectivity.offline')}
 	</div>
 {/snippet}
