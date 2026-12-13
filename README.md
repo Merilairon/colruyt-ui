@@ -122,7 +122,7 @@ Preview the production build locally before deploying:
 npm run preview
 ```
 
-> **Note:** The local `build` script uses Windows-specific syntax to set `CF_PAGES=1`. On Cloudflare Pages (Linux), set the build command to `CF_PAGES=1 npm run build` so the Cloudflare Pages adapter is activated correctly. If you need to target a different deployment environment, update the adapter in `svelte.config.js`. See [SvelteKit adapters](https://kit.svelte.dev/docs/adapters) for more information.
+> **Note:** The build targets Cloudflare via `@sveltejs/adapter-cloudflare` (configured in `vite.config.ts`), so `vite build` is deterministic across platforms. If you need to target a different deployment environment, update the adapter there. See [SvelteKit adapters](https://kit.svelte.dev/docs/adapters) for more information.
 
 ---
 
@@ -228,7 +228,7 @@ Translation files are located in `src/locales/`. The active locale can be switch
 
 ## Deployment
 
-This project can be deployed to **Cloudflare Pages**. With the current SvelteKit setup, the deployment target is detected automatically in the Cloudflare environment via `@sveltejs/adapter-auto`.
+This project can be deployed to **Cloudflare Pages**. The deployment target is pinned to Cloudflare via `@sveltejs/adapter-cloudflare`, so builds are deterministic on any platform.
 
 To deploy manually:
 
@@ -244,7 +244,7 @@ For automatic deployments, connect the repository to a Cloudflare Pages project 
 
 | Setting                | Value                      |
 | ---------------------- | -------------------------- |
-| Build command          | `CF_PAGES=1 npm run build` |
+| Build command          | `pnpm build`               |
 | Build output directory | `.svelte-kit/cloudflare`   |
 
 ---
