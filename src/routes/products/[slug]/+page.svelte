@@ -155,10 +155,10 @@
 
 				{#if product.prices?.[0]?.quantityPrice}
 					<div class="mb-4 flex items-center">
-						<span class="text-2xl font-bold text-orange-500 dark:text-orange-500">
+						<span class="text-2xl font-bold text-accent-500 dark:text-accent-500">
 							€{product?.prices?.[0]?.quantityPrice}
 						</span>
-						<span class="ml-2 text-orange-500 dark:text-orange-500">
+						<span class="ml-2 text-accent-500 dark:text-accent-500">
 							incl. VAT from {product?.prices?.[0]?.quantityPriceQuantity}
 						</span>
 					</div>
@@ -176,7 +176,7 @@
 				<A
 					target="_blank"
 					href="https://fic.colruytgroup.com/productinfo/en/algc/{product.technicalArticleNumber}"
-					class="font-medium text-orange-500 hover:underline"
+					class="font-medium text-accent-500 hover:underline"
 				>
 					{$_('page.products.slug.productInfo')}
 				</A>

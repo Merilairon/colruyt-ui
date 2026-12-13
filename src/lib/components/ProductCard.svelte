@@ -79,7 +79,7 @@
 						) / 100}%
 					</Badge>
 					<div class="text-right">
-						<span class="text font-bold text-orange-500 dark:text-orange-500">
+						<span class="text font-bold text-accent-500 dark:text-accent-500">
 							€{product.prices[0]?.quantityPrice}{$_('page.products.from')}{product.prices[0]
 								?.quantityPriceQuantity}
 						</span>
@@ -107,12 +107,12 @@
 		{/if}
 		{#if product.IsNew}
 			<div class="new font-bold">
-				<span class="text-green-500">New</span>
+				<span class="text-success-500">New</span>
 			</div>
 		{/if}
 		{#if product.IsBio}
 			<div class="bio font-bold">
-				<AppleFullOutline class="h-6 w-6 text-green-500" />
+				<AppleFullOutline class="h-6 w-6 text-success-500" />
 			</div>
 		{/if}
 		{#if hasActivePromotion(product)}

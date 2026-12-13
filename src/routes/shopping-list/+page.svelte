@@ -266,7 +266,7 @@
 		<span class="mr-2 text-gray-400 line-through dark:text-gray-500">
 			€{line.basicPrice.toFixed(2)}
 		</span>
-		<span class="font-semibold text-orange-500 dark:text-orange-500">
+		<span class="font-semibold text-accent-500 dark:text-accent-500">
 			€{line.effective.unitPrice.toFixed(2)}
 		</span>
 	{:else}
@@ -305,7 +305,7 @@
 		<span class="mr-2 text-gray-400 line-through dark:text-gray-500">
 			€{line.lineTotalBasic.toFixed(2)}
 		</span>
-		<span class="font-semibold text-orange-500 dark:text-orange-500">
+		<span class="font-semibold text-accent-500 dark:text-accent-500">
 			€{line.lineTotal.toFixed(2)}
 		</span>
 	{:else}
@@ -385,7 +385,7 @@
 	<div class="mt-6 flex flex-col items-end gap-1 text-gray-900 dark:text-white">
 		<div>{$_('shoppingList.subtotal')}: €{subtotal.toFixed(2)}</div>
 		{#if totalSavings > 0}
-			<div class="text-green-600 dark:text-green-400">
+			<div class="text-success-600 dark:text-success-400">
 				{$_('shoppingList.savings')}: -€{totalSavings.toFixed(2)}
 			</div>
 		{/if}

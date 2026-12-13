@@ -7,7 +7,7 @@
 	const { promotion = $bindable() } = $props();
 </script>
 
-<Card class={promotion.topPromo ? 'relative p-4 shadow-orange-500 sm:p-8' : 'relative p-4 sm:p-8'}>
+<Card class={promotion.topPromo ? 'relative p-4 shadow-accent-500 sm:p-8' : 'relative p-4 sm:p-8'}>
 	<a href={resolve(`promotions/${promotion.promotionId}`)} class="mb-4">
 		<div class="card-image">
 			<img
@@ -38,7 +38,7 @@
 			</Badge>
 		</div>
 		<div class="promo-info-right">
-			<span class="text font-bold text-red-700 dark:text-white">
+			<span class="text font-bold text-danger-700 dark:text-white">
 				From {promotion.benefits[0]?.minLimit}
 				{promotion?.benefits[0]?.limitUnit}
 			</span>
@@ -46,7 +46,7 @@
 
 		{#if promotion.topPromo}
 			<div class="top-promo font-bold">
-				<span class="text-orange-500">TOP</span> Promo
+				<span class="text-accent-500">TOP</span> Promo
 			</div>
 		{/if}
 	</a>

@@ -22,4 +22,39 @@
 	--color-primary-700: #eb4f27;
 	--color-primary-800: #cc4522;
 	--color-primary-900: #a5371b;
+
+	/* Semantic tokens. Components reference these names (utility classes and
+	   Flowbite `color` props); a rebrand only edits this block. */
+	--color-accent-50: var(--color-primary-50);
+	--color-accent-100: var(--color-primary-100);
+	--color-accent-200: var(--color-primary-200);
+	--color-accent-300: var(--color-primary-300);
+	--color-accent-400: var(--color-primary-400);
+	--color-accent-500: var(--color-primary-500);
+	--color-accent-600: var(--color-primary-600);
+	--color-accent-700: var(--color-primary-700);
+	--color-accent-800: var(--color-primary-800);
+	--color-accent-900: var(--color-primary-900);
+
+	--color-danger-50: var(--color-red-50);
+	--color-danger-100: var(--color-red-100);
+	--color-danger-200: var(--color-red-200);
+	--color-danger-300: var(--color-red-300);
+	--color-danger-400: var(--color-red-400);
+	--color-danger-500: var(--color-red-500);
+	--color-danger-600: var(--color-red-600);
+	--color-danger-700: var(--color-red-700);
+	--color-danger-800: var(--color-red-800);
+	--color-danger-900: var(--color-red-900);
+
+	--color-success-50: var(--color-green-50);
+	--color-success-100: var(--color-green-100);
+	--color-success-200: var(--color-green-200);
+	--color-success-300: var(--color-green-300);
+	--color-success-400: var(--color-green-400);
+	--color-success-500: var(--color-green-500);
+	--color-success-600: var(--color-green-600);
+	--color-success-700: var(--color-green-700);
+	--color-success-800: var(--color-green-800);
+	--color-success-900: var(--color-green-900);
 }

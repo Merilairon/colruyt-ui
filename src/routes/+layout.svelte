@@ -309,7 +309,7 @@
 		title={$isOnline ? $_('connectivity.online') : $_('connectivity.offline')}
 	>
 		<span
-			class="h-2.5 w-2.5 rounded-full {$isOnline ? 'bg-green-500' : 'bg-red-500'}"
+			class="h-2.5 w-2.5 rounded-full {$isOnline ? 'bg-success-500' : 'bg-danger-500'}"
 			aria-hidden="true"
 		></span>
 		{$isOnline ? $_('connectivity.online') : $_('connectivity.offline')}

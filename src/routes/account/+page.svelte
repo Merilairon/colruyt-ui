@@ -208,8 +208,8 @@
 			</form>
 		</div>
 
-		<div class="rounded-lg border border-red-300 p-4 dark:border-red-700">
-			<h2 class="mb-2 text-xl font-semibold text-red-600 dark:text-red-400">
+		<div class="rounded-lg border border-danger-300 p-4 dark:border-danger-700">
+			<h2 class="mb-2 text-xl font-semibold text-danger-600 dark:text-danger-400">
 				{$_('account.dangerZone')}
 			</h2>
 			<p class="mb-4 text-sm text-gray-700 dark:text-gray-400">
