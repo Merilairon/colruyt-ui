@@ -128,11 +128,11 @@ All tests are colocated `*.test.ts` except `src/routes/shopping-list/shopping-li
 
 Everything else depends on being able to trust check/test/lint.
 
-- [ ] **0.1 Fix vitest env aliases (D1).** In `vitest.config.ts`: add `$app/env` → `src/__mocks__/app-environment.ts` (rename file to `app-env.ts`), add `$app/env/public` → new/renamed `src/__mocks__/app-env-public.ts` exporting the four `PUBLIC_*` vars from `src/env.ts`; remove the `$env/static/public` alias.
-- [ ] **0.2 Fix the 12 svelte-check errors (D2).** In `products/+page.svelte` and `ProductsOverview.svelte`, stop mutating `page.url.searchParams`: build a fresh `URL`/`URLSearchParams` (e.g. `new URL(page.url)`), mutate that, pass to `goto(..., { shallow/replace as today })`. In `auth.ts:192`, guard the `undefined` token before `scheduleProactiveRefresh`.
-- [ ] **0.3 Repair prettier (D3).** Upgrade `prettier-plugin-svelte` to a `getVisitorKeys`-compatible release (verify `prettier --check` on one svelte file), confirm `prettier-plugin-tailwindcss` still loads, then `pnpm format` once and commit the reformat separately from functional changes.
-- [ ] **0.4 Re-run all gates.** `pnpm lint`, `pnpm check`, `pnpm test` (add a `test:run` script alias for CI: `vitest run`), `pnpm build`. All green.
-- [ ] **0.5 Close the migration.** Re-verify the remaining MIGRATION_TASKS.md checklist items (`goto` destinations, 204 handling in `api/me.test.ts`, external `redirect` in `+page.server.ts`) are satisfied, then delete `MIGRATION_TASKS.md` and `TODO.md`.
+- [x] **0.1 Fix vitest env aliases (D1).** In `vitest.config.ts`: add `$app/env` → `src/__mocks__/app-environment.ts` (rename file to `app-env.ts`), add `$app/env/public` → new/renamed `src/__mocks__/app-env-public.ts` exporting the four `PUBLIC_*` vars from `src/env.ts`; remove the `$env/static/public` alias.
+- [x] **0.2 Fix the 12 svelte-check errors (D2).** In `products/+page.svelte` and `ProductsOverview.svelte`, stop mutating `page.url.searchParams`: build a fresh `URL`/`URLSearchParams` (e.g. `new URL(page.url)`), mutate that, pass to `goto(..., { shallow/replace as today })`. In `auth.ts:192`, guard the `undefined` token before `scheduleProactiveRefresh`.
+- [x] **0.3 Repair prettier (D3).** Upgrade `prettier-plugin-svelte` to a `getVisitorKeys`-compatible release (verify `prettier --check` on one svelte file), confirm `prettier-plugin-tailwindcss` still loads, then `pnpm format` once and commit the reformat separately from functional changes.
+- [x] **0.4 Re-run all gates.** `pnpm lint`, `pnpm check`, `pnpm test` (add a `test:run` script alias for CI: `vitest run`), `pnpm build`. All green.
+- [x] **0.5 Close the migration.** Re-verify the remaining MIGRATION_TASKS.md checklist items (`goto` destinations, 204 handling in `api/me.test.ts`, external `redirect` in `+page.server.ts`) are satisfied, then delete `MIGRATION_TASKS.md` and `TODO.md`.
 
 **Acceptance:** all four gates green on a clean checkout; the two stale root docs are gone.
 
