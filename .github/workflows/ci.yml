@@ -38,7 +38,9 @@ jobs:
 
   e2e:
     name: playwright smoke
-    runs-on: ubuntu-latest
+    # ubuntu-latest is 26.04, which Playwright 1.58 has no browser builds for;
+    # stay on 24.04 until the Playwright pin moves past that.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
