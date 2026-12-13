@@ -1,0 +1,26 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended", ":dependencyDashboard", ":prConcurrentLimit10"],
+	"rangeStrategy": "bump",
+	"schedule": ["before 6am on Monday"],
+	"packageRules": [
+		{
+			"description": "Group patch/minor updates of dev tooling into weekly PRs so drift arrives in reviewable pieces",
+			"matchDepTypes": ["devDependencies"],
+			"matchUpdateTypes": ["patch", "minor"],
+			"groupName": "dev tooling (patch/minor)",
+			"schedule": ["before 6am on Monday"]
+		},
+		{
+			"description": "Svelte ecosystem updates touch the same files; review them together",
+			"matchPackagePatterns": ["^svelte", "^@sveltejs/", "^@tailwindcss/", "^flowbite"],
+			"groupName": "svelte & tailwind ecosystem",
+			"schedule": ["before 6am on Monday"]
+		},
+		{
+			"description": "Major version bumps are always individual, pinned PRs",
+			"matchUpdateTypes": ["major"],
+			"groupName": null
+		}
+	]
+}
