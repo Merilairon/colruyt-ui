@@ -23,6 +23,8 @@ test.describe('dark mode', () => {
 test.describe('auth-gated pages', () => {
 	test('account page shows the logged-out notice for guests', async ({ page }) => {
 		await page.goto('/account');
-		await expect(page.getByText(/log in|not logged in/i).first()).toBeVisible();
+		await expect(
+			page.getByRole('main').filter({ hasText: 'You need to be logged in to view this page.' })
+		).toBeVisible();
 	});
 });

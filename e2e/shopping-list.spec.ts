@@ -12,11 +12,7 @@ test.describe('shopping list', () => {
 
 		const firstCard = page.getByRole('link', { name: /View details for/ }).first();
 		await firstCard.waitFor();
-		await firstCard
-			.locator('xpath=ancestor::*[@data-index][1]')
-			.getByRole('button', { name: 'Add', exact: true })
-			.first()
-			.click();
+		await page.getByRole('button', { name: 'Add', exact: true }).first().click();
 
 		await page.goto('/shopping-list');
 		await expect(page.getByRole('button', { name: 'Remove' }).first()).toBeVisible();

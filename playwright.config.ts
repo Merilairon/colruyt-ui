@@ -23,7 +23,7 @@ export default defineConfig({
 		// adapter: adapter-cloudflare emulates workerd in dev, which the e2e
 		// suite does not need, and `vite preview` cannot serve a Cloudflare
 		// build (the adapter's postbuild clears .svelte-kit/output/server).
-		command: 'pnpm exec vite dev --config vite.e2e.config.ts --port 4173',
+		command: 'pnpm exec vite dev --config vite.e2e.config.ts --port 4173 --strictPort',
 		url: 'http://localhost:4173',
 		reuseExistingServer: !process.env.CI,
 		timeout: 120_000

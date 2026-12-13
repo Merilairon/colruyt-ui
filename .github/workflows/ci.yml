@@ -9,6 +9,15 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# The four PUBLIC_* env vars are declared static in src/env.ts and .env is
+# gitignored, so CI provides them explicitly (public values, same as
+# .env.example).
+env:
+  PUBLIC_API_BASE_URL: https://colruyt.merilairon.com/api
+  PUBLIC_AUTH0_DOMAIN: your-tenant.eu.auth0.com
+  PUBLIC_AUTH0_CLIENT_ID: your-auth0-spa-client-id
+  PUBLIC_AUTH0_AUDIENCE: https://colruyt.merilairon.com
+
 jobs:
   quality:
     name: lint, check, test, build
@@ -38,13 +47,18 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Get Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
       - name: Cache Playwright browsers
         uses: actions/cache@v4
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
       - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps chromium
+        run: pnpm exec playwright install chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
+      # System libraries are never cached (fresh runner VM), so always install them.
+      - run: pnpm exec playwright install-deps chromium
       - run: pnpm test:e2e

@@ -3,7 +3,7 @@
 **Date:** 2026-12-13
 **Planned by:** project-manager-senior
 **Source analysis:** [../TECH_DEBT_PLAN.md](../TECH_DEBT_PLAN.md) (debt register D1–D20, phases 0–4)
-**Status:** Executing — Phase 0 complete (2026-12-13), all four gates green and certified
+**Status:** Executed — Phases 0–4 complete (2026-12-13), all gates green, CI enforcing on every PR
 
 ## 0. Progress log
 
@@ -234,3 +234,6 @@ project-manager-senior owns this file. Tick checkboxes in the master backlog (§
 | 3.2 | 2026-12-13 | 6316b16 — shopping-list 394 → 157, account 251 → 137, products/[slug] 196 → 109 lines; page tests pass unmodified |
 | 3.3 | 2026-12-13 | 8cb60e4 — connectivity + notification migrated to .svelte.ts runes, tests ported (171 green). Persisted stores + syncedStore deliberately stay on the store API (persistence/cross-tab sync via svelte-persisted-store; migration risk > payoff; localStorage shapes unchanged) |
 | 3.4 | 2026-12-13 | ec2a9de + 3150b6f — shared normalizeLocale() (2-letter, en/fr/nl, fallback en) used by hooks.server.ts and i18n.ts; unit tests added |
+| 4.1 | 2026-12-13 | f45bb97 — Playwright smoke suite, 9 tests green (sequential and parallel): home shell, products load + search filter, product detail, shopping-list add/remove, dark-mode toggle, guest account notice; auth flows stubbed pending an e2e Auth0 strategy. Dedicated adapter-free dev config for the e2e webServer; @playwright/test pinned to 1.58.2 to match the experimental-ct CLI |
+| 4.2 | 2026-12-13 | 54bcb8b — GitHub Actions CI: pnpm (packageManager-pinned) + lint / check / test:run / build job and a Playwright job with cached Chromium browsers |
+| 4.3 | 2026-12-13 | 54bcb8b — Renovate config: weekly grouped patch/minor dev-tooling PRs, grouped Svelte/Tailwind ecosystem PRs, individual majors. First dependency PR requires installing the Renovate GitHub App on the repo (outside what a commit can do) |

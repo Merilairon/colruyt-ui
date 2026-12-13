@@ -18,7 +18,12 @@
 			"schedule": ["before 6am on Monday"]
 		},
 		{
-			"description": "Major version bumps are always individual, pinned PRs",
+			"description": "Playwright packages move together: @playwright/test is exact-pinned to match the CLI that @playwright/experimental-ct-svelte ships",
+			"matchPackagePatterns": ["^@playwright/"],
+			"groupName": "playwright"
+		},
+		{
+			"description": "Major version bumps are always individual PRs",
 			"matchUpdateTypes": ["major"],
 			"groupName": null
 		}

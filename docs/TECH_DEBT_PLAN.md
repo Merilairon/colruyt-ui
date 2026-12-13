@@ -1,7 +1,7 @@
 # Technical Debt Analysis & Restructuring Plan
 
 **Date:** 2026-12-13
-**Status:** Proposed — not yet executed
+**Status:** Executed — all phases landed (2026-12-13)
 **Scope:** Tooling and build pipeline, CSS/design system, project structure, state management, testing and CI
 
 This document records the findings of a technical-debt audit and lays out a phased, prioritized plan to bring the project back in line with SvelteKit 3 / Svelte 5 / Tailwind 4 best practices. Every finding below was verified against the actual repository state, not inferred from file names.
@@ -178,9 +178,9 @@ Everything else depends on being able to trust check/test/lint.
 
 ### Phase 4 — E2E tests & CI (P2)
 
-- [ ] **4.1 Playwright smoke suite (D9).** Add `playwright.config.ts` (Chromium, webServer: `pnpm build && pnpm preview` or `pnpm dev`) and smoke tests: home renders, products page loads and filters, product detail opens, shopping-list add/remove round-trip, dark-mode toggle. Auth-gated flows (account, favourites sync) stubbed or skipped until an e2e Auth0 strategy exists.
-- [ ] **4.2 GitHub Actions CI.** Workflow on push/PR: pnpm setup (`packageManager`-pinned), `pnpm lint`, `pnpm check`, `pnpm test:run`, `pnpm build`; Playwright job with cached browsers. This is what makes Phase 0's fixes permanent.
-- [ ] **4.3 Dependency hygiene cadence.** Add Renovate or Dependabot config so the prettier-plugin-style breakage (D3) and the SvelteKit migration drift (D1/D2) surface as small PRs instead of silent rot.
+- [x] **4.1 Playwright smoke suite (D9).** Add `playwright.config.ts` (Chromium, webServer: `pnpm build && pnpm preview` or `pnpm dev`) and smoke tests: home renders, products page loads and filters, product detail opens, shopping-list add/remove round-trip, dark-mode toggle. Auth-gated flows (account, favourites sync) stubbed or skipped until an e2e Auth0 strategy exists.
+- [x] **4.2 GitHub Actions CI.** Workflow on push/PR: pnpm setup (`packageManager`-pinned), `pnpm lint`, `pnpm check`, `pnpm test:run`, `pnpm build`; Playwright job with cached browsers. This is what makes Phase 0's fixes permanent.
+- [x] **4.3 Dependency hygiene cadence.** Add Renovate or Dependabot config so the prettier-plugin-style breakage (D3) and the SvelteKit migration drift (D1/D2) surface as small PRs instead of silent rot.
 
 **Acceptance:** CI runs all gates on every PR; e2e smoke suite passes locally and in CI.
 

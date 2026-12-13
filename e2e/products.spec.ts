@@ -15,12 +15,11 @@ test.describe('products', () => {
 		const productLinks = page.getByRole('link', { name: /View details for/ });
 		await productLinks.first().waitFor();
 
-		const before = await productLinks.count();
-		await page.getByPlaceholder('Search').fill('chocolate');
+		await page.getByPlaceholder('Search').fill('zzzz-no-such-product-xyz');
 		// The search input is debounced (1s) and triggers URL-driven shallow navigation.
-		await expect(page).toHaveURL(/searchValue=chocolate/, { timeout: 15_000 });
-		const after = await productLinks.count();
-		expect(after).toBeLessThanOrEqual(before);
+		await expect(page).toHaveURL(/searchValue=zzzz-no-such-product-xyz/, { timeout: 15_000 });
+		await expect(productLinks).toHaveCount(0);
+		await expect(page.getByText('No results found')).toBeVisible();
 	});
 
 	test('opens a product detail page from the grid', async ({ page }) => {
