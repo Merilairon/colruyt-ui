@@ -48,8 +48,9 @@
 	--color-primary-800: #cc4522;
 	--color-primary-900: #a5371b;
 
-	/* Semantic tokens. Components reference these names (utility classes and
-	   Flowbite `color` props); a rebrand only edits this block. */
+	/* Semantic tokens. Components reference these names in utility classes;
+	   a rebrand only edits this block. Flowbite `color` props cannot use them
+	   (closed union of Tailwind color names) and keep red/orange/green. */
 	--color-accent-50: var(--color-primary-50);
 	--color-accent-100: var(--color-primary-100);
 	--color-accent-200: var(--color-primary-200);

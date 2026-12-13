@@ -120,7 +120,7 @@ Class-based dark mode, defined once in `app.css` via `@custom-variant dark` and 
 
 All three share the same visual shape for grid consistency:
 
-- Flowbite `Card`, `p-8`, `relative` positioning for absolutely-placed badges.
+- Flowbite `Card`, `p-4 sm:p-8`, `relative` positioning for absolutely-placed badges.
 - Fixed-size centered image container: `mx-auto mb-5 flex h-30 w-30 max-w-full items-center justify-center`.
 - Hover lift: `transition-transform duration-200 ease-in-out hover:scale-105` (product cards).
 - Absolutely positioned corner badges as utilities: "New"/bio badges (`absolute left-0 top-0|top-10 rounded-[5px] bg-[darkslategray] p-[5px]`), favourite button (`absolute right-0 top-0`), promo info (`absolute bottom-4 left-0|right-4`).
