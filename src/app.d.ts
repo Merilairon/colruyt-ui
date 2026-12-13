@@ -9,7 +9,7 @@ declare global {
 		// interface PageData {}
 		// interface PageState {}
 		/** Cloudflare Workers runtime bindings, provided by @sveltejs/adapter-cloudflare. */
-		interface Platform extends PlatformProxy {}
+		type Platform = PlatformProxy;
 	}
 }
 
