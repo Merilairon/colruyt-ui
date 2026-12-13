@@ -7,3 +7,19 @@
 @source '../node_modules/@flowbite-svelte-plugins/chart/dist';
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand palette (Colruyt orange/coral), replacing flowbite-svelte's default
+   `primary` blue. This is the single source of truth for brand colors:
+   was tailwind.config.ts, which Tailwind 4 never loaded (CSS-first config). */
+@theme {
+	--color-primary-50: #fff5f2;
+	--color-primary-100: #fff1ee;
+	--color-primary-200: #ffe4de;
+	--color-primary-300: #ffd5cc;
+	--color-primary-400: #ffbcad;
+	--color-primary-500: #fe795d;
+	--color-primary-600: #ef562f;
+	--color-primary-700: #eb4f27;
+	--color-primary-800: #cc4522;
+	--color-primary-900: #a5371b;
+}
