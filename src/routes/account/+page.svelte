@@ -110,7 +110,7 @@
 		<p>{$_('auth.completingLogin')}</p>
 	{:else if !$authState.isAuthenticated}
 		<p>{$_('account.notLoggedIn')}</p>
-		<Button color="light" class="w-fit cursor-pointer" onclick={() => goto(resolve('/'))}>
+		<Button color="light" class="w-fit cursor-pointer" onclick={() => goto(resolve('products'))}>
 			{$_('page.products.nav')}
 		</Button>
 	{:else if profileLoading}

@@ -23,7 +23,7 @@
 <div class="flex min-h-[50vh] flex-col items-center justify-center gap-2 text-surface">
 	{#if error}
 		<p class="text-danger-600 dark:text-danger-400">{error}</p>
-		<a href={resolve('/')} class="underline">{$_('page.products.nav')}</a>
+		<a href={resolve('products')} class="underline">{$_('page.products.nav')}</a>
 	{:else}
 		<p>{$_('auth.completingLogin')}</p>
 	{/if}
