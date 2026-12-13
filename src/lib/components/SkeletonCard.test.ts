@@ -20,8 +20,8 @@ describe('SkeletonCard', () => {
 		expect(el).not.toBeNull();
 	});
 
-	it('renders the card-image placeholder element', () => {
+	it('renders the card image placeholder element', () => {
 		const { container } = render(SkeletonCard);
-		expect(container.querySelector('.card-image')).not.toBeNull();
+		expect(container.querySelector('.bg-gray-300')).not.toBeNull();
 	});
 });

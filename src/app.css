@@ -8,6 +8,15 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Loading / empty-state placeholder shared by list and detail views. A named
+   utility because the pattern repeats across five components and the
+   StateDisplay tests assert the class. */
+@utility loading-state {
+	display: grid;
+	place-items: center;
+	min-height: 200px;
+}
+
 /* Brand palette (Colruyt orange/coral), replacing flowbite-svelte's default
    `primary` blue. This is the single source of truth for brand colors:
    was tailwind.config.ts, which Tailwind 4 never loaded (CSS-first config). */

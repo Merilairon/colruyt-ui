@@ -39,22 +39,22 @@
 	data-index={product.productId}
 	class="flex h-full flex-col p-4 transition-transform duration-200 ease-in-out hover:scale-105 sm:p-8"
 >
-	<div class="card">
+	<div class="relative">
 		<a
 			href={resolve(`products/${slugify(product.name)}-${product.productId}`)}
 			aria-label={`View details for ${product.LongName}`}
 		>
-			<div class="card-image">
+			<div class="mx-auto mb-5 flex h-30 w-30 max-w-full items-center justify-center">
 				<img
 					alt={product.name}
-					class="rounded-xl"
+					class="max-h-full max-w-full shrink-0 rounded-xl"
 					src={safeImageUrl(product.squareImage)}
 					loading="lazy"
 				/>
 			</div>
 			<div class="px-5 pb-5">
 				<h5
-					class="name-container text-center text-xl font-semibold tracking-tight text-gray-900 dark:text-white"
+					class="min-h-22.5 text-center text-xl font-semibold tracking-tight text-gray-900 dark:text-white"
 				>
 					{product.LongName}
 				</h5>
@@ -88,7 +88,7 @@
 			{/if}
 		</a>
 		{#if includeFavouriteButton}
-			<div class="favouriteBtn">
+			<div class="absolute top-0 right-0">
 				<Button
 					class="h-8 w-8 cursor-pointer p-2!"
 					onclick={() => handleFavourite(product.productId)}
@@ -106,12 +106,16 @@
 			</div>
 		{/if}
 		{#if product.IsNew}
-			<div class="new font-bold">
+			<div
+				class="absolute top-0 left-0 rounded-[5px] bg-[darkslategray] p-[5px] font-bold text-white"
+			>
 				<span class="text-success-500">New</span>
 			</div>
 		{/if}
 		{#if product.IsBio}
-			<div class="bio font-bold">
+			<div
+				class="absolute top-10 left-0 rounded-[5px] bg-[darkslategray] p-[5px] font-bold text-white"
+			>
 				<AppleFullOutline class="h-6 w-6 text-success-500" />
 			</div>
 		{/if}
@@ -122,57 +126,3 @@
 
 	<div class="mt-auto flex justify-center pt-3"><ShoppingListControls {product} /></div>
 </Card>
-
-<style>
-	.new {
-		background-color: darkslategray;
-		border-radius: 5px;
-		color: white;
-		padding: 5px;
-		position: absolute;
-		top: 0;
-		left: 0;
-	}
-
-	.bio {
-		background-color: darkslategray;
-		border-radius: 5px;
-		color: white;
-		padding: 5px;
-		position: absolute;
-		top: 40px;
-		left: 0;
-	}
-
-	.card {
-		position: relative;
-	}
-
-	.card-image {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		width: 120px;
-		height: 120px;
-		margin-left: auto;
-		margin-right: auto;
-		margin-bottom: 20px;
-		max-width: 100%;
-	}
-
-	.card-image img {
-		max-width: 100%;
-		max-height: 100%;
-		flex-shrink: 0;
-	}
-
-	.name-container {
-		min-height: 90px;
-	}
-
-	.favouriteBtn {
-		position: absolute;
-		top: 0;
-		right: 0;
-	}
-</style>

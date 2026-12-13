@@ -99,11 +99,3 @@
 		</div>
 	{/if}
 </div>
-
-<style>
-	.loading-state {
-		display: grid;
-		place-items: center;
-		min-height: 200px;
-	}
-</style>
