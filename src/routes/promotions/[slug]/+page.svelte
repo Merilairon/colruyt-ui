@@ -4,7 +4,7 @@
 	import { Badge, Button, Spinner } from 'flowbite-svelte';
 	import { ArrowLeftOutline } from 'flowbite-svelte-icons';
 	import { onMount } from 'svelte';
-	import { type Promotion } from '#lib/pricing.ts';
+	import { type Promotion } from '#lib/pricing';
 	import ProductCard from '#lib/components/ProductCard.svelte';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 

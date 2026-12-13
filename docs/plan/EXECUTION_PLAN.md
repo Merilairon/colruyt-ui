@@ -7,14 +7,14 @@
 
 ## 0. Progress log
 
-| Task | Completed | Notes |
-| --- | --- | --- |
-| 0.1 | 2026-12-13 | 915804e — 19 test files, 167 tests green; legacy `$app/environment` alias kept for existing `vi.mock` specifiers |
-| 0.2a | 2026-12-13 | 8b86aee — `new URL(page.url.toString())` clone before mutation; goto options unchanged |
-| 0.2b | 2026-12-13 | da5bbdd — undefined (opaque) token skips scheduling; auth tests unmodified |
-| 0.3 | 2026-12-13 | 6e6a526 + 5e756a8 — prettier-plugin-svelte ^4.2.0, prettier-plugin-tailwindcss ^0.8.1; isolated format commit verified byte-identical to plugin output |
-| 0.4 | 2026-12-13 | lint / check (0 errors) / test:run (167 pass) / build all green. Build needed removal of a stray pre-pnpm `node_modules/cookie@0.6.0` (not in lockfile; clean checkouts unaffected) |
-| 0.5 | 2026-12-13 | 1dacc62 — all migration items verified; redirect is internal-only, no external allowlist required (appsec approved); MIGRATION_TASKS.md and TODO.md deleted |
+| Task | Completed  | Notes                                                                                                                                                                               |
+| ---- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.1  | 2026-12-13 | 915804e — 19 test files, 167 tests green; legacy `$app/environment` alias kept for existing `vi.mock` specifiers                                                                    |
+| 0.2a | 2026-12-13 | 8b86aee — `new URL(page.url.toString())` clone before mutation; goto options unchanged                                                                                              |
+| 0.2b | 2026-12-13 | da5bbdd — undefined (opaque) token skips scheduling; auth tests unmodified                                                                                                          |
+| 0.3  | 2026-12-13 | 6e6a526 + 5e756a8 — prettier-plugin-svelte ^4.2.0, prettier-plugin-tailwindcss ^0.8.1; isolated format commit verified byte-identical to plugin output                              |
+| 0.4  | 2026-12-13 | lint / check (0 errors) / test:run (167 pass) / build all green. Build needed removal of a stray pre-pnpm `node_modules/cookie@0.6.0` (not in lockfile; clean checkouts unaffected) |
+| 0.5  | 2026-12-13 | 1dacc62 — all migration items verified; redirect is internal-only, no external allowlist required (appsec approved); MIGRATION_TASKS.md and TODO.md deleted                         |
 
 This document converts the technical-debt analysis into an executable, priority-ordered work plan. Every task is assigned to a named agent from `.vibe/agents/`. The agents-orchestrator dispatches tasks in the order given here; engineering-code-reviewer reviews every task's diff before it is merged; testing-reality-checker certifies the gates at each phase boundary.
 

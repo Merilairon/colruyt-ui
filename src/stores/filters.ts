@@ -1,6 +1,6 @@
 import { persisted } from 'svelte-persisted-store';
 import { createSyncedStore } from './syncedStore';
-import { getFilters, putFilters } from '#lib/api/me.ts';
+import { getFilters, putFilters } from '#lib/api/me';
 
 export interface ChangeFilter {
 	filterName: string;

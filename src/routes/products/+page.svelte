@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { PaginationNav, Search, Spinner, Select } from 'flowbite-svelte';
-	import { debounce } from '#lib/debounce.ts';
+	import { debounce } from '#lib/debounce';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import products from '../../stores/products';
 	import { onMount } from 'svelte';

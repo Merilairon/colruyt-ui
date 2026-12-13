@@ -242,10 +242,10 @@ To deploy manually:
 
 For automatic deployments, connect the repository to a Cloudflare Pages project and set the following build settings:
 
-| Setting                | Value                      |
-| ---------------------- | -------------------------- |
-| Build command          | `pnpm build`               |
-| Build output directory | `.svelte-kit/cloudflare`   |
+| Setting                | Value                    |
+| ---------------------- | ------------------------ |
+| Build command          | `pnpm build`             |
+| Build output directory | `.svelte-kit/cloudflare` |
 
 ---
 

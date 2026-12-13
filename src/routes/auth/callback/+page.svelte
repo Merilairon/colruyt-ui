@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { handleRedirectCallback } from '#lib/auth/auth.ts';
+	import { handleRedirectCallback } from '#lib/auth/auth';
 	import { _ } from 'svelte-i18n';
 
 	let error: string | undefined = $state(undefined);

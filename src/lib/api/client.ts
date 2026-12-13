@@ -1,5 +1,5 @@
 import { PUBLIC_API_BASE_URL } from '$app/env/public';
-import { getAccessToken } from '#lib/auth/auth.ts';
+import { getAccessToken } from '#lib/auth/auth';
 
 export class UnauthenticatedError extends Error {
 	constructor() {

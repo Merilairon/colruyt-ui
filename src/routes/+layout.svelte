@@ -26,7 +26,7 @@
 	import { fade, fly } from 'svelte/transition';
 	import toasts, { dismiss } from '../stores/notification';
 	import isOnline from '../stores/connectivity';
-	import authState, { login, logout } from '#lib/auth/auth.ts';
+	import authState, { login, logout } from '#lib/auth/auth';
 	import type { Component } from 'svelte';
 
 	interface Props {

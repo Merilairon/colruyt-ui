@@ -28,9 +28,9 @@
 		type Product,
 		type Promotion,
 		type PromotionGap
-	} from '#lib/pricing.ts';
+	} from '#lib/pricing';
 	import StateDisplay from '#lib/components/StateDisplay.svelte';
-	import { safeImageUrl } from '#lib/image.ts';
+	import { safeImageUrl } from '#lib/image';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	function promotionLabel(benefit: PriceBenefit | undefined) {

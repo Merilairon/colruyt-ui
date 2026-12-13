@@ -1,7 +1,7 @@
 import { browser } from '$app/env';
 import { writable } from 'svelte/store';
 import { createSyncedStore } from './syncedStore';
-import { getFavourites, putFavourites } from '#lib/api/me.ts';
+import { getFavourites, putFavourites } from '#lib/api/me';
 
 const defaultValue: string[] = [];
 const stringifiedDefaultValue: string = JSON.stringify(defaultValue);

@@ -1,6 +1,6 @@
 import { browser } from '$app/env';
 import { get, type Readable, type Writable } from 'svelte/store';
-import defaultAuthState, { type AuthState } from '#lib/auth/auth.ts';
+import defaultAuthState, { type AuthState } from '#lib/auth/auth';
 import { notify } from './notification';
 
 export interface SyncedStoreOptions<T> {

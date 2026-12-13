@@ -1,7 +1,16 @@
-import { defineConfig } from 'vitest/config';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import path from 'path';
+import { defineConfig } from 'vitest/config';
 
+// This config deliberately does NOT run the SvelteKit plugin from
+// vite.config.ts: the kit plugin rewrites `$app/env*` imports to
+// `.svelte-kit/generated/dev/...` modules that require dev-server globals
+// (`globalThis.__sveltekit_dev`) which do not exist under jsdom. Instead the
+// virtual env modules are aliased to the static mocks in src/__mocks__, which
+// also lets test files toggle `browser` by mocking `$app/environment` (mapped
+// to the same file as `$app/env`, so those mocks intercept what the source
+// imports too). If these module names ever drift from what the app imports,
+// the test suite fails loudly at resolution time.
 export default defineConfig({
 	plugins: [
 		svelte({

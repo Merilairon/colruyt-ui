@@ -58,7 +58,6 @@
 		"@auth0/auth0-spa-js": "^2.24.1"
 	},
 	"imports": {
-		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"
 	}
 }

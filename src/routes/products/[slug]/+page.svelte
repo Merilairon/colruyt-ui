@@ -6,8 +6,8 @@
 	import { afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
-	import { hasActivePromotion, type Product, type ProductPrice } from '#lib/pricing.ts';
-	import { safeImageUrl } from '#lib/image.ts';
+	import { hasActivePromotion, type Product, type ProductPrice } from '#lib/pricing';
+	import { safeImageUrl } from '#lib/image';
 	import ShoppingListControls from '#lib/components/ShoppingListControls.svelte';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
