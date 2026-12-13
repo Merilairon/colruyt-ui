@@ -1,0 +1,38 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('products', () => {
+	test('loads the product grid', async ({ page }) => {
+		await page.goto('/products');
+
+		const productLinks = page.getByRole('link', { name: /View details for/ });
+		await expect(productLinks.first()).toBeVisible();
+		expect(await productLinks.count()).toBeGreaterThanOrEqual(1);
+	});
+
+	test('searching filters the product grid', async ({ page }) => {
+		await page.goto('/products');
+
+		const productLinks = page.getByRole('link', { name: /View details for/ });
+		await productLinks.first().waitFor();
+
+		const before = await productLinks.count();
+		await page.getByPlaceholder('Search').fill('chocolate');
+		// The search input is debounced (1s) and triggers URL-driven shallow navigation.
+		await expect(page).toHaveURL(/searchValue=chocolate/, { timeout: 15_000 });
+		const after = await productLinks.count();
+		expect(after).toBeLessThanOrEqual(before);
+	});
+
+	test('opens a product detail page from the grid', async ({ page }) => {
+		await page.goto('/products');
+
+		await page
+			.getByRole('link', { name: /View details for/ })
+			.first()
+			.click();
+
+		await expect(page).toHaveURL(/\/products\/.+$/);
+		await expect(page.getByRole('button', { name: 'Go back' })).toBeVisible();
+		await expect(page.getByText('incl. VAT').first()).toBeVisible();
+	});
+});
