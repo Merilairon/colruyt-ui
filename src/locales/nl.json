@@ -56,6 +56,9 @@
 		"online": "Online",
 		"offline": "Offline"
 	},
+	"pwa": {
+		"updateAvailable": "Een nieuwe versie is beschikbaar. Vernieuw om bij te werken."
+	},
 	"auth": {
 		"login": "Inloggen",
 		"logout": "Uitloggen",

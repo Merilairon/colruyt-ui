@@ -56,6 +56,9 @@
 		"online": "Online",
 		"offline": "Offline"
 	},
+	"pwa": {
+		"updateAvailable": "A new version is available. Refresh to update."
+	},
 	"auth": {
 		"login": "Log in",
 		"logout": "Log out",
