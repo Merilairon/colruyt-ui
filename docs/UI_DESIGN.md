@@ -2,7 +2,7 @@
 
 ## Overview
 
-The UI is built with **Tailwind CSS v4** and the **Flowbite** / **flowbite-svelte** component library, styled to match the Colruyt/Colruit brand (orange/red accent) with full **dark mode** support.
+The UI is built with **Tailwind CSS v4** and the **Flowbite** / **flowbite-svelte** component library, styled to match the Colruyt/Colruit brand (orange/coral accent) with full **dark mode** support.
 
 ---
 
@@ -10,15 +10,16 @@ The UI is built with **Tailwind CSS v4** and the **Flowbite** / **flowbite-svelt
 
 ### Styling Stack
 
-| Tool                             | Purpose                                                                                          |
-| -------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `tailwindcss` (v4)               | Utility-first CSS, imported via `@import 'tailwindcss'` in `src/app.css`                         |
-| `flowbite` / `flowbite-svelte`   | Prebuilt UI components (Card, Modal, Button, Badge, Navbar, PaginationNav, Toast, Spinner, etc.) |
-| `flowbite-svelte-icons`          | Icon set (outline/solid) used throughout                                                         |
-| `@tailwindcss/typography`        | Prose styling plugin                                                                             |
-| `@flowbite-svelte-plugins/chart` | Price history charts                                                                             |
+| Tool                             | Purpose                                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `tailwindcss` (v4)               | Utility-first CSS, imported via `@import 'tailwindcss'` in `src/app.css`                          |
+| `@tailwindcss/vite`              | The single Tailwind compile pipeline (Vite plugin in `vite.config.ts`; there is no PostCSS setup) |
+| `flowbite` / `flowbite-svelte`   | Prebuilt UI components (Card, Modal, Button, Badge, Navbar, PaginationNav, Toast, Spinner, etc.)  |
+| `flowbite-svelte-icons`          | Icon set (outline/solid) used throughout                                                          |
+| `@tailwindcss/typography`        | Prose styling plugin                                                                              |
+| `@flowbite-svelte-plugins/chart` | Price history charts                                                                              |
 
-**Config:** `tailwind.config.ts` registers the `flowbite/plugin` and scans `flowbite-svelte` for class usage. `src/app.css` wires up the Tailwind v4 `@source` directives and dark mode variant:
+`src/app.css` is the **single source of truth** for the design system. It imports Tailwind, registers the plugins, points the class scanner at the Flowbite component packages, defines the dark-mode variant, and declares every color token:
 
 ```css
 @import 'tailwindcss';
@@ -30,11 +31,17 @@ The UI is built with **Tailwind CSS v4** and the **Flowbite** / **flowbite-svelt
 @source '../node_modules/@flowbite-svelte-plugins/chart/dist';
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	/* brand + semantic color tokens, see below */
+}
 ```
 
-### Color Palette
+There is no `tailwind.config.ts`: Tailwind 4 is CSS-first and a JS config is only loaded through an explicit `@config` directive, which this project does not use. Build-time styling runs through `@tailwindcss/vite` only — there is no PostCSS config and no `autoprefixer`.
 
-Custom `primary` scale (orange/coral, overrides flowbite-svelte default) defined in `tailwind.config.ts`:
+### Brand Palette
+
+The custom `primary` scale (orange/coral, overriding flowbite-svelte's default blue) lives in the `@theme` block of `src/app.css`:
 
 | Shade | Hex       |
 | ----- | --------- |
@@ -49,14 +56,35 @@ Custom `primary` scale (orange/coral, overrides flowbite-svelte default) defined
 | 800   | `#CC4522` |
 | 900   | `#A5371B` |
 
-**Semantic colors used ad-hoc (via Flowbite `color` props):**
+### Semantic Tokens
 
-- `red` — discount badges, remove/destructive actions
-- `orange` — promotions, "TOP promo", secondary CTAs
-- `green` — add-to-list actions, "New" / bio badges
-- `light` / `gray` — neutral surfaces, quantity steppers
+On top of the brand scale, `@theme` defines semantic aliases. **Components reference the semantic names, never raw palette colors**, so a rebrand only edits `app.css`:
 
-**Dark mode:** Enabled via `darkMode: 'selector'` (class-based, toggled with the Flowbite `DarkMode` component in the navbar). Nearly every text/background utility has a `dark:` variant (e.g. `text-gray-900 dark:text-white`, `bg-gray-100 dark:bg-gray-700`).
+| Token family | Maps to     | Used for                                             |
+| ------------ | ----------- | ---------------------------------------------------- |
+| `accent-*`   | `primary-*` | Brand highlights: prices, promo accents, "TOP" label |
+| `danger-*`   | `red-*`     | Errors, destructive actions, offline state           |
+| `success-*`  | `green-*`   | Add-to-list, "New" / bio indicators, online state    |
+
+Example utilities in markup: `text-accent-500` (brand-highlighted prices), `text-danger-600 dark:text-danger-400` (error text), `bg-success-500` (online dot).
+
+**Flowbite `color` props** (`color="red"`, `color="orange"`, `color="green"`, `color="light"`, …) keep Tailwind's color names: the prop type is a closed union that cannot take token names. Treat `red` as danger, `orange` as accent, and `green` as success in those props.
+
+### Dark Mode
+
+Class-based dark mode, defined once in `app.css` via `@custom-variant dark` and toggled with the Flowbite `DarkMode` component in the navbar. Repeated light/dark pairings are extracted into named utilities in `app.css` instead of being hand-paired on each element:
+
+| Utility         | Replaces                                                                                                                 |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `text-surface`  | `text-gray-900 dark:text-white`                                                                                          |
+| `text-muted`    | `text-gray-700 dark:text-gray-400`                                                                                       |
+| `loading-state` | the shared grid-centered loading/empty box (used by `StateDisplay`, `ProductsOverview`, and the product/promotion pages) |
+
+### Utility Conventions
+
+- No component carries a scoped `<style>` block; all styling is Tailwind utilities, `@theme` tokens, or the named utilities in `app.css`.
+- Prefer a named `@utility` in `app.css` when the same light/dark pairing or pattern repeats across components; add `dark:` variants inline only for one-off cases.
+- Flowbite components' own internal dark handling is untouched by the utilities above.
 
 ---
 
@@ -93,10 +121,10 @@ Custom `primary` scale (orange/coral, overrides flowbite-svelte default) defined
 All three share the same visual shape for grid consistency:
 
 - Flowbite `Card`, `p-8`, `relative` positioning for absolutely-placed badges.
-- Fixed-size centered image container (`120px × 120px`).
+- Fixed-size centered image container: `mx-auto mb-5 flex h-30 w-30 max-w-full items-center justify-center`.
 - Hover lift: `transition-transform duration-200 ease-in-out hover:scale-105` (product cards).
-- Absolutely positioned corner badges: `.new` / `.bio` (top-left, dark slate background), `.top-promo` (top-left), favourite button (top-right), promo info (bottom-left/right).
-- Price/discount shown via Flowbite `Badge` (`color="red"` for markdown %, `color="orange"` for promo labels).
+- Absolutely positioned corner badges as utilities: "New"/bio badges (`absolute left-0 top-0|top-10 rounded-[5px] bg-[darkslategray] p-[5px]`), favourite button (`absolute right-0 top-0`), promo info (`absolute bottom-4 left-0|right-4`).
+- Price/discount shown via Flowbite `Badge` (`color="red"` for markdown %, `color="orange"` for promo labels); brand-highlighted prices use `text-accent-500`.
 - `SkeletonCard` mirrors the same layout with `animate-pulse` gray blocks as a loading placeholder — used while data fetches.
 
 ### Grid Layout (`ProductsOverview`)
@@ -115,14 +143,14 @@ Breakpoints scale from 2 columns (mobile) up to 6 columns (2xl desktop).
 
 - Flowbite `PaginationNav` with custom `prevContent`/`nextContent` snippets (arrow icons + `sr-only` labels).
 - "Showing X to Y of Z entries" summary text (i18n via `pagination.*` keys), shown above and below the grid.
-- `/products/+page.svelte` and `/favourites/+page.svelte` additionally sync page state to the URL via `replaceState` (no history entry, shareable/bookmarkable pagination).
+- `/products/+page.svelte` builds a fresh `URL` from `page.url` (SvelteKit 3 exposes it readonly) and passes it to `goto(..., { shallow, replace, state })`, keeping pagination URL-driven without history churn.
 
 ### Loading / Empty States (`StateDisplay`)
 
 Shared component for consistent loading/empty UX:
 
-- **Loading:** centered `Spinner` + optional text, `animate-pulse`, `min-height: 200px` via `.loading-state` grid.
-- **Empty:** centered message, same min-height container, no spinner.
+- **Loading:** centered `Spinner` + optional text, `animate-pulse`, in the shared `loading-state` utility box (grid-centered, `min-height: 200px`).
+- **Empty:** centered message, same container, no spinner.
 - Used by `ProductsOverview`, `/promotions`, `/favourites` instead of duplicating markup per page.
 
 ### Modals (`FilterPopup`, `FilterManagerPopup`, `EditFilterPopup`)
@@ -144,9 +172,9 @@ Shared component for consistent loading/empty UX:
 Convention across the app:
 
 - `pill` for icon-only / stepper buttons.
-- `color="red"` — destructive or discount-related.
-- `color="orange"` — promotions.
-- `color="green"` — positive/add actions.
+- `color="red"` — destructive or discount-related (semantic: danger).
+- `color="orange"` — promotions (semantic: accent).
+- `color="green"` — positive/add actions (semantic: success).
 - `color="light"` — neutral secondary actions.
 - `cursor-pointer` explicitly added (Flowbite defaults don't always set it).
 
@@ -164,6 +192,29 @@ Convention across the app:
 - Pagination prev/next include visually-hidden `sr-only` text alongside icons.
 - Images use descriptive `alt` text (product/promotion name).
 
+### Contrast Audit (2026-12-13, brand palette live)
+
+WCAG AA requires 4.5:1 for normal text, 3:1 for large text (≥18.66px bold / 24px). Measured pairs across products grid, product detail, and shopping list:
+
+| Pairing                                           | Ratio       | Verdict                                                 |
+| ------------------------------------------------- | ----------- | ------------------------------------------------------- |
+| `text-danger-600` on white (errors, light)        | 4.83        | Pass AA                                                 |
+| `text-surface` / `text-muted` on white (light)    | 17.7 / 10.3 | Pass AA                                                 |
+| White on `dark:bg-slate-600` (text-surface, dark) | 7.58        | Pass AA                                                 |
+| `text-accent-500` prices on white (light)         | 2.59        | Fail (pre-existing: replaced `text-orange-500` at ~2.8) |
+| `text-accent-500` prices on slate-600 (dark)      | 2.93        | Fail                                                    |
+| `text-success-500` "New" label on badge           | 3.92        | Large-text only                                         |
+| White on `primary-700` (primary buttons)          | 3.70        | Regression vs Flowbite blue (~8.6); large-text only     |
+| `text-muted` (gray-400) on slate-600 (dark)       | 2.98        | Fail                                                    |
+| `text-danger-400` on slate-600 (errors, dark)     | 2.74        | Fail                                                    |
+| `text-success-400` on slate-600 (dark)            | 4.35        | Large-text only                                         |
+
+Logged remediations (design decisions, not yet applied):
+
+1. Use `accent-700`/`accent-800` for small accent text; keep `accent-500` for large/decorative prices.
+2. For dark mode on slate-600, shift muted/danger/success text to the `-200`/`-300` shades (e.g. `text-muted` pairing gray-300 vs gray-400) or darken the dark-mode surface.
+3. Consider `primary-800` backgrounds for normal-size primary buttons, or bold/large button labels on `primary-700`.
+
 ---
 
 ## Internationalization
@@ -177,7 +228,8 @@ All user-facing copy goes through `svelte-i18n` (`$_('key')`), with translations
 When adding new UI:
 
 1. Reuse existing Flowbite components before writing custom CSS.
-2. Match the established card/grid/badge/button conventions above for visual consistency.
-3. Always add a `dark:` variant alongside light-mode Tailwind classes.
-4. Add a `SkeletonCard`-style placeholder for any new async data view.
-5. Route all copy through `svelte-i18n` translation keys.
+2. Use semantic tokens (`accent-*`, `danger-*`, `success-*`) in utilities instead of raw palette colors; a rebrand must only touch `app.css`.
+3. Use the named pairings (`text-surface`, `text-muted`, `loading-state`) instead of re-adding `dark:` pairs inline; add a new `@utility` in `app.css` if a pairing repeats.
+4. Do not add scoped `<style>` blocks; express styling with utilities and justify any exception in a code comment.
+5. Add a `SkeletonCard`-style placeholder for any new async data view.
+6. Route all copy through `svelte-i18n` translation keys.
