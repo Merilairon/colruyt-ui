@@ -23,3 +23,6 @@ vite.config.ts.timestamp-*
 # IDE
 .idea/
 
+
+# Wrangler (Cloudflare) local state
+.wrangler

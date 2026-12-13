@@ -310,7 +310,7 @@ export function match(param: string) {
 
 ## Prerendering
 
-**Config:** `svelte.config.js` uses `adapter-auto`
+**Config:** `vite.config.ts` uses `adapter-cloudflare`
 
 **Current:** No explicit prerender config. All routes dynamic (CSR).
 

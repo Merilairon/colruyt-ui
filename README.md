@@ -200,9 +200,7 @@ colruyt-ui/
 │   ├── app.css               # Global styles
 │   └── app.html              # HTML shell
 ├── static/                   # Static assets (favicon, images, PWA manifest)
-├── svelte.config.js          # SvelteKit configuration
-├── tailwind.config.ts        # Tailwind CSS configuration
-├── vite.config.ts            # Vite configuration
+├── vite.config.ts            # Vite + SvelteKit configuration (adapter-cloudflare)
 ├── vitest.config.ts          # Vitest configuration
 └── package.json
 ```
