@@ -225,3 +225,8 @@ Parallel-safe groups once Phase 0 exits: {1.1, 1.3, 1.4, 1.5, 1.6}, {2.2, 2.3, 2
 ## 8. Plan maintenance
 
 project-manager-senior owns this file. Tick checkboxes in the master backlog (§3) as tasks complete, record the date, and re-plan §6 sprints if any sprint overruns by more than one task. Deviations from the priority order require orchestrator approval recorded here.
+| 2.1 | 2026-12-13 | 334978f — accent/danger/success scales in `@theme`; ad-hoc utility classes tokenized. Flowbite `color` props keep Tailwind names (closed prop-type union rejects token names) |
+| 2.2 | 2026-12-13 | 68079ff — all 8 scoped `<style>` blocks gone; `loading-state` is a shared `@utility`; SkeletonCard placeholder test updated to query the utility class |
+| 2.3 | 2026-12-13 | 5e7cd50 — `text-surface` (45 uses) and `text-muted` (10 uses) defined once in app.css |
+| 2.4 | 2026-12-13 | e9c6656 — UI_DESIGN.md rewritten for the token system, zero tailwind.config.ts references |
+| 2.5 | 2026-12-13 | e9c6656 — WCAG contrast audit logged in UI_DESIGN.md: text-danger-600, text-surface, text-muted light pass AA; accent/success small-text pairs and dark-mode muted/danger text fail (mostly pre-existing); remediations logged as design tasks |
