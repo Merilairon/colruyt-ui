@@ -54,12 +54,13 @@
 			savedSearchValue = target.value.toLowerCase();
 		}
 
-		page.url.searchParams.set('searchValue', savedSearchValue);
-		page.url.searchParams.set('page', helper.page.toString());
-		page.url.searchParams.set('pageSize', pageSize.toString());
+		const url = new URL(page.url.toString());
+		url.searchParams.set('searchValue', savedSearchValue);
+		url.searchParams.set('page', helper.page.toString());
+		url.searchParams.set('pageSize', pageSize.toString());
 
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		goto(page.url, { shallow: true, replace: true, state: page.state });
+		goto(url, { shallow: true, replace: true, state: page.state });
 
 		fetchProducts(
 			helper.page,
@@ -103,12 +104,13 @@
 		helper.start = pageSize * (helper.page - 1) + 1;
 		helper.end = helper.start + pageSize - 1;
 
-		page.url.searchParams.set('searchValue', savedSearchValue);
-		page.url.searchParams.set('page', helper.page.toString());
-		page.url.searchParams.set('pageSize', pageSize.toString());
+		const url = new URL(page.url.toString());
+		url.searchParams.set('searchValue', savedSearchValue);
+		url.searchParams.set('page', helper.page.toString());
+		url.searchParams.set('pageSize', pageSize.toString());
 
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		goto(page.url, { shallow: true, replace: true, state: page.state });
+		goto(url, { shallow: true, replace: true, state: page.state });
 		fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
 	};
 </script>
