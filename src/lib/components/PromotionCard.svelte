@@ -4,8 +4,17 @@
 	import { resolve } from '$app/paths';
 	import { safeImageUrl } from '../image';
 	import { _ } from 'svelte-i18n';
+	import { daysRemaining } from '../pricing';
 
 	const { promotion = $bindable() } = $props();
+
+	function countdownText(activeEndDate: string): string | undefined {
+		const days = daysRemaining(activeEndDate);
+		if (days === null) return undefined;
+		if (days === 0) return $_('page.promotions.endsToday');
+		if (days === 1) return $_('page.promotions.endsTomorrow');
+		return $_('page.promotions.endsInDays', { values: { days } });
+	}
 </script>
 
 <Card
@@ -38,11 +47,18 @@
 		<div
 			class="mt-auto flex items-center justify-between gap-2 border-t border-gray-200 pt-3 dark:border-gray-700"
 		>
-			<Badge color="red" rounded class="text-sm font-bold">
-				-{promotion.benefits[0]?.benefitPercentage
-					? `${promotion.benefits[0]?.benefitPercentage}%`
-					: `€${promotion.benefits[0]?.benefitAmount / 100}`}
-			</Badge>
+			<div class="flex items-center gap-2">
+				<Badge color="red" rounded class="text-sm font-bold">
+					-{promotion.benefits[0]?.benefitPercentage
+						? `${promotion.benefits[0]?.benefitPercentage}%`
+						: `€${promotion.benefits[0]?.benefitAmount / 100}`}
+				</Badge>
+				{#if countdownText(promotion.activeEndDate)}
+					<Badge color="yellow" rounded class="text-sm font-bold">
+						{countdownText(promotion.activeEndDate)}
+					</Badge>
+				{/if}
+			</div>
 			<span class="text-xs text-muted">
 				{$_('common.from', {
 					values: {

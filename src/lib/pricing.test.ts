@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+	daysRemaining,
 	getActivePromotions,
 	getEffectivePrice,
 	getP2Gap,
@@ -338,5 +339,27 @@ describe('getP2Gap', () => {
 	it('returns undefined when there is no P2 threshold', () => {
 		const product = { prices: [{ basicPrice: 2 }] };
 		expect(getP2Gap(product, 1)).toBeUndefined();
+	});
+});
+
+describe('daysRemaining', () => {
+	it('returns the number of whole days until the end date', () => {
+		expect(daysRemaining('2026-08-01', new Date('2026-07-29T00:00:00Z'))).toBe(3);
+	});
+
+	it('returns 0 when the promotion ends today', () => {
+		expect(daysRemaining('2026-07-29', new Date('2026-07-29T23:59:59Z'))).toBe(0);
+	});
+
+	it('returns null when the end date is in the past', () => {
+		expect(daysRemaining('2026-07-01', now)).toBeNull();
+	});
+
+	it('returns null for a missing end date', () => {
+		expect(daysRemaining(undefined, now)).toBeNull();
+	});
+
+	it('returns null for an invalid end date', () => {
+		expect(daysRemaining('not-a-date', now)).toBeNull();
 	});
 });

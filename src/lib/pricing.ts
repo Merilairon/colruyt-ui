@@ -75,6 +75,24 @@ export function getActivePromotions(product: PricedProduct, now: Date = new Date
 	return (product.promotions ?? []).filter((promotion) => isPromotionActive(promotion, now));
 }
 
+/**
+ * Whole calendar days between today and the promotion's end date.
+ * Returns null when the end date is missing, invalid, or already in the
+ * past, so callers can hide the countdown badge.
+ */
+export function daysRemaining(
+	activeEndDate: string | undefined,
+	now: Date = new Date()
+): number | null {
+	if (!activeEndDate) return null;
+	const end = new Date(activeEndDate);
+	if (Number.isNaN(end.getTime())) return null;
+	const endDay = Date.UTC(end.getUTCFullYear(), end.getUTCMonth(), end.getUTCDate());
+	const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+	const days = Math.round((endDay - today) / 86_400_000);
+	return days >= 0 ? days : null;
+}
+
 export function hasActivePromotion(product: PricedProduct, now: Date = new Date()): boolean {
 	return getActivePromotions(product, now).length > 0;
 }

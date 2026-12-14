@@ -14,6 +14,7 @@
 	import { browser } from '$app/env';
 	import { removeFromShoppingList, setShoppingListQuantity } from '../../../stores/shoppingList';
 	import { type PriceBenefit } from '#lib/pricing';
+	import { daysRemaining } from '#lib/pricing';
 	import { safeImageUrl } from '#lib/image';
 	import type { LineItem } from './lineItem';
 
@@ -28,6 +29,12 @@
 			return `-€${(benefit.benefitAmount / 100).toFixed(2)}`;
 		}
 		return '';
+	}
+
+	function countdownText(days: number): string {
+		if (days === 0) return $_('page.promotions.endsToday');
+		if (days === 1) return $_('page.promotions.endsTomorrow');
+		return $_('page.promotions.endsInDays', { values: { days } });
 	}
 
 	let isMobile = $state(false);
@@ -60,6 +67,12 @@
 						line.effective.promotion?.promotionTexts?.[0]?.text ??
 						$_('shoppingList.promotion')}
 				</Badge>
+				{@const days = daysRemaining(line.effective.promotion?.activeEndDate)}
+				{#if days !== null}
+					<Badge color="yellow" class="mt-1 inline-flex md:mt-0 md:ml-2">
+						{countdownText(days)}
+					</Badge>
+				{/if}
 			{:else if line.effective.source === 'p2'}
 				<Badge color="red" class="mt-1 inline-flex md:mt-0 md:ml-2">
 					{$_('shoppingList.p2Applied')}
