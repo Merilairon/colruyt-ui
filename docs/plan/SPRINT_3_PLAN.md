@@ -1,7 +1,7 @@
 # Sprint 3 Plan — Reach (SSR/SEO, category facet, price controls)
 
 **Date:** 2026-12-14
-**Status:** Proposed — ready to execute
+**Status:** Executed 2026-12-14 — F10 (commit `193aded`), F5 (`da5fdd7`), F4 (`8ac17f0`); all gates green (lint, i18n guard, check 0/0, 171 unit tests, 18 e2e, Cloudflare build)
 **Scope:** Roadmap items F10 (SSR/load-function data fetching + SEO) and F5 (category browsing — UI slice), plus the now-unblocked F4 UI slice (price sort & price-range controls), as sequenced in [ROADMAP.md](../ROADMAP.md) §4 (sprint 3). Zero backend work required — every API capability this plan consumes is live-deployed (colruyt-scraper `be1fa11`, verified 2026-12-14).
 **Verification basis:** every file reference and route fact below was confirmed against the current code (commit `2d56802`) and the live API. Backend facts: `GET /categories` (18 categories with counts), `topCategoryId` exact-match filter, `sort=priceAsc|priceDesc`, inclusive `minPrice`/`maxPrice` — all on `GET /products`, all live.
 **Predecessor:** [SPRINT_2_PLAN.md](./SPRINT_2_PLAN.md) — executed 2026-12-13 (T2, T1, F6); the backend category plan was executed in colruyt-scraper (`be1fa11`).
