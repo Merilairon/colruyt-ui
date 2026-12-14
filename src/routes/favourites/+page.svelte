@@ -12,6 +12,7 @@
 	let helper = $state({ page: 1, total: 100 });
 	let filteredProducts: [] = $state([]);
 	let doneFetching = $state(false);
+	let fetchError = $state(false);
 
 	let paginationStatus = $derived.by(() => {
 		const start = pageSize * (helper.page - 1) + 1;
@@ -30,6 +31,7 @@
 		}
 		try {
 			doneFetching = false;
+			fetchError = false;
 			const response = await fetch(
 				`${PUBLIC_API_BASE_URL}/products?page=${page}&size=${pageSize}&favourites=${$favourites}`
 			);
@@ -38,6 +40,7 @@
 			filteredProducts = data.products;
 		} catch (error) {
 			console.log(error);
+			fetchError = true;
 		} finally {
 			doneFetching = true;
 		}
@@ -58,11 +61,15 @@
 {:else}
 	<StateDisplay
 		loading={!doneFetching && filteredProducts.length === 0}
-		empty={doneFetching && filteredProducts.length === 0}
+		empty={doneFetching && filteredProducts.length === 0 && !fetchError}
 		emptyText={$_('page.favourites.noneFound')}
+		error={fetchError && doneFetching}
+		errorText={$_('common.errorTitle')}
+		retryText={$_('common.retry')}
+		onRetry={() => fetchProducts(helper.page)}
 	/>
 
-	{#if filteredProducts.length > 0}
+	{#if filteredProducts.length > 0 && !fetchError}
 		<div class="mb-4 flex flex-col items-center justify-center gap-2">
 			<div class="text-sm text-muted">
 				{$_('pagination.showing')}

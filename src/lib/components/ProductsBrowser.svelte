@@ -5,6 +5,7 @@
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import { onMount } from 'svelte';
 	import ProductCard from '#lib/components/ProductCard.svelte';
+	import StateDisplay from '#lib/components/StateDisplay.svelte';
 	import { goto } from '$app/navigation';
 	import { _ } from 'svelte-i18n';
 	import type { Product } from '#lib/pricing';
@@ -78,6 +79,7 @@
 	}
 
 	let fetchController: AbortController | undefined;
+	let fetchError = $state(false);
 
 	function fetchProducts(
 		page: number,
@@ -85,6 +87,7 @@
 		searchValue: string | undefined,
 		sortValue: string | undefined
 	) {
+		fetchError = false;
 		fetchController?.abort();
 		const controller = new AbortController();
 		fetchController = controller;
@@ -104,9 +107,19 @@
 			.catch((error) => {
 				if (error?.name === 'AbortError') return;
 				console.log(error);
+				fetchError = true;
 				return [];
 			});
 	}
+
+	const retryFetch = () => {
+		fetchProducts(
+			helper.page,
+			!includeUnavailable,
+			savedSearchValue ? savedSearchValue : undefined,
+			selectedSortValue
+		);
+	};
 
 	const handleSortChange = () => {
 		fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
@@ -159,7 +172,14 @@
 	</Toggle>
 </div>
 
-{#if products.length === 0}
+{#if fetchError}
+	<StateDisplay
+		error={true}
+		errorText={$_('common.errorTitle')}
+		retryText={$_('common.retry')}
+		onRetry={retryFetch}
+	/>
+{:else if products.length === 0}
 	<div class="loading-state animate-pulse">
 		<div class="text-center">
 			{#if savedSearchValue}

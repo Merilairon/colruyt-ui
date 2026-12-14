@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { PaginationNav, Spinner } from 'flowbite-svelte';
+	import { PaginationNav, Spinner, Button } from 'flowbite-svelte';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import { onMount } from 'svelte';
 	import ProductCard from '#lib/components/ProductCard.svelte';
@@ -18,6 +18,7 @@
 	let pageSize = 60;
 	let helper = $state({ start: 1, end: pageSize, page: 1, total: 100 });
 	let doneFetching = $state(false);
+	let fetchError = $state(false);
 	/** Route-scoped data: each accordion instance owns its product set. */
 	let products = $state<Product[]>([]);
 
@@ -27,6 +28,7 @@
 
 	function fetchProducts(page: number) {
 		doneFetching = false;
+		fetchError = false;
 		let url = `${PUBLIC_API_BASE_URL}/products/changes?&page=${page}&size=${pageSize}&fromPerc=${fromPercentage || -1000}&toPerc=${toPercentage || 0}`;
 		if (category) {
 			url += `&category=${category}`;
@@ -43,6 +45,7 @@
 			})
 			.catch((error) => {
 				console.log(error);
+				fetchError = true;
 				doneFetching = true;
 				return [];
 			});
@@ -68,6 +71,15 @@
 	<div class="loading-state animate-pulse">
 		<div class="text-center">
 			<Spinner />
+		</div>
+	</div>
+{:else if fetchError}
+	<div class="loading-state">
+		<div class="flex flex-col items-center gap-3 text-center text-surface">
+			{$_('common.errorTitle')}
+			<Button color="light" class="cursor-pointer" onclick={() => fetchProducts(helper.page)}>
+				{$_('common.retry')}
+			</Button>
 		</div>
 	</div>
 {:else if products.length === 0 && doneFetching}

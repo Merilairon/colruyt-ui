@@ -20,6 +20,7 @@
 	/** Products embed lightweight promotion stubs without `benefits`; full promotion details are fetched separately. */
 	let promotionsById: Record<string, Promotion> = $state({});
 	let initialLoadDone = $state(false);
+	let fetchError = $state(false);
 
 	let idsKey = $derived(
 		$shoppingList
@@ -41,6 +42,7 @@
 			return;
 		}
 		try {
+			fetchError = false;
 			const response = await fetch(
 				`${PUBLIC_API_BASE_URL}/products?page=1&size=${ids.length}&favourites=${ids}`
 			);
@@ -51,6 +53,7 @@
 			await fetchPromotionDetails();
 		} catch (error) {
 			console.log(error);
+			fetchError = true;
 		} finally {
 			initialLoadDone = true;
 		}
@@ -148,6 +151,10 @@
 	loadingText={undefined}
 	empty={$shoppingList.length === 0}
 	emptyText={$_('page.shoppingList.empty')}
+	error={fetchError && initialLoadDone}
+	errorText={$_('common.errorTitle')}
+	retryText={$_('common.retry')}
+	onRetry={fetchProducts}
 />
 
 {#if lineItems.length > 0}

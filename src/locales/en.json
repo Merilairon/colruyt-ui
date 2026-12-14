@@ -69,7 +69,9 @@
 		"bio": "Bio",
 		"addToFavourites": "Add to favourites",
 		"viewDetails": "View details for {name}",
-		"from": "From {value}"
+		"from": "From {value}",
+		"errorTitle": "Something went wrong",
+		"retry": "Try again"
 	},
 	"filter": {
 		"addTitle": "Add a new change filter",

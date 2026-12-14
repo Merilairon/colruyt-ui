@@ -18,15 +18,22 @@
 	});
 
 	let promotion: (Promotion & { message?: string }) | undefined = $state(undefined);
+	let fetchError = $state(false);
 
 	onMount(async () => {
+		await fetchPromotion();
+	});
+
+	async function fetchPromotion() {
+		fetchError = false;
 		try {
 			let response = await fetch(`${PUBLIC_API_BASE_URL}/promotions/${page.params.slug}`);
 			promotion = await response.json();
 		} catch (error) {
 			console.log(error);
+			fetchError = true;
 		}
-	});
+	}
 
 	const goBack = () => {
 		window.history.back();
@@ -43,7 +50,16 @@
 		<ArrowLeftOutline class="me-2 h-5 w-5" />
 		{$_('common.back')}
 	</Button>
-	{#if promotion && promotion.message !== 'Promotion not found'}
+	{#if fetchError}
+		<div class="loading-state">
+			<div class="flex flex-col items-center gap-3 text-center text-surface">
+				{$_('common.errorTitle')}
+				<Button color="light" class="cursor-pointer" onclick={fetchPromotion}>
+					{$_('common.retry')}
+				</Button>
+			</div>
+		</div>
+	{:else if promotion && promotion.message !== 'Promotion not found'}
 		<div class="mb-8">
 			<h1 class="mb-4 text-2xl font-bold text-surface">{$_('page.promotions.slug.info')}</h1>
 			<div class="space-y-1 text-surface">

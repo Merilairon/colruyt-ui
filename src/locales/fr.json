@@ -69,7 +69,9 @@
 		"bio": "Bio",
 		"addToFavourites": "Ajouter aux favoris",
 		"viewDetails": "Voir les détails de {name}",
-		"from": "À partir de {value}"
+		"from": "À partir de {value}",
+		"errorTitle": "Une erreur est survenue",
+		"retry": "Réessayer"
 	},
 	"filter": {
 		"addTitle": "Ajouter un nouveau filtre",

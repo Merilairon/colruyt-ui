@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import '@testing-library/jest-dom/vitest';
-import { render, screen } from '@testing-library/svelte';
+import { render, screen, fireEvent } from '@testing-library/svelte';
 import StateDisplay from './StateDisplay.svelte';
 
 describe('StateDisplay', () => {
@@ -48,5 +48,64 @@ describe('StateDisplay', () => {
 		});
 		// Loading block shown, empty block not shown
 		expect(screen.queryByText('No results found')).toBeNull();
+	});
+
+	it('shows errorText when error is true', () => {
+		render(StateDisplay, {
+			props: { loading: false, empty: false, emptyText: '', error: true, errorText: 'Oops' }
+		});
+		expect(screen.getByText('Oops')).toBeInTheDocument();
+	});
+
+	it('shows a retry button that calls onRetry when error is true', async () => {
+		const onRetry = vi.fn();
+		render(StateDisplay, {
+			props: {
+				loading: false,
+				empty: false,
+				emptyText: '',
+				error: true,
+				errorText: 'Oops',
+				retryText: 'Try again',
+				onRetry
+			}
+		});
+		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+		expect(onRetry).toHaveBeenCalledOnce();
+	});
+
+	it('does not render a retry button without retryText', () => {
+		render(StateDisplay, {
+			props: {
+				loading: false,
+				empty: false,
+				emptyText: '',
+				error: true,
+				errorText: 'Oops',
+				onRetry: () => {}
+			}
+		});
+		expect(screen.queryByRole('button')).toBeNull();
+	});
+
+	it('prefers error state over empty state when both are true', () => {
+		render(StateDisplay, {
+			props: {
+				loading: false,
+				empty: true,
+				emptyText: 'No results found',
+				error: true,
+				errorText: 'Oops'
+			}
+		});
+		expect(screen.getByText('Oops')).toBeInTheDocument();
+		expect(screen.queryByText('No results found')).toBeNull();
+	});
+
+	it('prefers loading state over error state when both are true', () => {
+		render(StateDisplay, {
+			props: { loading: true, error: true, errorText: 'Oops', emptyText: '', loadingText: '' }
+		});
+		expect(screen.queryByText('Oops')).toBeNull();
 	});
 });

@@ -18,6 +18,7 @@
 		{ value: 'desc', name: $_('sort.descending') }
 	];
 	let doneFetching = $state(false);
+	let fetchError = $state(false);
 
 	let paginationStatus = $derived.by(() => {
 		const start = pageSize * (helper.page - 1) + 1;
@@ -32,6 +33,7 @@
 	async function fetchPromotions(page: number) {
 		try {
 			doneFetching = false;
+			fetchError = false;
 			const response = await fetch(
 				`${PUBLIC_API_BASE_URL}/promotions?page=${page}&size=${pageSize}&sort=${selectedSortOption}`
 			);
@@ -40,6 +42,7 @@
 			promotions = data.promotions;
 		} catch (error) {
 			console.log(error);
+			fetchError = true;
 		}
 		doneFetching = true;
 	}
@@ -75,11 +78,15 @@
 
 <StateDisplay
 	loading={!doneFetching}
-	empty={promotions.length === 0 && doneFetching}
+	empty={promotions.length === 0 && doneFetching && !fetchError}
 	emptyText={$_('page.promotions.noneFound')}
+	error={fetchError && doneFetching}
+	errorText={$_('common.errorTitle')}
+	retryText={$_('common.retry')}
+	onRetry={() => fetchPromotions(helper.page)}
 />
 
-{#if promotions.length > 0}
+{#if promotions.length > 0 && !fetchError}
 	<div class="mb-4 flex flex-col items-center justify-center gap-2">
 		<div class="text-sm text-muted">
 			{$_('pagination.showing')}

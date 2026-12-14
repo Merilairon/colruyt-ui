@@ -20,8 +20,14 @@
 	});
 
 	let product = $state<Product | undefined>(undefined);
+	let fetchError = $state(false);
 
 	onMount(async () => {
+		await fetchProduct();
+	});
+
+	async function fetchProduct() {
+		fetchError = false;
 		try {
 			const productId = page.params.slug?.split('-').pop();
 			if (!productId) {
@@ -32,8 +38,9 @@
 			product = await response.json();
 		} catch (error) {
 			console.log(error);
+			fetchError = true;
 		}
-	});
+	}
 
 	const goBack = () => {
 		window.history.back();
@@ -52,7 +59,16 @@
 	</Button>
 </div>
 
-{#if product && product.message !== 'Product not found'}
+{#if fetchError}
+	<div class="loading-state">
+		<div class="flex flex-col items-center gap-3 text-center text-surface">
+			{$_('common.errorTitle')}
+			<Button color="light" class="cursor-pointer" onclick={fetchProduct}>
+				{$_('common.retry')}
+			</Button>
+		</div>
+	</div>
+{:else if product && product.message !== 'Product not found'}
 	<div class="container mx-auto px-4">
 		<div class="flex flex-col md:flex-row md:gap-10">
 			<div

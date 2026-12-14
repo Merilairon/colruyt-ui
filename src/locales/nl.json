@@ -69,7 +69,9 @@
 		"bio": "Bio",
 		"addToFavourites": "Toevoegen aan favorieten",
 		"viewDetails": "Details bekijken van {name}",
-		"from": "Vanaf {value}"
+		"from": "Vanaf {value}",
+		"errorTitle": "Er is iets misgegaan",
+		"retry": "Opnieuw proberen"
 	},
 	"filter": {
 		"addTitle": "Nieuw filter toevoegen",
