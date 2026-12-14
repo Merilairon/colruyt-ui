@@ -17,6 +17,7 @@ For setup, scripts, and deployment, see the top-level [README.md](../README.md).
 | [TECH_DEBT_PLAN.md](./TECH_DEBT_PLAN.md)         | Technical-debt audit (2026-12-13) and phased restructuring/CSS roadmap                        |
 | [ROADMAP.md](./ROADMAP.md)                       | Next improvements and new features (post tech-debt cycle), with priorities and open decisions |
 | [plan/SPRINT_1_PLAN.md](./plan/SPRINT_1_PLAN.md) | Sprint 1 execution plan (T3, T4, F3, T7, F4 frontend) with verified file references           |
+| [plan/SPRINT_2_PLAN.md](./plan/SPRINT_2_PLAN.md) | Sprint 2 execution plan (T2, T1, F6) with verified file references                            |
 
 ## Best Practices
 
