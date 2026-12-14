@@ -3,11 +3,11 @@
 	import { PaginationNav, Search, Spinner, Select, Toggle } from 'flowbite-svelte';
 	import { debounce } from '#lib/debounce';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
-	import products from '../../stores/products';
 	import { onMount } from 'svelte';
 	import ProductCard from '#lib/components/ProductCard.svelte';
 	import { goto } from '$app/navigation';
 	import { _ } from 'svelte-i18n';
+	import type { Product } from '#lib/pricing';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	let pageSize = $state(60);
@@ -16,6 +16,8 @@
 	let includeUnavailable = $state(false);
 	let savedSearchValue = $state('');
 	let selectedSortValue = $state('asc');
+	/** Route-scoped data: the products page owns its product set. */
+	let products = $state<Product[]>([]);
 
 	onMount(async () => {
 		if (page.url.searchParams.get('includeUnavailable')) {
@@ -97,7 +99,7 @@
 				if (pageSize > data.total) {
 					helper.end = data.total;
 				}
-				products.set(data.products || []);
+				products = data.products || [];
 			})
 			.catch((error) => {
 				if (error?.name === 'AbortError') return;
@@ -157,7 +159,7 @@
 	</Toggle>
 </div>
 
-{#if $products.length === 0}
+{#if products.length === 0}
 	<div class="loading-state animate-pulse">
 		<div class="text-center">
 			{#if savedSearchValue}
@@ -182,7 +184,7 @@
 	<div
 		class="mb-4 grid grid-flow-row auto-rows-max gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
-		{#each $products as product (product.productId)}
+		{#each products as product (product.productId)}
 			<ProductCard {product} includeFavouriteButton={true} />
 		{/each}
 	</div>

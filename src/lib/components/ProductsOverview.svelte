@@ -2,11 +2,11 @@
 	import { page } from '$app/state';
 	import { PaginationNav, Spinner } from 'flowbite-svelte';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
-	import products from '../../stores/products';
 	import { onMount } from 'svelte';
 	import ProductCard from '#lib/components/ProductCard.svelte';
 	import { goto } from '$app/navigation';
 	import { _ } from 'svelte-i18n';
+	import type { Product } from '#lib/pricing';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	let {
@@ -18,6 +18,8 @@
 	let pageSize = 60;
 	let helper = $state({ start: 1, end: pageSize, page: 1, total: 100 });
 	let doneFetching = $state(false);
+	/** Route-scoped data: each accordion instance owns its product set. */
+	let products = $state<Product[]>([]);
 
 	onMount(async () => {
 		await fetchProducts(helper.page);
@@ -36,7 +38,7 @@
 				if (pageSize > data.total) {
 					helper.end = data.total;
 				}
-				products.set(data.products);
+				products = data.products;
 				doneFetching = true;
 			})
 			.catch((error) => {
@@ -62,13 +64,13 @@
 	};
 </script>
 
-{#if $products.length === 0 && !doneFetching}
+{#if products.length === 0 && !doneFetching}
 	<div class="loading-state animate-pulse">
 		<div class="text-center">
 			<Spinner />
 		</div>
 	</div>
-{:else if $products.length === 0 && doneFetching}
+{:else if products.length === 0 && doneFetching}
 	<div class="loading-state">
 		<div class="text-center text-surface">{$_('page.products.noneFound')}</div>
 	</div>
@@ -87,7 +89,7 @@
 	<div
 		class="mb-4 grid grid-flow-row auto-rows-max gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
-		{#each $products as product (product.productId)}
+		{#each products as product (product.productId)}
 			<ProductCard {product} includeFavouriteButton={true} />
 		{/each}
 	</div>

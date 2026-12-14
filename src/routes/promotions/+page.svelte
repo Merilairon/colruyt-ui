@@ -1,16 +1,17 @@
 <script lang="ts">
 	import { Button, PaginationNav, Select } from 'flowbite-svelte';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
-	import promotions from '../../stores/promotions';
 	import { onMount } from 'svelte';
 	import PromotionCard from '#lib/components/PromotionCard.svelte';
 	import { _ } from 'svelte-i18n';
 	import StateDisplay from '#lib/components/StateDisplay.svelte';
+	import type { Promotion } from '#lib/pricing';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	let pageSize = 60;
 	let helper = $state({ page: 1, total: 100 });
-	let filteredPromotions = $state($promotions);
+	/** Route-scoped data: the promotions page owns its promotion set. */
+	let promotions = $state<Promotion[]>([]);
 	let selectedSortOption = $state('desc');
 	let sortOptions = [
 		{ value: 'asc', name: $_('sort.ascending') },
@@ -36,8 +37,7 @@
 			);
 			const data = await response.json();
 			helper.total = data.total;
-			promotions.set(data.promotions);
-			filteredPromotions = $promotions;
+			promotions = data.promotions;
 		} catch (error) {
 			console.log(error);
 		}
@@ -75,11 +75,11 @@
 
 <StateDisplay
 	loading={!doneFetching}
-	empty={filteredPromotions.length === 0 && doneFetching}
+	empty={promotions.length === 0 && doneFetching}
 	emptyText={$_('page.promotions.noneFound')}
 />
 
-{#if filteredPromotions.length > 0}
+{#if promotions.length > 0}
 	<div class="mb-4 flex flex-col items-center justify-center gap-2">
 		<div class="text-sm text-muted">
 			{$_('pagination.showing')}
@@ -95,7 +95,7 @@
 	<div
 		class="mb-4 grid grid-flow-row auto-rows-max gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
-		{#each filteredPromotions as promotion (promotion.promotionId)}
+		{#each promotions as promotion (promotion.promotionId)}
 			<PromotionCard {promotion} />
 		{/each}
 	</div>
