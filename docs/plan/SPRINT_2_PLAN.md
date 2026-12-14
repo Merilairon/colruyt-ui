@@ -1,7 +1,7 @@
 # Sprint 2 Plan — Reliability Core (error states, route-scoped data, favourites dashboard)
 
 **Date:** 2026-12-13
-**Status:** Proposed — ready to execute
+**Status:** Executed 2026-12-13 — T2 (`0d159cd`), T1 (`b27c4ac`), F6 (`8118e0d`); all gates green at close (171 unit tests, 12 e2e)
 **Scope:** Roadmap items T1, T2 and F6, as sequenced in [ROADMAP.md](../ROADMAP.md) §4 (sprint 2). Zero backend work required — verified against the colruyt-scraper source (commit `fd6c798`) and the current frontend (post-sprint-1, commit `12cadee`).
 **Predecessor:** [SPRINT_1_PLAN.md](./SPRINT_1_PLAN.md) — executed on 2026-12-13 (T3, T4, F3, F4-part landed; T7 awaiting the manual Renovate GitHub App install)
 

@@ -1,7 +1,7 @@
 # Sprint 1 Plan — Quick Wins (i18n, contrast, countdown badges, Renovate, sort/availability)
 
 **Date:** 2026-12-13
-**Status:** Proposed — ready to execute
+**Status:** Executed 2026-12-13 — T3 (`5af65ac`), F3 (`cf81f4e`), F4 (`175a8eb`), T4 (`12cadee`); T7 remains open (manual Renovate GitHub App install); all gates green at close
 **Scope:** Roadmap items T3, T4, F3, T7 and the frontend slice of F4, as sequenced in [ROADMAP.md](../ROADMAP.md) §4 (sprint 1). Zero backend work required — every item runs against what the deployed API already supports.
 **Verification basis:** every file reference, string site, and API param below was confirmed against the actual code on 2026-12-13 (backend findings against colruyt-scraper source, commit `fd6c798`).
 
