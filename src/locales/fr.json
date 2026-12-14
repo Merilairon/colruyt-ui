@@ -40,7 +40,8 @@
 		"favourites": {
 			"nav": "Favoris",
 			"empty": "Ajoutez des favoris pour les voir ici",
-			"noneFound": "Aucun produit favori trouvé"
+			"noneFound": "Aucun produit favori trouvé",
+			"addAll": "Tout ajouter à la liste de courses"
 		},
 		"shoppingList": {
 			"nav": "Liste de courses",

@@ -40,7 +40,8 @@
 		"favourites": {
 			"nav": "Favourites",
 			"empty": "Add some favourites to see them here",
-			"noneFound": "No favourite products found"
+			"noneFound": "No favourite products found",
+			"addAll": "Add all to shopping list"
 		},
 		"shoppingList": {
 			"nav": "Shopping List",

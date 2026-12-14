@@ -1,16 +1,19 @@
 <script lang="ts">
 	import favourites from '../../stores/favourite';
+	import { addToShoppingList } from '../../stores/shoppingList';
 	import { onMount } from 'svelte';
 	import ProductCard from '#lib/components/ProductCard.svelte';
-	import { PaginationNav } from 'flowbite-svelte';
+	import { Button, PaginationNav, Select } from 'flowbite-svelte';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import { _ } from 'svelte-i18n';
 	import StateDisplay from '#lib/components/StateDisplay.svelte';
+	import type { Product } from '#lib/pricing';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	let pageSize = 60;
 	let helper = $state({ page: 1, total: 100 });
-	let filteredProducts: [] = $state([]);
+	let filteredProducts = $state<Product[]>([]);
+	let selectedSortOption = $state('asc');
 	let doneFetching = $state(false);
 	let fetchError = $state(false);
 
@@ -33,7 +36,7 @@
 			doneFetching = false;
 			fetchError = false;
 			const response = await fetch(
-				`${PUBLIC_API_BASE_URL}/products?page=${page}&size=${pageSize}&favourites=${$favourites}`
+				`${PUBLIC_API_BASE_URL}/products?page=${page}&size=${pageSize}&sort=${selectedSortOption}&favourites=${$favourites}`
 			);
 			const data = await response.json();
 			helper.total = data.total;
@@ -46,6 +49,18 @@
 		}
 	}
 
+	const handleSortChange = () => {
+		// the backend sorts the favourites set by price-change percentage
+		helper.page = 1;
+		fetchProducts(helper.page);
+	};
+
+	const addAllToShoppingList = () => {
+		for (const product of filteredProducts) {
+			addToShoppingList(product.productId);
+		}
+	};
+
 	const handlePageChange = (pageNr: number) => {
 		helper.page = pageNr;
 		fetchProducts(helper.page);
@@ -53,6 +68,28 @@
 </script>
 
 <h1 class="mb-6 text-2xl font-bold text-surface">{$_('page.favourites.nav')}</h1>
+
+{#if $favourites.length > 0}
+	<div class="mb-6 flex w-full max-w-md items-center gap-2">
+		<Select
+			onchange={handleSortChange}
+			class="flex-1"
+			items={[
+				{ value: 'asc', name: $_('sort.biggestDiscount') },
+				{ value: 'desc', name: $_('sort.biggestIncrease') }
+			]}
+			bind:value={selectedSortOption}
+		/>
+		<Button
+			color="light"
+			class="shrink-0 cursor-pointer"
+			disabled={filteredProducts.length === 0}
+			onclick={addAllToShoppingList}
+		>
+			{$_('page.favourites.addAll')}
+		</Button>
+	</div>
+{/if}
 
 {#if $favourites.length === 0}
 	<div class="loading-state">

@@ -40,7 +40,8 @@
 		"favourites": {
 			"nav": "Favorieten",
 			"empty": "Voeg favorieten toe om ze hier te zien",
-			"noneFound": "Geen favoriete producten gevonden"
+			"noneFound": "Geen favoriete producten gevonden",
+			"addAll": "Alles toevoegen aan boodschappenlijst"
 		},
 		"shoppingList": {
 			"nav": "Boodschappenlijst",
