@@ -45,6 +45,8 @@ export interface Product extends PricedProduct {
 	squareImage: string;
 	thumbNail?: string;
 	technicalArticleNumber: string;
+	topCategoryId?: string;
+	topCategoryName?: string;
 	priceChanges?: PriceChange[];
 	message?: string;
 }
