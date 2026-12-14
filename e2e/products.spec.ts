@@ -67,16 +67,19 @@ test.describe('products', () => {
 
 		await expect(page).toHaveURL(/sort=priceAsc/);
 
-		// The rendered price tags must be non-decreasing down the grid.
-		const prices = await page
-			.locator('.price-tag')
-			.evaluateAll((tags) =>
-				tags.map((tag) => parseFloat(tag.textContent?.replace('€', '') ?? 'NaN'))
-			);
-		expect(prices.length).toBeGreaterThan(1);
-		for (let i = 1; i < prices.length; i++) {
-			expect(prices[i]).toBeGreaterThanOrEqual(prices[i - 1]);
-		}
+		// The rendered price tags must be non-decreasing down the grid; poll
+		// until the re-render lands (waitForResponse can beat the DOM update).
+		await expect(async () => {
+			const prices = await page
+				.locator('.price-tag')
+				.evaluateAll((tags) =>
+					tags.map((tag) => parseFloat(tag.textContent?.replace('€', '') ?? 'NaN'))
+				);
+			expect(prices.length).toBeGreaterThan(1);
+			for (let i = 1; i < prices.length; i++) {
+				expect(prices[i]).toBeGreaterThanOrEqual(prices[i - 1]);
+			}
+		}).toPass();
 	});
 
 	test('filtering by price range narrows the grid and persists in the URL', async ({ page }) => {
@@ -92,16 +95,19 @@ test.describe('products', () => {
 		await expect(page).toHaveURL(/maxPrice=2/);
 
 		// Every rendered card must respect the inclusive upper bound on the
-		// newest basic price (the backend filter's semantics).
-		const prices = await page
-			.locator('.price-tag')
-			.evaluateAll((tags) =>
-				tags.map((tag) => parseFloat(tag.textContent?.replace('€', '') ?? 'NaN'))
-			);
-		expect(prices.length).toBeGreaterThan(0);
-		for (const price of prices) {
-			expect(price).toBeLessThanOrEqual(2);
-		}
+		// newest basic price (the backend filter's semantics); poll until the
+		// re-render lands (waitForResponse can beat the DOM update).
+		await expect(async () => {
+			const prices = await page
+				.locator('.price-tag')
+				.evaluateAll((tags) =>
+					tags.map((tag) => parseFloat(tag.textContent?.replace('€', '') ?? 'NaN'))
+				);
+			expect(prices.length).toBeGreaterThan(0);
+			for (const price of prices) {
+				expect(price).toBeLessThanOrEqual(2);
+			}
+		}).toPass();
 	});
 
 	test('opens a product detail page from the grid', async ({ page }) => {

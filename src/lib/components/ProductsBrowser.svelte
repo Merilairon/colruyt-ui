@@ -290,11 +290,11 @@
 </div>
 
 {#if categories.length > 0}
-	<div class="mb-6" role="group" aria-label={$_('page.products.categories')}>
+	<div class="mb-6 flex flex-wrap gap-2" role="group" aria-label={$_('page.products.categories')}>
 		<Button
 			pill
 			color={selectedCategoryId === undefined ? 'primary' : 'light'}
-			class="me-2 cursor-pointer"
+			class="cursor-pointer"
 			aria-pressed={selectedCategoryId === undefined}
 			onclick={() => handleCategoryChange(undefined)}
 		>
@@ -304,7 +304,7 @@
 			<Button
 				pill
 				color={selectedCategoryId === category.topCategoryId ? 'primary' : 'light'}
-				class="me-2 cursor-pointer"
+				class="cursor-pointer"
 				aria-pressed={selectedCategoryId === category.topCategoryId}
 				onclick={() => handleCategoryChange(category.topCategoryId)}
 			>
