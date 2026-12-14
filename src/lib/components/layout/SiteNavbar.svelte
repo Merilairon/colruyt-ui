@@ -97,6 +97,7 @@
 						bind:value={$locale}
 						onchange={() => (mobileMenuOpen = false)}
 						placeholder={undefined}
+						data-locale-select
 						class="w-full"
 					>
 						{#each $locales as l (l)}
@@ -145,7 +146,7 @@
 		{@render connectivityBadge()}
 		<DarkMode class="cursor-pointer" />
 		<div class="w-36 shrink-0">
-			<Select bind:value={$locale} placeholder={undefined}>
+			<Select bind:value={$locale} placeholder={undefined} data-locale-select>
 				{#each $locales as l (l)}
 					<option value={l}>{$_(`locale.${l}`)}</option>
 				{/each}

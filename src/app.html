@@ -7,6 +7,23 @@
 		%sveltekit.head%
 	</head>
 	<body class="bg-gray-50 dark:bg-gray-900" data-sveltekit-preload-data="hover">
+		<script>
+			// Language changes made before Svelte finishes hydrating are lost
+			// (SSR HTML looks interactive but has no handlers yet), so capture
+			// them natively: the stored choice is picked up by the layout
+			// after hydration. Runs for every change, so it also persists the
+			// chosen language across reloads.
+			document.addEventListener('change', function (event) {
+				var el = event.target;
+				if (el && el.matches && el.matches('select[data-locale-select]')) {
+					try {
+						localStorage.setItem('locale', el.value);
+					} catch (error) {
+						/* private mode etc. */
+					}
+				}
+			});
+		</script>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>

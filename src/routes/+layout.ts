@@ -7,10 +7,10 @@ import { normalizeLocale } from '#lib/normalizeLocale';
 
 export const load = async () => {
 	if (browser) {
-		// Normalize to a supported 2-letter code (en/fr/nl): the navbar language
-		// select binds $locale against those option values, so a raw
-		// navigator.language like "en-US" would match nothing and render blank.
-		locale.set(normalizeLocale(window.navigator.language));
+		// Prefer the persisted language (captured by the inline app.html script,
+		// including pre-hydration changes) over the browser locale.
+		const stored = localStorage.getItem('locale');
+		locale.set(normalizeLocale(stored ?? window.navigator.language));
 		await initAuth();
 	}
 	await waitLocale();

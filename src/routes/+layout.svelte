@@ -10,6 +10,8 @@
 	import ScrollToTop from '#lib/components/layout/ScrollToTop.svelte';
 	import ToastStack from '#lib/components/layout/ToastStack.svelte';
 	import { registerServiceWorker } from '#lib/components/layout/registerServiceWorker';
+	import { locale } from 'svelte-i18n';
+	import { normalizeLocale } from '#lib/normalizeLocale';
 
 	interface Props {
 		children?: import('svelte').Snippet;
@@ -26,6 +28,12 @@
 	onMount(() => {
 		if (browser) {
 			registerServiceWorker();
+
+			// Re-apply the persisted language: a change made while the app was
+			// still hydrating was captured natively (app.html) but may have
+			// landed after the layout load already ran with the old value.
+			const stored = localStorage.getItem('locale');
+			if (stored) locale.set(normalizeLocale(stored));
 
 			import('#lib/components/CookieNotice.svelte')
 				.then((module) => {
