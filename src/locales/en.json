@@ -6,11 +6,14 @@
 			"noneFound": "No products found",
 			"noResults": "No results found",
 			"includeUnavailable": "Include unavailable products",
+			"seoTitle": "Colruyt products",
+			"seoDescription": "An overview of all the products at Colruyt",
 			"slug": {
 				"productInfo": "More product information",
 				"inclVat": "incl. VAT",
 				"inclVatFrom": "incl. VAT from {quantity}",
-				"notFound": "Product not found"
+				"notFound": "Product not found",
+				"seoDescription": "Check the price and price history of {name} at Colruyt. Current price: €{price}."
 			}
 		},
 		"changes": {
@@ -34,7 +37,8 @@
 				"productList": "Product list",
 				"notFound": "Promotion not found",
 				"benefitFrom": "From: {value}",
-				"benefitTo": "To: {value}"
+				"benefitTo": "To: {value}",
+				"seoDescription": "Discover this Colruyt promotion and the products it applies to."
 			}
 		},
 		"favourites": {

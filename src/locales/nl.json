@@ -6,11 +6,14 @@
 			"noneFound": "Geen producten gevonden",
 			"noResults": "Geen resultaten gevonden",
 			"includeUnavailable": "Ook niet-beschikbare producten tonen",
+			"seoTitle": "Colruyt producten",
+			"seoDescription": "Een overzicht van alle producten bij Colruyt",
 			"slug": {
 				"productInfo": "Meer product informatie",
 				"inclVat": "incl. btw",
 				"inclVatFrom": "incl. btw vanaf {quantity}",
-				"notFound": "Product niet gevonden"
+				"notFound": "Product niet gevonden",
+				"seoDescription": "Bekijk de prijs en prijsgeschiedenis van {name} bij Colruyt. Huidige prijs: €{price}."
 			}
 		},
 		"changes": {
@@ -34,7 +37,8 @@
 				"productList": "Productlijst",
 				"notFound": "Promotie niet gevonden",
 				"benefitFrom": "Vanaf: {value}",
-				"benefitTo": "Tot: {value}"
+				"benefitTo": "Tot: {value}",
+				"seoDescription": "Ontdek deze Colruyt-promotie en de producten waarvoor ze geldt."
 			}
 		},
 		"favourites": {

@@ -7,18 +7,27 @@
 	import StateDisplay from '#lib/components/StateDisplay.svelte';
 	import type { Promotion } from '#lib/pricing';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 
 	let pageSize = 60;
-	let helper = $state({ page: 1, total: 100 });
+	// svelte-ignore state_referenced_locally
+	let helper = $state({ page: 1, total: data?.total ?? 100 });
 	/** Route-scoped data: the promotions page owns its promotion set. */
-	let promotions = $state<Promotion[]>([]);
-	let selectedSortOption = $state('desc');
+	// svelte-ignore state_referenced_locally
+	let promotions = $state<Promotion[]>(data?.promotions ?? []);
+	// svelte-ignore state_referenced_locally
+	let selectedSortOption = $state(data?.sort ?? 'desc');
 	let sortOptions = [
 		{ value: 'asc', name: $_('sort.ascending') },
 		{ value: 'desc', name: $_('sort.descending') }
 	];
-	let doneFetching = $state(false);
-	let fetchError = $state(false);
+	/** Seeded by the load function (F10): the server rendered the first page. */
+	// svelte-ignore state_referenced_locally
+	let doneFetching = $state(data !== undefined);
+	// svelte-ignore state_referenced_locally
+	let fetchError = $state(data?.error ?? false);
 
 	let paginationStatus = $derived.by(() => {
 		const start = pageSize * (helper.page - 1) + 1;
@@ -27,6 +36,8 @@
 	});
 
 	onMount(async () => {
+		// Seeded by the load function: no client-side refetch on load (F10).
+		if (data) return;
 		await fetchPromotions(helper.page);
 	});
 

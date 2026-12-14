@@ -6,11 +6,14 @@
 			"noneFound": "Aucun produit trouvé",
 			"noResults": "Aucun résultat trouvé",
 			"includeUnavailable": "Inclure les produits indisponibles",
+			"seoTitle": "Produits Colruyt",
+			"seoDescription": "Un aperçu de tous les produits chez Colruyt",
 			"slug": {
 				"productInfo": "Plus d'informations sur le produit",
 				"inclVat": "TVA comprise",
 				"inclVatFrom": "TVA comprise à partir de {quantity}",
-				"notFound": "Produit introuvable"
+				"notFound": "Produit introuvable",
+				"seoDescription": "Consultez le prix et l'historique des prix de {name} chez Colruyt. Prix actuel : €{price}."
 			}
 		},
 		"changes": {
@@ -34,7 +37,8 @@
 				"productList": "Liste des produits",
 				"notFound": "Promotion introuvable",
 				"benefitFrom": "À partir de : {value}",
-				"benefitTo": "Jusqu'à : {value}"
+				"benefitTo": "Jusqu'à : {value}",
+				"seoDescription": "Découvrez cette promotion Colruyt et les produits concernés."
 			}
 		},
 		"favourites": {

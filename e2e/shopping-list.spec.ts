@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { waitForHydration } from './helpers';
 
 test.describe('shopping list', () => {
 	test.beforeEach(async ({ page }) => {
@@ -12,6 +13,9 @@ test.describe('shopping list', () => {
 
 		const firstCard = page.getByRole('link', { name: /View details for/ }).first();
 		await firstCard.waitFor();
+		// The grid is server-rendered; clicks before hydration are lost.
+		await waitForHydration(page, 'input[type="search"]', 'input');
+
 		await page.getByRole('button', { name: 'Add', exact: true }).first().click();
 
 		await page.goto('/shopping-list');

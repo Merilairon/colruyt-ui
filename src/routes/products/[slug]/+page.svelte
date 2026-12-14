@@ -3,13 +3,15 @@
 	import { A, Badge, Button, Spinner } from 'flowbite-svelte';
 	import { ArrowLeftOutline } from 'flowbite-svelte-icons';
 	import { afterNavigate } from '$app/navigation';
-	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
 	import { hasActivePromotion, type Product } from '#lib/pricing';
 	import { safeImageUrl } from '#lib/image';
 	import ShoppingListControls from '#lib/components/ShoppingListControls.svelte';
 	import PriceHistoryChart from '#lib/components/product-detail/PriceHistoryChart.svelte';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 
 	let previousPage: string = '/products';
 
@@ -19,12 +21,11 @@
 			from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
 	});
 
-	let product = $state<Product | undefined>(undefined);
-	let fetchError = $state(false);
-
-	onMount(async () => {
-		await fetchProduct();
-	});
+	/** Seeded by the load function (F10); the retry button refetches client-side. */
+	// svelte-ignore state_referenced_locally
+	let product = $state<Product | undefined>(data?.product);
+	// svelte-ignore state_referenced_locally
+	let fetchError = $state(data?.error ?? false);
 
 	async function fetchProduct() {
 		fetchError = false;
@@ -46,6 +47,27 @@
 		window.history.back();
 	};
 </script>
+
+<svelte:head>
+	{#if product && product.message !== 'Product not found'}
+		<title>{product.LongName} — Colruyt</title>
+		<meta
+			name="description"
+			content={$_('page.products.slug.seoDescription', {
+				values: { name: product.LongName, price: product?.prices?.[0]?.basicPrice ?? 0 }
+			})}
+		/>
+		<meta property="og:title" content={product.LongName} />
+		<meta
+			property="og:description"
+			content={$_('page.products.slug.seoDescription', {
+				values: { name: product.LongName, price: product?.prices?.[0]?.basicPrice ?? 0 }
+			})}
+		/>
+		<meta property="og:image" content={safeImageUrl(product.squareImage)} />
+		<meta property="og:type" content="product" />
+	{/if}
+</svelte:head>
 
 <div>
 	<Button

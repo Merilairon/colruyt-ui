@@ -9,18 +9,47 @@
 	import { goto } from '$app/navigation';
 	import { _ } from 'svelte-i18n';
 	import type { Product } from '#lib/pricing';
+	import { productsQueryString, type ProductsPageParams } from '#lib/api/products';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
-	let pageSize = $state(60);
+	interface ProductsBrowserInitial {
+		params: ProductsPageParams;
+		products: Product[];
+		total: number;
+		error: boolean;
+	}
+
+	/** Server-loaded first page (F10). Absent only when the component is used without a load function. */
+	let { initial }: { initial?: ProductsBrowserInitial } = $props();
+
 	// svelte-ignore state_referenced_locally
-	let helper = $state({ start: 1, end: pageSize, page: 1, total: 100 });
-	let includeUnavailable = $state(false);
-	let savedSearchValue = $state('');
-	let selectedSortValue = $state('asc');
+	const seededParams = initial?.params;
+	const initialPage = seededParams?.page ?? 1;
+	const initialPageSize = seededParams?.pageSize ?? 60;
+	// svelte-ignore state_referenced_locally
+	const initialTotal = initial?.total ?? 100;
+
+	let pageSize = $state(initialPageSize);
+	let helper = $state({
+		start: 1 + initialPageSize * (initialPage - 1),
+		end: initialPageSize > initialTotal ? initialTotal : initialPageSize * initialPage,
+		page: initialPage,
+		total: initialTotal
+	});
+	let includeUnavailable = $state(seededParams?.includeUnavailable ?? false);
+	let savedSearchValue = $state(seededParams?.searchValue ?? '');
+	let selectedSortValue = $state(seededParams?.sort ?? 'asc');
+	let selectedCategoryId = $state<string | undefined>(seededParams?.topCategoryId);
+	let minPrice = $state<number | undefined>(seededParams?.minPrice);
+	let maxPrice = $state<number | undefined>(seededParams?.maxPrice);
 	/** Route-scoped data: the products page owns its product set. */
-	let products = $state<Product[]>([]);
+	// svelte-ignore state_referenced_locally
+	let products = $state<Product[]>(initial?.products ?? []);
 
 	onMount(async () => {
+		// Seeded by the load function: no client-side refetch on load (F10).
+		if (initial) return;
+
 		if (page.url.searchParams.get('includeUnavailable')) {
 			includeUnavailable = page.url.searchParams.get('includeUnavailable') === 'true';
 		}
@@ -41,7 +70,7 @@
 		if (page.url.searchParams.get('searchValue')) {
 			savedSearchValue = page.url.searchParams.get('searchValue') || '';
 		}
-		await fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
+		await fetchProducts();
 	});
 
 	const searchProductsDebounced = debounce(searchProducts);
@@ -52,9 +81,37 @@
 		url.searchParams.set('page', helper.page.toString());
 		url.searchParams.set('pageSize', pageSize.toString());
 		url.searchParams.set('includeUnavailable', includeUnavailable.toString());
+		if (selectedCategoryId) {
+			url.searchParams.set('topCategoryId', selectedCategoryId);
+		} else {
+			url.searchParams.delete('topCategoryId');
+		}
+		if (minPrice !== undefined) {
+			url.searchParams.set('minPrice', String(minPrice));
+		} else {
+			url.searchParams.delete('minPrice');
+		}
+		if (maxPrice !== undefined) {
+			url.searchParams.set('maxPrice', String(maxPrice));
+		} else {
+			url.searchParams.delete('maxPrice');
+		}
 
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
 		goto(url, { shallow: true, replace: true, state: page.state });
+	}
+
+	function currentParams(): ProductsPageParams {
+		return {
+			page: helper.page,
+			pageSize,
+			searchValue: savedSearchValue,
+			includeUnavailable,
+			sort: selectedSortValue,
+			topCategoryId: selectedCategoryId,
+			minPrice,
+			maxPrice
+		};
 	}
 
 	function searchProducts(event: Event) {
@@ -69,32 +126,21 @@
 		}
 
 		persistFiltersInUrl();
-
-		fetchProducts(
-			helper.page,
-			!includeUnavailable,
-			savedSearchValue ? savedSearchValue : undefined,
-			selectedSortValue
-		);
+		fetchProducts();
 	}
 
 	let fetchController: AbortController | undefined;
-	let fetchError = $state(false);
+	// svelte-ignore state_referenced_locally
+	let fetchError = $state(initial?.error ?? false);
 
-	function fetchProducts(
-		page: number,
-		isAvailable: boolean,
-		searchValue: string | undefined,
-		sortValue: string | undefined
-	) {
+	function fetchProducts() {
 		fetchError = false;
 		fetchController?.abort();
 		const controller = new AbortController();
 		fetchController = controller;
-		fetch(
-			`${PUBLIC_API_BASE_URL}/products?isAvailable=${isAvailable}&page=${page}&size=${pageSize}${searchValue ? `&search=${searchValue}` : ''}${sortValue ? `&sort=${sortValue}` : ''}`,
-			{ signal: controller.signal }
-		)
+		fetch(`${PUBLIC_API_BASE_URL}/products?${productsQueryString(currentParams())}`, {
+			signal: controller.signal
+		})
 			.then((response) => response.json())
 			.then((data) => {
 				if (!data) return;
@@ -113,16 +159,11 @@
 	}
 
 	const retryFetch = () => {
-		fetchProducts(
-			helper.page,
-			!includeUnavailable,
-			savedSearchValue ? savedSearchValue : undefined,
-			selectedSortValue
-		);
+		fetchProducts();
 	};
 
 	const handleSortChange = () => {
-		fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
+		fetchProducts();
 	};
 
 	const handleAvailabilityChange = () => {
@@ -132,7 +173,7 @@
 		helper.end = pageSize;
 
 		persistFiltersInUrl();
-		fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
+		fetchProducts();
 	};
 
 	const handlePageChange = (pageNr: number) => {
@@ -142,13 +183,13 @@
 		helper.end = helper.start + pageSize - 1;
 
 		persistFiltersInUrl();
-		fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
+		fetchProducts();
 	};
 </script>
 
 <svelte:head>
-	<title>Colruyt products</title>
-	<meta name="description" content="An overview of all the products at Colruyt" />
+	<title>{$_('page.products.seoTitle')}</title>
+	<meta name="description" content={$_('page.products.seoDescription')} />
 </svelte:head>
 
 <h1 class="mb-6 text-2xl font-bold text-surface">{$_('page.products.nav')}</h1>

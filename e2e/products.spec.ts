@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { waitForHydration } from './helpers';
 
 test.describe('products', () => {
 	test('loads the product grid', async ({ page }) => {
@@ -14,6 +15,10 @@ test.describe('products', () => {
 
 		const productLinks = page.getByRole('link', { name: /View details for/ });
 		await productLinks.first().waitFor();
+
+		// The grid is server-rendered, so the input is visible before hydration;
+		// typing before hydration completes would be lost.
+		await waitForHydration(page, 'input[type="search"]', 'input');
 
 		await page.getByPlaceholder('Search').fill('zzzz-no-such-product-xyz');
 		// The search input is debounced (300ms) and triggers URL-driven shallow navigation.

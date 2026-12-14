@@ -1,14 +1,24 @@
 import { expect, test, type Page } from '@playwright/test';
+import { waitForHydration } from './helpers';
 
 /**
  * Seeds favourites with products that have a non-zero P1 price change, so the
- * price-change badges on the favourites grid are guaranteed to render. The
- * products are taken from the live API via the app's own requests.
+ * price-change badges on the favourites grid are guaranteed to render.
+ * With SSR (F10) the first products page is fetched server-side, so no
+ * client-side request happens on load; we trigger one via the availability
+ * toggle to learn the API base URL, then query the changes endpoint for
+ * products with price changes.
  */
 async function seedFavourites(page: Page): Promise<string[]> {
 	await page.goto('/products');
-	const response = await page.waitForResponse((r) => r.url().includes('/products?'));
+	await page.locator('[data-index]').first().waitFor();
+	await waitForHydration(page, 'input[type="search"]', 'input');
+
+	const responsePromise = page.waitForResponse((r) => r.url().includes('/products?'));
+	await page.getByText('Include unavailable products').click();
+	const response = await responsePromise;
 	const apiBase = response.url().split('/products?')[0];
+
 	const changes = await page.evaluate(async (apiBase: string) => {
 		const res = await fetch(`${apiBase}/products/changes?page=1&size=5`);
 		return res.json();

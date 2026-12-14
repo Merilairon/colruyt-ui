@@ -3,11 +3,14 @@
 	import { afterNavigate } from '$app/navigation';
 	import { Button, Spinner } from 'flowbite-svelte';
 	import { ArrowLeftOutline } from 'flowbite-svelte-icons';
-	import { onMount } from 'svelte';
 	import { _ } from 'svelte-i18n';
 	import { type Promotion } from '#lib/pricing';
 	import ProductCard from '#lib/components/ProductCard.svelte';
+	import { safeImageUrl } from '#lib/image';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
 
 	let previousPage: string = '/promotions';
 
@@ -17,12 +20,11 @@
 			from?.url.href.replace(from?.url.protocol + '//' + from?.url.host, '') || previousPage;
 	});
 
-	let promotion: (Promotion & { message?: string }) | undefined = $state(undefined);
-	let fetchError = $state(false);
-
-	onMount(async () => {
-		await fetchPromotion();
-	});
+	/** Seeded by the load function (F10); the retry button refetches client-side. */
+	// svelte-ignore state_referenced_locally
+	let promotion: (Promotion & { message?: string }) | undefined = $state(data?.promotion);
+	// svelte-ignore state_referenced_locally
+	let fetchError = $state(data?.error ?? false);
 
 	async function fetchPromotion() {
 		fetchError = false;
@@ -39,6 +41,22 @@
 		window.history.back();
 	};
 </script>
+
+<svelte:head>
+	{#if promotion && promotion.message !== 'Promotion not found'}
+		<title>{promotion.promotionTexts?.[0]?.text ?? promotion.promotionId} — Colruyt</title>
+		<meta name="description" content={$_('page.promotions.slug.seoDescription')} />
+		<meta
+			property="og:title"
+			content={promotion.promotionTexts?.[0]?.text ?? promotion.promotionId}
+		/>
+		<meta property="og:description" content={$_('page.promotions.slug.seoDescription')} />
+		{#if promotion.products?.[0]?.squareImage}
+			<meta property="og:image" content={safeImageUrl(promotion.products[0].squareImage)} />
+		{/if}
+		<meta property="og:type" content="website" />
+	{/if}
+</svelte:head>
 
 <div>
 	<Button
