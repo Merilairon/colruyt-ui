@@ -53,13 +53,13 @@
 
 {#if $favourites.length === 0}
 	<div class="loading-state">
-		<div class="text-center text-muted">Add some favourites to see them here</div>
+		<div class="text-center text-muted">{$_('page.favourites.empty')}</div>
 	</div>
 {:else}
 	<StateDisplay
 		loading={!doneFetching && filteredProducts.length === 0}
 		empty={doneFetching && filteredProducts.length === 0}
-		emptyText="No favourite products found"
+		emptyText={$_('page.favourites.noneFound')}
 	/>
 
 	{#if filteredProducts.length > 0}
@@ -102,11 +102,11 @@
 				size="large"
 			>
 				{#snippet prevContent()}
-					<span class="sr-only">Previous</span>
+					<span class="sr-only">{$_('pagination.previous')}</span>
 					<ArrowLeftOutline class="h-5 w-5" />
 				{/snippet}
 				{#snippet nextContent()}
-					<span class="sr-only">Next</span>
+					<span class="sr-only">{$_('pagination.next')}</span>
 					<ArrowRightOutline class="h-5 w-5" />
 				{/snippet}
 			</PaginationNav>

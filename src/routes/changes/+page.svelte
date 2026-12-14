@@ -19,9 +19,14 @@
 <h1 class="mb-6 text-2xl font-bold text-surface">{$_('page.changes.nav')}</h1>
 
 <div class="mb-6 flex justify-end">
-	<Button color="light" aria-label="Go back" class="cursor-pointer" onclick={manageFilters}>
+	<Button
+		color="light"
+		aria-label={$_('page.changes.manageFilters')}
+		class="cursor-pointer"
+		onclick={manageFilters}
+	>
 		<AdjustmentsHorizontalOutline class="me-2 h-5 w-5" />
-		Manage filters
+		{$_('page.changes.manageFilters')}
 	</Button>
 </div>
 <Accordion flush class="pb-4">
@@ -35,9 +40,14 @@
 	{/each}
 </Accordion>
 <div class="flex justify-center">
-	<Button color="light" aria-label="Go back" class="cursor-pointer" onclick={addFilter}>
+	<Button
+		color="light"
+		aria-label={$_('page.changes.addFilter')}
+		class="cursor-pointer"
+		onclick={addFilter}
+	>
 		<PlusOutline class="me-2 h-5 w-5" />
-		Add new change filter
+		{$_('page.changes.addFilter')}
 	</Button>
 </div>
 

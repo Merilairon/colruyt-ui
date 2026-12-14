@@ -68,13 +68,15 @@
 		items={sortOptions}
 		bind:value={selectedSortOption}
 	/>
-	<Button color="light" class="shrink-0 cursor-pointer" onclick={resetSort}>Reset</Button>
+	<Button color="light" class="shrink-0 cursor-pointer" onclick={resetSort}>
+		{$_('sort.reset')}
+	</Button>
 </div>
 
 <StateDisplay
 	loading={!doneFetching}
 	empty={filteredPromotions.length === 0 && doneFetching}
-	emptyText="No promotions found"
+	emptyText={$_('page.promotions.noneFound')}
 />
 
 {#if filteredPromotions.length > 0}
@@ -117,11 +119,11 @@
 			size="large"
 		>
 			{#snippet prevContent()}
-				<span class="sr-only">Previous</span>
+				<span class="sr-only">{$_('pagination.previous')}</span>
 				<ArrowLeftOutline class="h-5 w-5" />
 			{/snippet}
 			{#snippet nextContent()}
-				<span class="sr-only">Next</span>
+				<span class="sr-only">{$_('pagination.next')}</span>
 				<ArrowRightOutline class="h-5 w-5" />
 			{/snippet}
 		</PaginationNav>

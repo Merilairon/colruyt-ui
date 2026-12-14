@@ -10,6 +10,7 @@
 		TableHeadCell
 	} from 'flowbite-svelte';
 	import filters from '../../stores/filters';
+	import { _ } from 'svelte-i18n';
 	import {
 		ArrowDownOutline,
 		ArrowUpOutline,
@@ -68,19 +69,21 @@
 {/if}
 <Modal bind:open={managerModal} size="lg">
 	<div class="flex flex-col space-y-6">
-		<h3 class="mb-4 text-center text-xl font-medium text-surface">Manage filters</h3>
+		<h3 class="mb-4 text-center text-xl font-medium text-surface">
+			{$_('page.changes.manageFilters')}
+		</h3>
 		{#if $filters.length === 0}
-			<h4 class="flex flex-col items-center justify-center">No filters added yet</h4>
+			<h4 class="flex flex-col items-center justify-center">{$_('filter.noneAdded')}</h4>
 		{:else}
 			<div class="overflow-x-auto">
 				<Table>
 					<TableHead>
-						<TableHeadCell align="center">Order</TableHeadCell>
-						<TableHeadCell align="right">Filter Name</TableHeadCell>
-						<TableHeadCell align="right">From Percentage</TableHeadCell>
-						<TableHeadCell align="right">To Percentage</TableHeadCell>
-						<TableHeadCell align="right">Category</TableHeadCell>
-						<TableHeadCell align="center">Actions</TableHeadCell>
+						<TableHeadCell align="center">{$_('filter.order')}</TableHeadCell>
+						<TableHeadCell align="right">{$_('filter.filterName')}</TableHeadCell>
+						<TableHeadCell align="right">{$_('filter.fromPercentage')}</TableHeadCell>
+						<TableHeadCell align="right">{$_('filter.toPercentage')}</TableHeadCell>
+						<TableHeadCell align="right">{$_('filter.category')}</TableHeadCell>
+						<TableHeadCell align="center">{$_('filter.actions')}</TableHeadCell>
 					</TableHead>
 					<TableBody>
 						{#each $filters as filter, index (filter.filterName)}
@@ -99,12 +102,14 @@
 								</TableBodyCell>
 								<TableBodyCell align="right">{filter.filterName}</TableBodyCell>
 								<TableBodyCell align="right">
-									{filter.fromPercentage ? `${filter.fromPercentage}%` : 'N/A'}
+									{filter.fromPercentage ? `${filter.fromPercentage}%` : $_('filter.notApplicable')}
 								</TableBodyCell>
 								<TableBodyCell align="right">
-									{filter.toPercentage ? `${filter.toPercentage}%` : 'N/A'}
+									{filter.toPercentage ? `${filter.toPercentage}%` : $_('filter.notApplicable')}
 								</TableBodyCell>
-								<TableBodyCell align="right">{filter.category || 'N/A'}</TableBodyCell>
+								<TableBodyCell align="right">
+									{filter.category || $_('filter.notApplicable')}
+								</TableBodyCell>
 								<TableBodyCell align="center">
 									<Button class="cursor-pointer" onclick={() => openEditFilterModal(index)}>
 										<CogOutline />
@@ -120,6 +125,6 @@
 			</div>
 		{/if}
 
-		<Button onclick={closeModal} value="Close">Close</Button>
+		<Button onclick={closeModal} value="close">{$_('filter.close')}</Button>
 	</div>
 </Modal>

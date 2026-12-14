@@ -4,6 +4,7 @@
 	import { Button, Spinner } from 'flowbite-svelte';
 	import { ArrowLeftOutline } from 'flowbite-svelte-icons';
 	import { onMount } from 'svelte';
+	import { _ } from 'svelte-i18n';
 	import { type Promotion } from '#lib/pricing';
 	import ProductCard from '#lib/components/ProductCard.svelte';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
@@ -33,24 +34,29 @@
 </script>
 
 <div>
-	<Button color="light" aria-label="Go back" class="mb-6 cursor-pointer" onclick={goBack}>
+	<Button
+		color="light"
+		aria-label={$_('common.goBack')}
+		class="mb-6 cursor-pointer"
+		onclick={goBack}
+	>
 		<ArrowLeftOutline class="me-2 h-5 w-5" />
-		Back
+		{$_('common.back')}
 	</Button>
 	{#if promotion && promotion.message !== 'Promotion not found'}
 		<div class="mb-8">
-			<h1 class="mb-4 text-2xl font-bold text-surface">Promotion Info:</h1>
+			<h1 class="mb-4 text-2xl font-bold text-surface">{$_('page.promotions.slug.info')}</h1>
 			<div class="space-y-1 text-surface">
 				<p>
-					<span class="font-semibold">Promotion Code:</span>
+					<span class="font-semibold">{$_('page.promotions.slug.promotionCode')}:</span>
 					<span class="text-muted"> {promotion?.promotionId}</span>
 				</p>
 				<p>
-					<span class="font-semibold">Promotion Type:</span>
+					<span class="font-semibold">{$_('page.promotions.slug.promotionType')}:</span>
 					<span class="text-muted"> {promotion?.promotionType}</span>
 				</p>
 				<p>
-					<span class="font-semibold">Promotion Active:</span>
+					<span class="font-semibold">{$_('page.promotions.slug.promotionActive')}:</span>
 					<span class="text-muted">
 						{promotion?.activeStartDate.toLocaleString().replaceAll('-', '/')} -
 						{promotion?.activeEndDate.toLocaleString().replaceAll('-', '/')}
@@ -68,10 +74,13 @@
 								: benefit.benefitPercentage + '%'}
 						</span>
 						<div class="text-sm text-muted">
-							From: {benefit.minLimit}
-							{benefit.limitUnit}<br />
+							{$_('page.promotions.slug.benefitFrom', {
+								values: { value: `${benefit.minLimit} ${benefit.limitUnit}` }
+							})}<br />
 							{#if benefit.maxLimit}
-								To: {benefit.maxLimit} {benefit.limitUnit}
+								{$_('page.promotions.slug.benefitTo', {
+									values: { value: `${benefit.maxLimit} ${benefit.limitUnit}` }
+								})}
 							{/if}
 						</div>
 					</div>
@@ -79,11 +88,13 @@
 			</div>
 		</div>
 		<div class="products-panel">
-			<h1 class="mb-4 text-2xl font-bold text-surface">Products:</h1>
+			<h1 class="mb-4 text-2xl font-bold text-surface">
+				{$_('page.promotions.slug.productsTitle')}
+			</h1>
 			<div
 				class="mb-4 grid auto-cols-max grid-flow-col grid-rows-1 gap-4 overflow-scroll overflow-y-hidden md:gap-6"
 				role="list"
-				aria-label="Product list"
+				aria-label={$_('page.promotions.slug.productList')}
 			>
 				{#each promotion.products as product (product.productId)}
 					<div role="listitem">
@@ -94,7 +105,7 @@
 		</div>
 	{:else if promotion && promotion.message === 'Promotion not found'}
 		<div class="text-center">
-			<h1 class="text-3xl font-bold text-surface">Promotion not found</h1>
+			<h1 class="text-3xl font-bold text-surface">{$_('page.promotions.slug.notFound')}</h1>
 		</div>
 	{:else}
 		<div class="loading-state">

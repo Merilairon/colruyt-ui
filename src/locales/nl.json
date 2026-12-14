@@ -3,18 +3,44 @@
 		"products": {
 			"nav": "Producten",
 			"from": " vanaf ",
+			"noneFound": "Geen producten gevonden",
+			"noResults": "Geen resultaten gevonden",
+			"includeUnavailable": "Ook niet-beschikbare producten tonen",
 			"slug": {
-				"productInfo": "Meer product informatie"
+				"productInfo": "Meer product informatie",
+				"inclVat": "incl. btw",
+				"inclVatFrom": "incl. btw vanaf {quantity}",
+				"notFound": "Product niet gevonden"
 			}
 		},
 		"changes": {
-			"nav": "Interesante Veranderingen"
+			"nav": "Interesante Veranderingen",
+			"manageFilters": "Filters beheren",
+			"addFilter": "Nieuw filter toevoegen"
 		},
 		"promotions": {
-			"nav": "Promoties"
+			"nav": "Promoties",
+			"noneFound": "Geen promoties gevonden",
+			"topPromo": "Toppromo",
+			"endsToday": "Eindigt vandaag",
+			"endsTomorrow": "Eindigt morgen",
+			"endsInDays": "Eindigt over {days} dagen",
+			"slug": {
+				"info": "Promotie-info",
+				"promotionCode": "Promotiecode",
+				"promotionType": "Promotietype",
+				"promotionActive": "Promotie actief",
+				"productsTitle": "Producten",
+				"productList": "Productlijst",
+				"notFound": "Promotie niet gevonden",
+				"benefitFrom": "Vanaf: {value}",
+				"benefitTo": "Tot: {value}"
+			}
 		},
 		"favourites": {
-			"nav": "Favorieten"
+			"nav": "Favorieten",
+			"empty": "Voeg favorieten toe om ze hier te zien",
+			"noneFound": "Geen favoriete producten gevonden"
 		},
 		"shoppingList": {
 			"nav": "Boodschappenlijst",
@@ -25,11 +51,44 @@
 		"showing": "Tonen ",
 		"to": "tot  ",
 		"of": "van ",
-		"entries": "totale vermeldingen"
+		"entries": "totale vermeldingen",
+		"previous": "Vorige",
+		"next": "Volgende"
 	},
 	"sort": {
 		"ascending": "Oplopend",
-		"descending": "Aflopend"
+		"descending": "Aflopend",
+		"biggestDiscount": "Grootste korting eerst",
+		"biggestIncrease": "Grootste prijstoename eerst",
+		"reset": "Herstellen"
+	},
+	"common": {
+		"back": "Terug",
+		"goBack": "Terug",
+		"new": "Nieuw",
+		"bio": "Bio",
+		"addToFavourites": "Toevoegen aan favorieten",
+		"viewDetails": "Details bekijken van {name}",
+		"from": "Vanaf {value}"
+	},
+	"filter": {
+		"addTitle": "Nieuw filter toevoegen",
+		"filterName": "Filternaam",
+		"filterNamePlaceholder": "bv. Hoge kortingen",
+		"filterType": "Filtertype",
+		"percentage": "Percentage",
+		"category": "Categorie",
+		"categoryPlaceholder": "bv. Fruit",
+		"fromPercentage": "Van-percentage",
+		"toPercentage": "Tot-percentage",
+		"fromToError": "Het van-percentage moet kleiner zijn dan het tot-percentage",
+		"noneAdded": "Nog geen filters toegevoegd",
+		"order": "Volgorde",
+		"actions": "Acties",
+		"notApplicable": "n.v.t.",
+		"close": "Sluiten",
+		"saveChanges": "Wijzigingen opslaan",
+		"addButton": "Filter toevoegen"
 	},
 	"shoppingList": {
 		"add": "Toevoegen",

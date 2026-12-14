@@ -3,18 +3,44 @@
 		"products": {
 			"nav": "Produits",
 			"from": " à partir de ",
+			"noneFound": "Aucun produit trouvé",
+			"noResults": "Aucun résultat trouvé",
+			"includeUnavailable": "Inclure les produits indisponibles",
 			"slug": {
-				"productInfo": "Plus d'informations sur le produit"
+				"productInfo": "Plus d'informations sur le produit",
+				"inclVat": "TVA comprise",
+				"inclVatFrom": "TVA comprise à partir de {quantity}",
+				"notFound": "Produit introuvable"
 			}
 		},
 		"changes": {
-			"nav": "Nouveautés intéressantes"
+			"nav": "Nouveautés intéressantes",
+			"manageFilters": "Gérer les filtres",
+			"addFilter": "Ajouter un nouveau filtre"
 		},
 		"promotions": {
-			"nav": "Promotions"
+			"nav": "Promotions",
+			"noneFound": "Aucune promotion trouvée",
+			"topPromo": "Top promo",
+			"endsToday": "Se termine aujourd'hui",
+			"endsTomorrow": "Se termine demain",
+			"endsInDays": "Se termine dans {days} jours",
+			"slug": {
+				"info": "Informations sur la promotion",
+				"promotionCode": "Code de promotion",
+				"promotionType": "Type de promotion",
+				"promotionActive": "Promotion active",
+				"productsTitle": "Produits",
+				"productList": "Liste des produits",
+				"notFound": "Promotion introuvable",
+				"benefitFrom": "À partir de : {value}",
+				"benefitTo": "Jusqu'à : {value}"
+			}
 		},
 		"favourites": {
-			"nav": "Favoris"
+			"nav": "Favoris",
+			"empty": "Ajoutez des favoris pour les voir ici",
+			"noneFound": "Aucun produit favori trouvé"
 		},
 		"shoppingList": {
 			"nav": "Liste de courses",
@@ -25,11 +51,44 @@
 		"showing": "Affichage de ",
 		"to": "à ",
 		"of": "sur ",
-		"entries": "entrées"
+		"entries": "entrées",
+		"previous": "Précédent",
+		"next": "Suivant"
 	},
 	"sort": {
 		"ascending": "Ascendant",
-		"descending": "Descendant"
+		"descending": "Descendant",
+		"biggestDiscount": "Plus grande remise d'abord",
+		"biggestIncrease": "Plus forte hausse de prix d'abord",
+		"reset": "Réinitialiser"
+	},
+	"common": {
+		"back": "Retour",
+		"goBack": "Retour",
+		"new": "Nouveau",
+		"bio": "Bio",
+		"addToFavourites": "Ajouter aux favoris",
+		"viewDetails": "Voir les détails de {name}",
+		"from": "À partir de {value}"
+	},
+	"filter": {
+		"addTitle": "Ajouter un nouveau filtre",
+		"filterName": "Nom du filtre",
+		"filterNamePlaceholder": "ex. Grosses remises",
+		"filterType": "Type de filtre",
+		"percentage": "Pourcentage",
+		"category": "Catégorie",
+		"categoryPlaceholder": "ex. Fruits",
+		"fromPercentage": "Pourcentage de départ",
+		"toPercentage": "Pourcentage d'arrivée",
+		"fromToError": "Le pourcentage de départ doit être inférieur au pourcentage d'arrivée",
+		"noneAdded": "Aucun filtre ajouté",
+		"order": "Ordre",
+		"actions": "Actions",
+		"notApplicable": "s.o.",
+		"close": "Fermer",
+		"saveChanges": "Enregistrer les modifications",
+		"addButton": "Ajouter le filtre"
 	},
 	"shoppingList": {
 		"add": "Ajouter",

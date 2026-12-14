@@ -42,7 +42,7 @@
 	<div class="relative flex h-full flex-col">
 		<a
 			href={resolve(`products/${slugify(product.name)}-${product.productId}`)}
-			aria-label={`View details for ${product.LongName}`}
+			aria-label={$_('common.viewDetails', { values: { name: product.LongName } })}
 			class="flex h-full flex-col"
 		>
 			<div
@@ -104,7 +104,7 @@
 					onclick={() => handleFavourite(product.productId)}
 					pill
 					color="light"
-					aria-label="Add to favourites"
+					aria-label={$_('common.addToFavourites')}
 				>
 					{#if $favourites.includes(product.productId)}
 						<HeartSolid class="h-5 w-5 text-danger-500" />
@@ -118,12 +118,12 @@
 			<div class="absolute top-0 left-0 flex flex-col gap-1">
 				{#if product.IsNew}
 					<span class="rounded-md bg-accent-600 px-2 py-1 text-xs font-bold text-white uppercase">
-						New
+						{$_('common.new')}
 					</span>
 				{/if}
 				{#if product.IsBio}
 					<span class="flex items-center rounded-md bg-success-600 p-1">
-						<AppleFullOutline class="h-4 w-4 text-white" aria-label="Bio" />
+						<AppleFullOutline class="h-4 w-4 text-white" aria-label={$_('common.bio')} />
 					</span>
 				{/if}
 				{#if hasActivePromotion(product)}

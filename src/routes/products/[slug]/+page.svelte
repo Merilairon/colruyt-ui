@@ -41,9 +41,14 @@
 </script>
 
 <div>
-	<Button color="light" aria-label="Go back" class="mb-6 cursor-pointer" onclick={goBack}>
+	<Button
+		color="light"
+		aria-label={$_('common.goBack')}
+		class="mb-6 cursor-pointer"
+		onclick={goBack}
+	>
 		<ArrowLeftOutline class="me-2 h-5 w-5" />
-		Back
+		{$_('common.back')}
 	</Button>
 </div>
 
@@ -65,7 +70,7 @@
 					<span class="rounded-md price-tag px-3 py-1.5 text-2xl font-bold tabular-nums">
 						€{product?.prices?.[0]?.basicPrice}
 					</span>
-					<span class="text-sm text-muted">incl. VAT</span>
+					<span class="text-sm text-muted">{$_('page.products.slug.inclVat')}</span>
 				</div>
 
 				{#if product.prices?.[0]?.quantityPrice}
@@ -74,7 +79,9 @@
 							€{product?.prices?.[0]?.quantityPrice}
 						</span>
 						<span class="text-sm text-muted">
-							incl. VAT from {product?.prices?.[0]?.quantityPriceQuantity}
+							{$_('page.products.slug.inclVatFrom', {
+								values: { quantity: product?.prices?.[0]?.quantityPriceQuantity }
+							})}
 						</span>
 					</div>
 				{/if}
@@ -100,7 +107,7 @@
 	</div>
 {:else if product && product.message === 'Product not found'}
 	<div class="text-center">
-		<h1 class="text-3xl font-bold text-surface">Product not found</h1>
+		<h1 class="text-3xl font-bold text-surface">{$_('page.products.slug.notFound')}</h1>
 	</div>
 {:else}
 	<div class="loading-state">

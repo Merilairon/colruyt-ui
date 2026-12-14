@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Modal, Label, Button, Input, Select } from 'flowbite-svelte';
 	import filters from '../../stores/filters';
+	import { _ } from 'svelte-i18n';
 	let { formModal = $bindable() } = $props();
 	let error = $state('');
 	let filterType = $state('percentage');
@@ -21,7 +22,7 @@
 				const to = Number.parseFloat(data.get('toPercentage')?.toString() || '0');
 
 				if (from > to) {
-					error = 'From Percentage must be less than the to Percentage';
+					error = 'filter.fromToError';
 					return false;
 				}
 
@@ -43,41 +44,51 @@
 
 <Modal form bind:open={formModal} size="xs" {onaction}>
 	<div class="flex flex-col space-y-6">
-		<h3 class="mb-4 text-xl font-medium text-surface">Add a new change filter</h3>
+		<h3 class="mb-4 text-xl font-medium text-surface">{$_('filter.addTitle')}</h3>
 		{#if error}
-			<Label color="red">{error}</Label>
+			<Label color="red">{$_(error)}</Label>
 		{/if}
 		<Label class="space-y-2">
-			<span>Filter Name</span>
-			<Input type="text" name="filterName" placeholder="e.g., High Discounts" required />
+			<span>{$_('filter.filterName')}</span>
+			<Input
+				type="text"
+				name="filterName"
+				placeholder={$_('filter.filterNamePlaceholder')}
+				required
+			/>
 		</Label>
 		<Label class="space-y-2">
-			<span>Filter Type</span>
+			<span>{$_('filter.filterType')}</span>
 			<Select
 				bind:value={filterType}
 				items={[
-					{ value: 'percentage', name: 'Percentage' },
-					{ value: 'category', name: 'Category' }
+					{ value: 'percentage', name: $_('filter.percentage') },
+					{ value: 'category', name: $_('filter.category') }
 				]}
 			/>
 		</Label>
 
 		{#if filterType === 'percentage'}
 			<Label class="space-y-2">
-				<span>From Percentage</span>
+				<span>{$_('filter.fromPercentage')}</span>
 				<Input type="number" name="fromPercentage" placeholder="-100" required />
 			</Label>
 			<Label class="space-y-2">
-				<span>To Percentage</span>
+				<span>{$_('filter.toPercentage')}</span>
 				<Input type="number" name="toPercentage" placeholder="0" required />
 			</Label>
 		{:else}
 			<Label class="space-y-2">
-				<span>Category</span>
-				<Input type="text" name="category" placeholder="e.g., Fruits" required />
+				<span>{$_('filter.category')}</span>
+				<Input
+					type="text"
+					name="category"
+					placeholder={$_('filter.categoryPlaceholder')}
+					required
+				/>
 			</Label>
 		{/if}
 
-		<Button type="submit" value="add">Add Filter</Button>
+		<Button type="submit" value="add">{$_('filter.addButton')}</Button>
 	</div>
 </Modal>

@@ -139,7 +139,7 @@
 	<div class="loading-state animate-pulse">
 		<div class="text-center">
 			{#if savedSearchValue}
-				<span class="font-semibold text-surface">No results found</span>
+				<span class="font-semibold text-surface">{$_('page.products.noResults')}</span>
 			{:else}
 				<Spinner />
 			{/if}
@@ -183,11 +183,11 @@
 			size="large"
 		>
 			{#snippet prevContent()}
-				<span class="sr-only">Previous</span>
+				<span class="sr-only">{$_('pagination.previous')}</span>
 				<ArrowLeftOutline class="h-5 w-5" />
 			{/snippet}
 			{#snippet nextContent()}
-				<span class="sr-only">Next</span>
+				<span class="sr-only">{$_('pagination.next')}</span>
 				<ArrowRightOutline class="h-5 w-5" />
 			{/snippet}
 		</PaginationNav>

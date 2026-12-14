@@ -70,7 +70,7 @@
 	</div>
 {:else if $products.length === 0 && doneFetching}
 	<div class="loading-state">
-		<div class="text-center text-surface">No products found</div>
+		<div class="text-center text-surface">{$_('page.products.noneFound')}</div>
 	</div>
 {:else}
 	<div class="mb-4 flex flex-col items-center justify-center gap-2">
@@ -112,11 +112,11 @@
 			size="large"
 		>
 			{#snippet prevContent()}
-				<span class="sr-only">Previous</span>
+				<span class="sr-only">{$_('pagination.previous')}</span>
 				<ArrowLeftOutline class="h-5 w-5" />
 			{/snippet}
 			{#snippet nextContent()}
-				<span class="sr-only">Next</span>
+				<span class="sr-only">{$_('pagination.next')}</span>
 				<ArrowRightOutline class="h-5 w-5" />
 			{/snippet}
 		</PaginationNav>

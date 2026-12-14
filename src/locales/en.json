@@ -3,18 +3,44 @@
 		"products": {
 			"nav": "Products",
 			"from": " from ",
+			"noneFound": "No products found",
+			"noResults": "No results found",
+			"includeUnavailable": "Include unavailable products",
 			"slug": {
-				"productInfo": "More product information"
+				"productInfo": "More product information",
+				"inclVat": "incl. VAT",
+				"inclVatFrom": "incl. VAT from {quantity}",
+				"notFound": "Product not found"
 			}
 		},
 		"changes": {
-			"nav": "Interesting Changes"
+			"nav": "Interesting Changes",
+			"manageFilters": "Manage filters",
+			"addFilter": "Add new change filter"
 		},
 		"promotions": {
-			"nav": "Promotions"
+			"nav": "Promotions",
+			"noneFound": "No promotions found",
+			"topPromo": "Top promo",
+			"endsToday": "Ends today",
+			"endsTomorrow": "Ends tomorrow",
+			"endsInDays": "Ends in {days} days",
+			"slug": {
+				"info": "Promotion Info",
+				"promotionCode": "Promotion Code",
+				"promotionType": "Promotion Type",
+				"promotionActive": "Promotion Active",
+				"productsTitle": "Products",
+				"productList": "Product list",
+				"notFound": "Promotion not found",
+				"benefitFrom": "From: {value}",
+				"benefitTo": "To: {value}"
+			}
 		},
 		"favourites": {
-			"nav": "Favourites"
+			"nav": "Favourites",
+			"empty": "Add some favourites to see them here",
+			"noneFound": "No favourite products found"
 		},
 		"shoppingList": {
 			"nav": "Shopping List",
@@ -25,11 +51,44 @@
 		"showing": "Showing ",
 		"to": "to ",
 		"of": "of ",
-		"entries": "entries"
+		"entries": "entries",
+		"previous": "Previous",
+		"next": "Next"
 	},
 	"sort": {
 		"ascending": "Ascending",
-		"descending": "Descending"
+		"descending": "Descending",
+		"biggestDiscount": "Biggest discount first",
+		"biggestIncrease": "Biggest price increase first",
+		"reset": "Reset"
+	},
+	"common": {
+		"back": "Back",
+		"goBack": "Go back",
+		"new": "New",
+		"bio": "Bio",
+		"addToFavourites": "Add to favourites",
+		"viewDetails": "View details for {name}",
+		"from": "From {value}"
+	},
+	"filter": {
+		"addTitle": "Add a new change filter",
+		"filterName": "Filter Name",
+		"filterNamePlaceholder": "e.g., High Discounts",
+		"filterType": "Filter Type",
+		"percentage": "Percentage",
+		"category": "Category",
+		"categoryPlaceholder": "e.g., Fruits",
+		"fromPercentage": "From Percentage",
+		"toPercentage": "To Percentage",
+		"fromToError": "From Percentage must be less than the to Percentage",
+		"noneAdded": "No filters added yet",
+		"order": "Order",
+		"actions": "Actions",
+		"notApplicable": "N/A",
+		"close": "Close",
+		"saveChanges": "Save Changes",
+		"addButton": "Add Filter"
 	},
 	"shoppingList": {
 		"add": "Add",

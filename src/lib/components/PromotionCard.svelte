@@ -3,6 +3,7 @@
 
 	import { resolve } from '$app/paths';
 	import { safeImageUrl } from '../image';
+	import { _ } from 'svelte-i18n';
 
 	const { promotion = $bindable() } = $props();
 </script>
@@ -43,8 +44,11 @@
 					: `€${promotion.benefits[0]?.benefitAmount / 100}`}
 			</Badge>
 			<span class="text-xs text-muted">
-				From {promotion.benefits[0]?.minLimit}
-				{promotion?.benefits[0]?.limitUnit}
+				{$_('common.from', {
+					values: {
+						value: `${promotion.benefits[0]?.minLimit} ${promotion?.benefits[0]?.limitUnit}`
+					}
+				})}
 			</span>
 		</div>
 	</a>
@@ -53,7 +57,7 @@
 		<div
 			class="absolute top-0 left-0 rounded-br-lg bg-yellow-300 px-2.5 py-1 text-xs font-bold text-gray-900 uppercase"
 		>
-			Top promo
+			{$_('page.promotions.topPromo')}
 		</div>
 	{/if}
 </Card>

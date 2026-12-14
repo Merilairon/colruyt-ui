@@ -9,6 +9,7 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",
+		"lint:i18n": "node scripts/check-i18n.mjs",
 		"format": "prettier --write .",
 		"test": "vitest",
 		"test:run": "vitest run",
