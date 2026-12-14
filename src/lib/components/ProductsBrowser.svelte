@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { PaginationNav, Search, Spinner, Select } from 'flowbite-svelte';
+	import { PaginationNav, Search, Spinner, Select, Toggle } from 'flowbite-svelte';
 	import { debounce } from '#lib/debounce';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import products from '../../stores/products';
@@ -13,7 +13,7 @@
 	let pageSize = $state(60);
 	// svelte-ignore state_referenced_locally
 	let helper = $state({ start: 1, end: pageSize, page: 1, total: 100 });
-	let includeUnavailable = false;
+	let includeUnavailable = $state(false);
 	let savedSearchValue = $state('');
 	let selectedSortValue = $state('asc');
 
@@ -41,7 +41,18 @@
 		await fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
 	});
 
-	const searchProductsDebounced = debounce(searchProducts, 1000);
+	const searchProductsDebounced = debounce(searchProducts);
+
+	function persistFiltersInUrl() {
+		const url = new URL(page.url.toString());
+		url.searchParams.set('searchValue', savedSearchValue);
+		url.searchParams.set('page', helper.page.toString());
+		url.searchParams.set('pageSize', pageSize.toString());
+		url.searchParams.set('includeUnavailable', includeUnavailable.toString());
+
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
+		goto(url, { shallow: true, replace: true, state: page.state });
+	}
 
 	function searchProducts(event: Event) {
 		// reset pagination
@@ -54,13 +65,7 @@
 			savedSearchValue = target.value.toLowerCase();
 		}
 
-		const url = new URL(page.url.toString());
-		url.searchParams.set('searchValue', savedSearchValue);
-		url.searchParams.set('page', helper.page.toString());
-		url.searchParams.set('pageSize', pageSize.toString());
-
-		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		goto(url, { shallow: true, replace: true, state: page.state });
+		persistFiltersInUrl();
 
 		fetchProducts(
 			helper.page,
@@ -70,14 +75,20 @@
 		);
 	}
 
+	let fetchController: AbortController | undefined;
+
 	function fetchProducts(
 		page: number,
 		isAvailable: boolean,
 		searchValue: string | undefined,
 		sortValue: string | undefined
 	) {
+		fetchController?.abort();
+		const controller = new AbortController();
+		fetchController = controller;
 		fetch(
-			`${PUBLIC_API_BASE_URL}/products?isAvailable=${isAvailable}&page=${page}&size=${pageSize}${searchValue ? `&search=${searchValue}` : ''}${sortValue ? `&sort=${sortValue}` : ''}`
+			`${PUBLIC_API_BASE_URL}/products?isAvailable=${isAvailable}&page=${page}&size=${pageSize}${searchValue ? `&search=${searchValue}` : ''}${sortValue ? `&sort=${sortValue}` : ''}`,
+			{ signal: controller.signal }
 		)
 			.then((response) => response.json())
 			.then((data) => {
@@ -89,6 +100,7 @@
 				products.set(data.products || []);
 			})
 			.catch((error) => {
+				if (error?.name === 'AbortError') return;
 				console.log(error);
 				return [];
 			});
@@ -98,19 +110,23 @@
 		fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
 	};
 
+	const handleAvailabilityChange = () => {
+		// reset pagination: the available set (and totals) change with the filter
+		helper.page = 1;
+		helper.start = 1;
+		helper.end = pageSize;
+
+		persistFiltersInUrl();
+		fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
+	};
+
 	const handlePageChange = (pageNr: number) => {
 		helper.page = pageNr;
 
 		helper.start = pageSize * (helper.page - 1) + 1;
 		helper.end = helper.start + pageSize - 1;
 
-		const url = new URL(page.url.toString());
-		url.searchParams.set('searchValue', savedSearchValue);
-		url.searchParams.set('page', helper.page.toString());
-		url.searchParams.set('pageSize', pageSize.toString());
-
-		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		goto(url, { shallow: true, replace: true, state: page.state });
+		persistFiltersInUrl();
 		fetchProducts(helper.page, !includeUnavailable, savedSearchValue, selectedSortValue);
 	};
 </script>
@@ -127,12 +143,18 @@
 
 	<Select
 		items={[
-			{ value: 'desc', name: $_('sort.descending') },
-			{ value: 'asc', name: $_('sort.ascending') }
+			{ value: 'asc', name: $_('sort.biggestDiscount') },
+			{ value: 'desc', name: $_('sort.biggestIncrease') }
 		]}
 		bind:value={selectedSortValue}
 		onchange={handleSortChange}
 	/>
+</div>
+
+<div class="mb-6 flex items-center">
+	<Toggle bind:checked={includeUnavailable} onchange={handleAvailabilityChange}>
+		<span class="text-sm text-muted">{$_('page.products.includeUnavailable')}</span>
+	</Toggle>
 </div>
 
 {#if $products.length === 0}
