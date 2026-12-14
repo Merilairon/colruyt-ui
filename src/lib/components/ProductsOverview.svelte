@@ -7,7 +7,6 @@
 	import { goto } from '$app/navigation';
 	import { _ } from 'svelte-i18n';
 	import type { Product } from '#lib/pricing';
-	import { matchesCategory } from '#lib/category';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	let {
@@ -22,18 +21,6 @@
 	let fetchError = $state(false);
 	/** Route-scoped data: each accordion instance owns its product set. */
 	let products = $state<Product[]>([]);
-
-	/**
-	 * Interim client-side category filter. `GET /products/changes` ignores the
-	 * `category` param today, so category-type change filters would silently
-	 * show all price drops. This filters each fetched page; totals and
-	 * pagination still reflect the unfiltered set until the backend adds the
-	 * param (docs/BACKEND_CATEGORY_IMPLEMENTATION.md, item 1) — then this
-	 * derived value and `matchesCategory` can be removed.
-	 */
-	let visibleProducts = $derived(
-		category ? products.filter((product) => matchesCategory(product, category)) : products
-	);
 
 	onMount(async () => {
 		await fetchProducts(helper.page);
@@ -95,7 +82,7 @@
 			</Button>
 		</div>
 	</div>
-{:else if visibleProducts.length === 0 && doneFetching}
+{:else if products.length === 0 && doneFetching}
 	<div class="loading-state">
 		<div class="text-center text-surface">{$_('page.products.noneFound')}</div>
 	</div>
@@ -114,7 +101,7 @@
 	<div
 		class="mb-4 grid grid-flow-row auto-rows-max gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6"
 	>
-		{#each visibleProducts as product (product.productId)}
+		{#each products as product (product.productId)}
 			<ProductCard {product} includeFavouriteButton={true} />
 		{/each}
 	</div>
