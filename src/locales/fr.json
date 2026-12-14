@@ -6,6 +6,8 @@
 			"noneFound": "Aucun produit trouvé",
 			"noResults": "Aucun résultat trouvé",
 			"includeUnavailable": "Inclure les produits indisponibles",
+			"allCategories": "Tout",
+			"categories": "Filtrer par catégorie",
 			"seoTitle": "Produits Colruyt",
 			"seoDescription": "Un aperçu de tous les produits chez Colruyt",
 			"slug": {

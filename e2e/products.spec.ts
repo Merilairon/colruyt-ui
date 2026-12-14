@@ -27,6 +27,36 @@ test.describe('products', () => {
 		await expect(page.getByText('No results found')).toBeVisible();
 	});
 
+	test('filtering by category persists in the URL and survives reload', async ({ page }) => {
+		await page.goto('/products');
+
+		// The chips row is server-rendered with the categories; clicking before
+		// hydration completes would be lost.
+		await waitForHydration(page, 'input[type="search"]', 'input');
+
+		const firstChip = page
+			.getByRole('group', { name: 'Filter by category' })
+			.getByRole('button')
+			.nth(1);
+		const chipName = await firstChip.textContent();
+
+		const responsePromise = page.waitForResponse((r) => r.url().includes('topCategoryId='));
+		await firstChip.click();
+		await responsePromise;
+
+		// The chip selection is URL-driven, so it survives a reload (SSR renders
+		// the filtered page server-side) and the chip stays highlighted.
+		await expect(page).toHaveURL(/topCategoryId=/);
+		await page.reload();
+		await expect(page).toHaveURL(/topCategoryId=/);
+
+		const reselectedChip = page
+			.getByRole('group', { name: 'Filter by category' })
+			.getByRole('button', { name: chipName?.trim() });
+		await expect(reselectedChip).toBeVisible();
+		await expect(reselectedChip).toHaveAttribute('aria-pressed', 'true');
+	});
+
 	test('opens a product detail page from the grid', async ({ page }) => {
 		await page.goto('/products');
 

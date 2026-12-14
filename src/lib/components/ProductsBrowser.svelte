@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { PaginationNav, Search, Spinner, Select, Toggle } from 'flowbite-svelte';
+	import { Button, PaginationNav, Search, Spinner, Select, Toggle } from 'flowbite-svelte';
 	import { debounce } from '#lib/debounce';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import { onMount } from 'svelte';
@@ -10,12 +10,14 @@
 	import { _ } from 'svelte-i18n';
 	import type { Product } from '#lib/pricing';
 	import { productsQueryString, type ProductsPageParams } from '#lib/api/products';
+	import { getCategories, type Category } from '#lib/api/categories';
 	import { PUBLIC_API_BASE_URL } from '$app/env/public';
 
 	interface ProductsBrowserInitial {
 		params: ProductsPageParams;
 		products: Product[];
 		total: number;
+		categories?: Category[];
 		error: boolean;
 	}
 
@@ -45,10 +47,22 @@
 	/** Route-scoped data: the products page owns its product set. */
 	// svelte-ignore state_referenced_locally
 	let products = $state<Product[]>(initial?.products ?? []);
+	/** Seeded by the load function so the chips render server-side (F5). */
+	// svelte-ignore state_referenced_locally
+	let categories = $state<Category[]>(initial?.categories ?? []);
 
 	onMount(async () => {
 		// Seeded by the load function: no client-side refetch on load (F10).
-		if (initial) return;
+		if (initial) {
+			// The load function fetches categories in parallel; refetch only if
+			// that failed (e.g. transient /categories error) — non-fatal either way.
+			if (categories.length === 0) {
+				getCategories()
+					.then((fetched) => (categories = fetched))
+					.catch(() => {});
+			}
+			return;
+		}
 
 		if (page.url.searchParams.get('includeUnavailable')) {
 			includeUnavailable = page.url.searchParams.get('includeUnavailable') === 'true';
@@ -176,6 +190,17 @@
 		fetchProducts();
 	};
 
+	const handleCategoryChange = (categoryId: string | undefined) => {
+		selectedCategoryId = categoryId;
+		// reset pagination: the filtered set (and totals) change with the category
+		helper.page = 1;
+		helper.start = 1;
+		helper.end = pageSize;
+
+		persistFiltersInUrl();
+		fetchProducts();
+	};
+
 	const handlePageChange = (pageNr: number) => {
 		helper.page = pageNr;
 
@@ -212,6 +237,32 @@
 		<span class="text-sm text-muted">{$_('page.products.includeUnavailable')}</span>
 	</Toggle>
 </div>
+
+{#if categories.length > 0}
+	<div class="mb-6" role="group" aria-label={$_('page.products.categories')}>
+		<Button
+			pill
+			color={selectedCategoryId === undefined ? 'primary' : 'light'}
+			class="me-2 cursor-pointer"
+			aria-pressed={selectedCategoryId === undefined}
+			onclick={() => handleCategoryChange(undefined)}
+		>
+			{$_('page.products.allCategories')}
+		</Button>
+		{#each categories as category (category.topCategoryId)}
+			<Button
+				pill
+				color={selectedCategoryId === category.topCategoryId ? 'primary' : 'light'}
+				class="me-2 cursor-pointer"
+				aria-pressed={selectedCategoryId === category.topCategoryId}
+				onclick={() => handleCategoryChange(category.topCategoryId)}
+			>
+				{category.topCategoryName}
+				<span class="ms-1 text-xs opacity-70">{category.productCount}</span>
+			</Button>
+		{/each}
+	</div>
+{/if}
 
 {#if fetchError}
 	<StateDisplay

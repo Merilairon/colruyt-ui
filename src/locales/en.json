@@ -6,6 +6,8 @@
 			"noneFound": "No products found",
 			"noResults": "No results found",
 			"includeUnavailable": "Include unavailable products",
+			"allCategories": "All",
+			"categories": "Filter by category",
 			"seoTitle": "Colruyt products",
 			"seoDescription": "An overview of all the products at Colruyt",
 			"slug": {
