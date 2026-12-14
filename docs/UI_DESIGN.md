@@ -197,28 +197,33 @@ Convention across the app:
 - Pagination prev/next include visually-hidden `sr-only` text alongside icons.
 - Images use descriptive `alt` text (product/promotion name).
 
-### Contrast Audit (2026-12-13, brand palette live)
+### Contrast Audit (re-run 2026-12-13, sprint 1 / T4 closure)
 
-WCAG AA requires 4.5:1 for normal text, 3:1 for large text (≥18.66px bold / 24px). Measured pairs across products grid, product detail, and shopping list:
+WCAG AA requires 4.5:1 for normal text, 3:1 for large text (≥18.66px bold / 24px). Ratios re-measured after the sprint-1 changes (countdown badges, availability toggle, token darkening), computed from the theme values resolved in the built CSS (Tailwind v4 oklch tokens, `app.css` hex tokens):
 
-| Pairing                                           | Ratio       | Verdict                                                 |
-| ------------------------------------------------- | ----------- | ------------------------------------------------------- |
-| `text-danger-600` on white (errors, light)        | 4.83        | Pass AA                                                 |
-| `text-surface` / `text-muted` on white (light)    | 17.7 / 10.3 | Pass AA                                                 |
-| White on `dark:bg-slate-600` (text-surface, dark) | 7.58        | Pass AA                                                 |
-| `text-accent-500` prices on white (light)         | 2.59        | Fail (pre-existing: replaced `text-orange-500` at ~2.8) |
-| `text-accent-500` prices on slate-600 (dark)      | 2.93        | Fail                                                    |
-| `text-success-500` "New" label on badge           | 3.92        | Large-text only                                         |
-| White on `primary-700` (primary buttons)          | 3.70        | Regression vs Flowbite blue (~8.6); large-text only     |
-| `text-muted` (gray-400) on slate-600 (dark)       | 2.98        | Fail                                                    |
-| `text-danger-400` on slate-600 (errors, dark)     | 2.74        | Fail                                                    |
-| `text-success-400` on slate-600 (dark)            | 4.35        | Large-text only                                         |
+| Pairing                                                     | Ratio         | Verdict            |
+| ----------------------------------------------------------- | ------------- | ------------------ |
+| `price-tag` gray-900 on yellow-200 / yellow-300 (dark)      | 15.25 / 13.42 | Pass AA            |
+| `text-surface` / `text-muted` on white (light)              | 17.75 / 10.31 | Pass AA            |
+| White on gray-900 (`text-surface`, dark)                    | 17.75         | Pass AA            |
+| `text-muted` (gray-300) on gray-900 (dark)                  | 12.06         | Pass AA            |
+| `text-accent-300` on gray-900 (accent text, dark)           | 13.22         | Pass AA            |
+| `text-success-300` / `text-danger-400` on gray-900 (dark)   | 12.69 / 6.14  | Pass AA            |
+| `text-success-700` on white (savings, light)                | 4.94          | Pass AA            |
+| `text-danger-600` on white (errors, light)                  | 4.76          | Pass AA            |
+| `text-accent-700` on white (accent text, light)             | 4.93          | Pass AA (was 3.70) |
+| White on `primary-700` (primary buttons, light)             | 4.93          | Pass AA (was 3.70) |
+| White on `primary-600` (buttons dark / accent badges)       | 4.66          | Pass AA (was 3.48) |
+| Countdown badge yellow-800 on yellow-100 (light, new in F3) | 6.40          | Pass AA            |
+| Countdown badge yellow-300 on yellow-900 (dark, new in F3)  | 6.57          | Pass AA            |
 
-Logged remediations (design decisions, not yet applied):
+Closure notes (T4, 2026-12-13):
 
-1. ~~Use `accent-700`/`accent-800` for small accent text; keep `accent-500` for large/decorative prices.~~ **Applied (2026-12-13):** accent text now uses `text-accent-700 dark:text-accent-300`; the main price moved to the `price-tag` utility (dark text on yellow, ratio > 10:1 in both schemes).
-2. ~~For dark mode on slate-600, shift muted/danger/success text to the `-200`/`-300` shades or darken the dark-mode surface.~~ **Applied (2026-12-13):** the dark canvas is now `gray-900` (body, navbar, footer) instead of slate-600, `text-muted` resolves to `gray-300` in dark, and dark success/danger text uses the `-300` shades. Verified in-browser via computed styles: dark `text-muted` = gray-300 on gray-900.
-3. ~~Consider `primary-800` backgrounds for normal-size primary buttons, or bold/large button labels on `primary-700`.~~ **Applied (2026-12-13):** primary button labels carry `font-semibold`.
+1. ~~Use `accent-700`/`accent-800` for small accent text; keep `accent-500` for large/decorative prices.~~ **Closed:** the price moved to the `price-tag` utility (15.25 / 13.42), and the primary/accent scale was darkened at the token level so `accent-700` text on white passes at normal size (4.93) without call-site changes.
+2. ~~For dark mode, shift muted/danger/success text or darken the surface.~~ **Closed:** the dark canvas is gray-900; `text-muted` resolves to gray-300 (12.06), dark success/danger pairs pass (12.69 / 6.14).
+3. ~~Primary button labels: darker backgrounds or bold/large labels.~~ **Closed:** white on `primary-700` is 4.93 (light) and 4.66 on `primary-600` (dark), so button labels pass AA at normal size; `font-semibold` labels remain a style choice, no longer a workaround.
+
+The `primary-600`–`900` tokens are deliberately darker than the raw brand orange; `500` keeps the bright tone for decorative use (rings, accents without text). The comment block in `app.css` records this tradeoff. Any future rebrand must keep white-on-600/700 ≥ 4.5:1.
 
 ---
 

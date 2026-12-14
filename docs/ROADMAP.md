@@ -135,3 +135,14 @@ Guiding order: **T2 before F10** (the load-function migration and the store reti
 ## 6. Maintenance
 
 This document is the plan of record for the next cycle. When an item starts, reference its ID in the PR; when it lands, move it to a "Done" section here (or archive it) so the roadmap reflects reality. New proposals are appended, never silently dropped.
+
+## 7. Done
+
+| ID        | What landed                                                                                                                                                                                                | When       |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| T3        | All hardcoded English UI strings translated to en/fr/nl (filter popups, list/detail pages, cards, pagination sr-only labels); `scripts/check-i18n.mjs` CI guard added against regressions and locale drift | 2026-12-13 |
+| F3        | Countdown badges on promotion cards and promotion-priced shopping-list lines via `daysRemaining()` (+5 unit tests); labels localized                                                                       | 2026-12-13 |
+| F4 (part) | Availability toggle wired to the existing URL param, sort options relabeled to the API's actual behaviour (biggest discount/increase), 300 ms debounce + request cancellation                              | 2026-12-13 |
+| T4        | Contrast re-audit: primary/accent 600–900 darkened at the token level so every text-bearing pair passes WCAG AA (see [UI_DESIGN.md](./UI_DESIGN.md)); re-measured ratios recorded                          | 2026-12-13 |
+
+T7 remains open: it needs a manual Renovate GitHub App install (or GitHub-hosted Renovate enablement) — not automatable from this repository. F4's price sort/filter remain a colruyt-scraper follow-up, as planned.

@@ -16,7 +16,7 @@ test.describe('products', () => {
 		await productLinks.first().waitFor();
 
 		await page.getByPlaceholder('Search').fill('zzzz-no-such-product-xyz');
-		// The search input is debounced (1s) and triggers URL-driven shallow navigation.
+		// The search input is debounced (300ms) and triggers URL-driven shallow navigation.
 		await expect(page).toHaveURL(/searchValue=zzzz-no-such-product-xyz/, { timeout: 15_000 });
 		await expect(productLinks).toHaveCount(0);
 		await expect(page.getByText('No results found')).toBeVisible();

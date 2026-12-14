@@ -112,11 +112,15 @@ body .apexcharts-canvas .apexcharts-xaxistooltip {
 	--color-primary-200: #ffe4de;
 	--color-primary-300: #ffd5cc;
 	--color-primary-400: #ffbcad;
+	/* 600-900 are darkened past the raw brand orange so that white text on
+	   primary buttons/badges and accent-700 text on white both pass WCAG AA
+	   (>= 4.5:1) at normal text size. 500 keeps the bright brand tone for
+	   decorative use only (rings, accents without text). */
 	--color-primary-500: #fe795d;
-	--color-primary-600: #ef562f;
-	--color-primary-700: #eb4f27;
-	--color-primary-800: #cc4522;
-	--color-primary-900: #a5371b;
+	--color-primary-600: #d0431f;
+	--color-primary-700: #c9411e;
+	--color-primary-800: #b83818;
+	--color-primary-900: #a53214;
 
 	/* Semantic tokens. Components reference these names in utility classes;
 	   a rebrand only edits this block. Flowbite `color` props cannot use them
