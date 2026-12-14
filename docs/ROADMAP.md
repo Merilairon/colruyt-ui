@@ -138,11 +138,14 @@ This document is the plan of record for the next cycle. When an item starts, ref
 
 ## 7. Done
 
-| ID        | What landed                                                                                                                                                                                                | When       |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| T3        | All hardcoded English UI strings translated to en/fr/nl (filter popups, list/detail pages, cards, pagination sr-only labels); `scripts/check-i18n.mjs` CI guard added against regressions and locale drift | 2026-12-13 |
-| F3        | Countdown badges on promotion cards and promotion-priced shopping-list lines via `daysRemaining()` (+5 unit tests); labels localized                                                                       | 2026-12-13 |
-| F4 (part) | Availability toggle wired to the existing URL param, sort options relabeled to the API's actual behaviour (biggest discount/increase), 300 ms debounce + request cancellation                              | 2026-12-13 |
-| T4        | Contrast re-audit: primary/accent 600–900 darkened at the token level so every text-bearing pair passes WCAG AA (see [UI_DESIGN.md](./UI_DESIGN.md)); re-measured ratios recorded                          | 2026-12-13 |
+| ID        | What landed                                                                                                                                                                                                     | When       |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| T3        | All hardcoded English UI strings translated to en/fr/nl (filter popups, list/detail pages, cards, pagination sr-only labels); `scripts/check-i18n.mjs` CI guard added against regressions and locale drift      | 2026-12-13 |
+| F3        | Countdown badges on promotion cards and promotion-priced shopping-list lines via `daysRemaining()` (+5 unit tests); labels localized                                                                            | 2026-12-13 |
+| F4 (part) | Availability toggle wired to the existing URL param, sort options relabeled to the API's actual behaviour (biggest discount/increase), 300 ms debounce + request cancellation                                   | 2026-12-13 |
+| T4        | Contrast re-audit: primary/accent 600–900 darkened at the token level so every text-bearing pair passes WCAG AA (see [UI_DESIGN.md](./UI_DESIGN.md)); re-measured ratios recorded                               | 2026-12-13 |
+| T2        | Products/promotions pages and changes accordions own route-scoped `$state`; the global `products`/`promotions` stores and their tests deleted, fixing the changes-page accordion data bleed                     | 2026-12-13 |
+| T1        | `StateDisplay` gained error/retry (+5 unit tests, loading > error > empty); every fetch surface shows an explicit error with retry instead of a silent `console.log`; abort errors stay silent                  | 2026-12-13 |
+| F6        | Favourites page: explicit sort (defaults to biggest discount first — the backend default was the opposite), "add all to shopping list", price-change badges verified against the live payload with e2e coverage | 2026-12-13 |
 
 T7 remains open: it needs a manual Renovate GitHub App install (or GitHub-hosted Renovate enablement) — not automatable from this repository. F4's price sort/filter remain a colruyt-scraper follow-up, as planned.
