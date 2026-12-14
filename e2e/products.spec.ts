@@ -57,6 +57,53 @@ test.describe('products', () => {
 		await expect(reselectedChip).toHaveAttribute('aria-pressed', 'true');
 	});
 
+	test('sorting by price ascending orders the grid', async ({ page }) => {
+		await page.goto('/products');
+		await waitForHydration(page, 'input[type="search"]', 'input');
+
+		const responsePromise = page.waitForResponse((r) => r.url().includes('sort=priceAsc'));
+		await page.getByRole('main').getByRole('combobox').selectOption('priceAsc');
+		await responsePromise;
+
+		await expect(page).toHaveURL(/sort=priceAsc/);
+
+		// The rendered price tags must be non-decreasing down the grid.
+		const prices = await page
+			.locator('.price-tag')
+			.evaluateAll((tags) =>
+				tags.map((tag) => parseFloat(tag.textContent?.replace('€', '') ?? 'NaN'))
+			);
+		expect(prices.length).toBeGreaterThan(1);
+		for (let i = 1; i < prices.length; i++) {
+			expect(prices[i]).toBeGreaterThanOrEqual(prices[i - 1]);
+		}
+	});
+
+	test('filtering by price range narrows the grid and persists in the URL', async ({ page }) => {
+		await page.goto('/products');
+		await waitForHydration(page, 'input[type="search"]', 'input');
+
+		const responsePromise = page.waitForResponse((r) => r.url().includes('maxPrice='));
+		await page.getByLabel('Maximum price').fill('2');
+		await page.waitForTimeout(400); // change event fires on Enter/blur
+		await page.getByLabel('Maximum price').blur();
+		await responsePromise;
+
+		await expect(page).toHaveURL(/maxPrice=2/);
+
+		// Every rendered card must respect the inclusive upper bound on the
+		// newest basic price (the backend filter's semantics).
+		const prices = await page
+			.locator('.price-tag')
+			.evaluateAll((tags) =>
+				tags.map((tag) => parseFloat(tag.textContent?.replace('€', '') ?? 'NaN'))
+			);
+		expect(prices.length).toBeGreaterThan(0);
+		for (const price of prices) {
+			expect(price).toBeLessThanOrEqual(2);
+		}
+	});
+
 	test('opens a product detail page from the grid', async ({ page }) => {
 		await page.goto('/products');
 

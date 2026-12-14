@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Button, PaginationNav, Search, Spinner, Select, Toggle } from 'flowbite-svelte';
+	import { Button, Input, PaginationNav, Search, Spinner, Select, Toggle } from 'flowbite-svelte';
 	import { debounce } from '#lib/debounce';
 	import { ArrowLeftOutline, ArrowRightOutline } from 'flowbite-svelte-icons';
 	import { onMount } from 'svelte';
@@ -44,6 +44,13 @@
 	let selectedCategoryId = $state<string | undefined>(seededParams?.topCategoryId);
 	let minPrice = $state<number | undefined>(seededParams?.minPrice);
 	let maxPrice = $state<number | undefined>(seededParams?.maxPrice);
+	/** Draft values for the price inputs; applied on change (Enter/blur). */
+	let minPriceInput = $state<string | number>(
+		seededParams?.minPrice !== undefined ? seededParams.minPrice : ''
+	);
+	let maxPriceInput = $state<string | number>(
+		seededParams?.maxPrice !== undefined ? seededParams.maxPrice : ''
+	);
 	/** Route-scoped data: the products page owns its product set. */
 	// svelte-ignore state_referenced_locally
 	let products = $state<Product[]>(initial?.products ?? []);
@@ -95,6 +102,7 @@
 		url.searchParams.set('page', helper.page.toString());
 		url.searchParams.set('pageSize', pageSize.toString());
 		url.searchParams.set('includeUnavailable', includeUnavailable.toString());
+		url.searchParams.set('sort', selectedSortValue);
 		if (selectedCategoryId) {
 			url.searchParams.set('topCategoryId', selectedCategoryId);
 		} else {
@@ -177,6 +185,7 @@
 	};
 
 	const handleSortChange = () => {
+		persistFiltersInUrl();
 		fetchProducts();
 	};
 
@@ -193,6 +202,25 @@
 	const handleCategoryChange = (categoryId: string | undefined) => {
 		selectedCategoryId = categoryId;
 		// reset pagination: the filtered set (and totals) change with the category
+		helper.page = 1;
+		helper.start = 1;
+		helper.end = pageSize;
+
+		persistFiltersInUrl();
+		fetchProducts();
+	};
+
+	function parsePriceInput(value: string | number | null | undefined): number | undefined {
+		// Svelte coerces bind:value on number inputs to a number; empty is ''.
+		if (value === undefined || value === null || value === '') return undefined;
+		const parsed = typeof value === 'number' ? value : parseFloat(value);
+		return Number.isNaN(parsed) || parsed < 0 ? undefined : parsed;
+	}
+
+	const handlePriceChange = () => {
+		minPrice = parsePriceInput(minPriceInput);
+		maxPrice = parsePriceInput(maxPriceInput);
+		// reset pagination: the filtered set (and totals) change with the range
 		helper.page = 1;
 		helper.start = 1;
 		helper.end = pageSize;
@@ -220,16 +248,39 @@
 <h1 class="mb-6 text-2xl font-bold text-surface">{$_('page.products.nav')}</h1>
 
 <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-4">
-	<Search class="sm:col-span-3" value={savedSearchValue} oninput={searchProductsDebounced} />
+	<Search class="sm:col-span-2" value={savedSearchValue} oninput={searchProductsDebounced} />
 
 	<Select
 		items={[
 			{ value: 'asc', name: $_('sort.biggestDiscount') },
-			{ value: 'desc', name: $_('sort.biggestIncrease') }
+			{ value: 'desc', name: $_('sort.biggestIncrease') },
+			{ value: 'priceAsc', name: $_('sort.priceLowToHigh') },
+			{ value: 'priceDesc', name: $_('sort.priceHighToLow') }
 		]}
 		bind:value={selectedSortValue}
 		onchange={handleSortChange}
 	/>
+
+	<div class="flex gap-2">
+		<Input
+			type="number"
+			min="0"
+			step="0.01"
+			placeholder={$_('page.products.minPrice')}
+			aria-label={$_('page.products.minPrice')}
+			bind:value={minPriceInput}
+			onchange={handlePriceChange}
+		/>
+		<Input
+			type="number"
+			min="0"
+			step="0.01"
+			placeholder={$_('page.products.maxPrice')}
+			aria-label={$_('page.products.maxPrice')}
+			bind:value={maxPriceInput}
+			onchange={handlePriceChange}
+		/>
+	</div>
 </div>
 
 <div class="mb-6 flex items-center">
@@ -274,7 +325,7 @@
 {:else if products.length === 0}
 	<div class="loading-state animate-pulse">
 		<div class="text-center">
-			{#if savedSearchValue}
+			{#if savedSearchValue || selectedCategoryId || minPrice !== undefined || maxPrice !== undefined}
 				<span class="font-semibold text-surface">{$_('page.products.noResults')}</span>
 			{:else}
 				<Spinner />

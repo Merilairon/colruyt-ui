@@ -6,6 +6,8 @@
 			"noneFound": "Aucun produit trouvé",
 			"noResults": "Aucun résultat trouvé",
 			"includeUnavailable": "Inclure les produits indisponibles",
+			"minPrice": "Prix minimum",
+			"maxPrice": "Prix maximum",
 			"allCategories": "Tout",
 			"categories": "Filtrer par catégorie",
 			"seoTitle": "Produits Colruyt",
@@ -67,6 +69,8 @@
 		"descending": "Descendant",
 		"biggestDiscount": "Plus grande remise d'abord",
 		"biggestIncrease": "Plus forte hausse de prix d'abord",
+		"priceLowToHigh": "Prix : croissant",
+		"priceHighToLow": "Prix : décroissant",
 		"reset": "Réinitialiser"
 	},
 	"common": {

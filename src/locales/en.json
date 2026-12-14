@@ -6,6 +6,8 @@
 			"noneFound": "No products found",
 			"noResults": "No results found",
 			"includeUnavailable": "Include unavailable products",
+			"minPrice": "Minimum price",
+			"maxPrice": "Maximum price",
 			"allCategories": "All",
 			"categories": "Filter by category",
 			"seoTitle": "Colruyt products",
@@ -67,6 +69,8 @@
 		"descending": "Descending",
 		"biggestDiscount": "Biggest discount first",
 		"biggestIncrease": "Biggest price increase first",
+		"priceLowToHigh": "Price: low to high",
+		"priceHighToLow": "Price: high to low",
 		"reset": "Reset"
 	},
 	"common": {

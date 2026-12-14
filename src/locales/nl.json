@@ -6,6 +6,8 @@
 			"noneFound": "Geen producten gevonden",
 			"noResults": "Geen resultaten gevonden",
 			"includeUnavailable": "Ook niet-beschikbare producten tonen",
+			"minPrice": "Minimumprijs",
+			"maxPrice": "Maximumprijs",
 			"allCategories": "Alles",
 			"categories": "Filteren op categorie",
 			"seoTitle": "Colruyt producten",
@@ -67,6 +69,8 @@
 		"descending": "Aflopend",
 		"biggestDiscount": "Grootste korting eerst",
 		"biggestIncrease": "Grootste prijstoename eerst",
+		"priceLowToHigh": "Prijs: laag naar hoog",
+		"priceHighToLow": "Prijs: hoog naar laag",
 		"reset": "Herstellen"
 	},
 	"common": {
