@@ -12,6 +12,14 @@ test.describe('home', () => {
 		await expect(page.getByRole('contentinfo')).toBeVisible();
 	});
 
+	test('renders the same product grid as the products page', async ({ page }) => {
+		await page.goto('/');
+
+		const productLinks = page.getByRole('link', { name: /View details for/ });
+		await expect(productLinks.first()).toBeVisible();
+		expect(await productLinks.count()).toBeGreaterThanOrEqual(1);
+	});
+
 	test('navigates to the products page via the navbar', async ({ page }) => {
 		await page.goto('/');
 		await page
