@@ -41,12 +41,12 @@ The plan below is what comes next.
 
 ### 2.2 Discovery, search & browsing
 
-| ID  | Priority | Feature                              | Effort | Backend?                                  |
-| --- | -------- | ------------------------------------ | ------ | ----------------------------------------- |
+| ID  | Priority | Feature                              | Effort | Backend?                                                                                                 |
+| --- | -------- | ------------------------------------ | ------ | -------------------------------------------------------------------------------------------------------- |
 | F4  | P1       | Sort, filter & availability controls | M      | partially (price sort & price-range filter need backend; discount sort & availability already supported) |
-| F5  | P2       | Category browsing                    | M      | yes                                       |
-| F6  | P2       | Favourites page enrichment           | M      | no                                        |
-| F7  | P3       | Recent & saved searches              | S      | no                                        |
+| F5  | P2       | Category browsing                    | M      | yes                                                                                                      |
+| F6  | P2       | Favourites page enrichment           | M      | no                                                                                                       |
+| F7  | P3       | Recent & saved searches              | S      | no                                                                                                       |
 
 **F4 — Sort, filter & availability controls.** The products page currently offers an asc/desc sort dropdown plus an `includeUnavailable` state that is parsed from the URL but has **no UI toggle** — a half-finished feature. Verified against the colruyt-scraper source (`src/routes/products.ts`, 2026-12-13): the backend `sort` param already sorts by basic price-change percentage, so `sort=asc` is effectively "biggest discount first" — today's "ascending/descending" labels are misleading, and the discount sort needs a relabel rather than backend work. Likewise `isAvailable` is already sent on every fetch (`ProductsBrowser.svelte`); only the visible toggle is missing. Price asc/desc and a price-range filter are the only slices that genuinely need backend support (the products endpoint has no price-based sort or filter) — split them off as a colruyt-scraper follow-up rather than blocking sprint 1. Also shorten the hardcoded 1000 ms search debounce (~300 ms) and cancel in-flight requests so typing feels responsive. Note: `sort` is missing from the route's swagger JSDoc, so it does not appear in `/api/docs/` even though it works — document it whenever the backend is touched next.
 
@@ -110,13 +110,13 @@ The plan below is what comes next.
 
 ## 4. Suggested sequencing
 
-| Sprint | Contents                                    | Rationale                                                                                     |
-| ------ | ------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Sprint | Contents                                                                  | Rationale                                                                                                                                                                                                                 |
+| ------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1      | T3, T4, F3, T7, F4 (availability toggle, discount-sort relabel, debounce) | Quick wins: polish, honesty of the UI, zero backend risk — verified: the availability filter and discount sort are already supported by the API; F4's price sort & price-range filter move to a colruyt-scraper follow-up |
-| 2      | T1, T2, F6                                  | Reliability core: errors surfaced, data model fixed before it spreads further                 |
-| 3      | F10, F5                                     | Reach: SSR/SEO makes the app shareable/indexable; categories add the missing browse dimension |
-| 4      | F1, F2a (export), F7                        | Basket experience: the shopping-list feature earns its keep in a real store                   |
-| 5      | F8, F2b (share links), F11, T5              | Bigger bets: alerts and offline need backend work and the e2e auth strategy                   |
+| 2      | T1, T2, F6                                                                | Reliability core: errors surfaced, data model fixed before it spreads further                                                                                                                                             |
+| 3      | F10, F5                                                                   | Reach: SSR/SEO makes the app shareable/indexable; categories add the missing browse dimension                                                                                                                             |
+| 4      | F1, F2a (export), F7                                                      | Basket experience: the shopping-list feature earns its keep in a real store                                                                                                                                               |
+| 5      | F8, F2b (share links), F11, T5                                            | Bigger bets: alerts and offline need backend work and the e2e auth strategy                                                                                                                                               |
 
 Guiding order: **T2 before F10** (the load-function migration and the store retirement should land as one coherent change, not two competing data flows); **T5 before F1/F8** (sync behaviour changes deserve e2e coverage first).
 

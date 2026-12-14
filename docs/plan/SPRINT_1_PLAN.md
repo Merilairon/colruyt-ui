@@ -11,13 +11,13 @@
 
 ## 1. Scope summary
 
-| #   | Roadmap ID | Item                                          | Effort | Backend? |
-| --- | ---------- | --------------------------------------------- | ------ | -------- |
-| 1   | T7         | Activate Renovate                              | S      | no       |
-| 2   | T3         | i18n coverage — eliminate hardcoded strings   | S–M    | no       |
-| 3   | F3         | Promotion countdown badges                     | S      | no       |
-| 4   | F4 (part)  | Availability toggle, sort relabel, search UX   | M      | no       |
-| 5   | T4         | Contrast remediation — verify & close          | S      | no       |
+| #   | Roadmap ID | Item                                         | Effort | Backend? |
+| --- | ---------- | -------------------------------------------- | ------ | -------- |
+| 1   | T7         | Activate Renovate                            | S      | no       |
+| 2   | T3         | i18n coverage — eliminate hardcoded strings  | S–M    | no       |
+| 3   | F3         | Promotion countdown badges                   | S      | no       |
+| 4   | F4 (part)  | Availability toggle, sort relabel, search UX | M      | no       |
+| 5   | T4         | Contrast remediation — verify & close        | S      | no       |
 
 T4 is scheduled last on purpose: F3 and F4 introduce new UI elements (badges, toggle), and the WCAG re-audit should measure the finished surface, not an intermediate one.
 
@@ -39,16 +39,16 @@ T4 is scheduled last on purpose: F3 and F4 introduce new UI elements (badges, to
 
 Verified hardcoded-English sites (all confirmed in source, none are false positives from file names):
 
-| File                                        | Line(s)  | String(s)                                              |
-| ------------------------------------------- | -------- | ------------------------------------------------------ |
-| `src/routes/changes/+page.svelte`           | 24, 40   | "Manage filters", "Add new change filter"              |
-| `src/lib/components/FilterManagerPopup.svelte` | 71, 82 | "Manage filters", "Category" (table head)              |
-| `src/lib/components/EditFilterPopup.svelte`   | 72, 100 | "Category" (select option, label)                      |
-| `src/lib/components/FilterPopup.svelte`       | 60, 76  | "Category" (select option, label)                      |
-| `src/lib/components/ProductsOverview.svelte`  | 73      | "No products found"                                   |
-| `src/lib/components/ProductsBrowser.svelte`   | 142     | "No results found"                                    |
-| `src/routes/promotions/+page.svelte`          | 77      | "No promotions found" (found during this review — not in the roadmap's original list) |
-| `src/routes/products/[slug]/+page.svelte`    | 44–46, 68, 77, 103 | "Go back" aria-label + "Back", "incl. VAT", "incl. VAT from", "Product not found" |
+| File                                           | Line(s)            | String(s)                                                                             |
+| ---------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------- |
+| `src/routes/changes/+page.svelte`              | 24, 40             | "Manage filters", "Add new change filter"                                             |
+| `src/lib/components/FilterManagerPopup.svelte` | 71, 82             | "Manage filters", "Category" (table head)                                             |
+| `src/lib/components/EditFilterPopup.svelte`    | 72, 100            | "Category" (select option, label)                                                     |
+| `src/lib/components/FilterPopup.svelte`        | 60, 76             | "Category" (select option, label)                                                     |
+| `src/lib/components/ProductsOverview.svelte`   | 73                 | "No products found"                                                                   |
+| `src/lib/components/ProductsBrowser.svelte`    | 142                | "No results found"                                                                    |
+| `src/routes/promotions/+page.svelte`           | 77                 | "No promotions found" (found during this review — not in the roadmap's original list) |
+| `src/routes/products/[slug]/+page.svelte`      | 44–46, 68, 77, 103 | "Go back" aria-label + "Back", "incl. VAT", "incl. VAT from", "Product not found"     |
 
 Note: `products/[slug]/+page.svelte:50,101` compares `product.message === 'Product not found'` against the backend response — that comparison must stay hardcoded; only the `<h1>` display string on line 103 is translatable.
 
@@ -121,12 +121,12 @@ T3 and F4 touch `ProductsBrowser.svelte` (the "No results found" string lives at
 
 ## 4. Verification gates (run per PR and before closing the sprint)
 
-| Gate       | Command                  |
-| ---------- | ------------------------ |
-| Prettier + ESLint | `pnpm lint`       |
-| Type check | `pnpm check`             |
-| Unit tests | `pnpm test:run`          |
-| E2e smoke  | `pnpm test:e2e`          |
+| Gate              | Command         |
+| ----------------- | --------------- |
+| Prettier + ESLint | `pnpm lint`     |
+| Type check        | `pnpm check`    |
+| Unit tests        | `pnpm test:run` |
+| E2e smoke         | `pnpm test:e2e` |
 
 Additionally:
 
